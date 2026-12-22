@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -19,5 +19,4 @@ jobs:
           node test.cjs
           python -m venv .venv
           .venv/bin/pip install playwright==1.51.0
-          .venv/bin/playwright install --with-deps chromium
-          .venv/bin/python check.py
+          CHROMIUM="$(command -v google-chrome)" .venv/bin/python check.py
