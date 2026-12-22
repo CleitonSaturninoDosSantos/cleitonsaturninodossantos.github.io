@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleiton Saturnino · Cloud Support</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5%;background:#080f1e;color:#f4f7ff;font:17px/1.6 system-ui,sans-serif;--blue:#88caff;--muted:#bac8de;--line:#2a3b56;--card:#101e35;--warm:#ffbf70}
+a{color:var(--blue);text-underline-offset:5px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid var(--line)}header b{letter-spacing:-.6px}header b:before{content:"◈";margin-right:9px;color:var(--blue)}nav{font-size:15px}
+button{cursor:pointer;border:1px solid var(--line);color:inherit;padding:9px 15px;border-radius:30px;background:transparent;font:inherit;font-size:15px}button:hover,button:focus-visible{border-color:var(--blue)}button[aria-pressed=true],#fault{background:var(--blue);color:#0b1b33;font-weight:650}
+.hero{padding:65px 0 55px;display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6%}h1{font-size:clamp(46px,6vw,80px);line-height:1.01;letter-spacing:-.065em;margin:20px 0}p{color:var(--muted)}small,.tag{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+figure{margin:0;background:radial-gradient(ellipse at top,#193d77,#0c192f 78%);border-radius:20px;border:1px solid #34517d;padding:22px;color:#ecf4ff}figure small{color:#ffcf91}svg{width:100%;display:block}path{fill:none;stroke:#81d4ff;stroke-width:2;stroke-dasharray:6 5;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}rect{fill:#132e55;stroke:#608dca}text{font:15px monospace;fill:currentColor;text-anchor:middle}.fail #b rect{stroke:#ffbb6e;fill:#652d22}.fail #branch{animation:none;opacity:.25}figcaption{font-size:14px;min-height:5em;color:#d1e2ff}
+section{border-top:1px solid var(--line);padding:30px 0}h2{letter-spacing:-1px;line-height:1.2;margin:0;font-size:30px}#choices{margin:22px 0;display:flex;gap:8px;flex-wrap:wrap}article{background:var(--card);padding:clamp(20px,4vw,42px);border-radius:18px;border-left:3px solid var(--blue)}h3{font-size:clamp(23px,3vw,33px);line-height:1.24;letter-spacing:-1px;margin:12px 0}article p{max-width:75ch}article p:last-child{margin-bottom:0}strong{color:var(--warm)}footer{font-size:14px;padding-bottom:45px}
+@media(max-width:820px){.hero{display:block;padding:36px 0}figure{margin-top:28px;padding:16px}header{gap:8px}figcaption{min-height:0}button{padding:8px 12px}nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){path{animation:none}}
+@media(prefers-color-scheme:light){body{background:#f5f9ff;color:#0d2143;--blue:#105ab0;--muted:#304965;--line:#b4c6de;--card:#e6f0fe;--warm:#8b4900}button[aria-pressed=true],#fault{color:white}figure button{background:#528ff0}}
+</style>
+<header><b>Cleiton Saturnino</b><nav><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn ↗</a><button id="lang">EN</button></nav></header>
+<main><div class="hero"><div><small>Bahia, Brasil · AWS re/Start</small><h1>Cleiton<br>Saturnino</h1><b>Cloud Support &nbsp; / &nbsp; AWS Certified Cloud Practitioner</b><p id="bio"></p><a id="jump" href="#cases"></a></div>
+<figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
+<svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
+<path d="M200 0V28M200 70V102H99V143"/><path id="branch" d="M200 102H301V143"/>
+<rect x="75" y="28" width="250" height="42" rx="9"/><text x="200" y="54">Application Load Balancer</text>
+<rect x="15" y="143" width="168" height="46" rx="9"/><text x="99" y="171">EC2 · AZ A ✓</text>
+<g id="b"><rect x="217" y="143" width="168" height="46" rx="9"/><text id="state" x="301" y="171">EC2 · AZ B ✓</text></g></svg>
+<figcaption aria-live="polite" id="caption"></figcaption></figure></div>
+<section id="cases"><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · Kadmus</button><button data-key="crm">03 · CRM</button></div><article aria-live="polite"><small id="type"></small><h3 id="question"></h3><p id="work"></p><strong id="label"></strong><p id="next"></p></article></section>
+<section><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub ↗</a></p></section></main>
+<footer>Cleiton Saturnino dos Santos <a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id),url=new URL(location.href);
+let en=url.searchParams.get('lang')==='en',failed=false;
+const cases={
+aws:[['Prática orientada · Cloud Trilhas','Por que uma instância deixou de receber tráfego?','Configurei uma VPC em duas zonas, instâncias EC2 em sub-redes privadas e um balanceador com verificações de integridade. Usei uma AMI e um Launch Template para padronizar a inicialização. O grupo de Auto Scaling tinha limites de 2 a 4 instâncias.','Eu compararia o motivo da falha no grupo de destinos com a porta e o caminho atendidos pelo servidor. Depois verificaria as regras de tráfego e os registros de inicialização. Para validar a recuperação, repetiria a requisição e conferiria as métricas no CloudWatch.'],
+['Guided lab · Cloud Trilhas','Why did an instance stop receiving traffic?','I configured a VPC across two Availability Zones, EC2 instances in private subnets and a load balancer with health checks. I used an AMI and a launch template for consistent startup. The Auto Scaling group was configured for 2 to 4 instances.','I would compare the target health reason with the port and path served by the application, then inspect traffic rules and startup logs. To check recovery, I would repeat the request and review CloudWatch metrics.']],
+kadmus:[['TCC em equipe · AWS re/Start','O portal aguenta uma campanha de matrículas?','Analisei e apresentei o impacto da indisponibilidade na jornada do aluno. Com a equipe Kadmus, participei da proposta de distribuir a aplicação entre duas zonas, ajustar a capacidade de 2 a 6 instâncias EC2 e usar RDS MySQL Multi-AZ.','Eu faria um teste de carga com inscrições fictícias e mediria erros, latência e matrículas concluídas. A proposta não inclui resultados de produção.'],
+['Team capstone · AWS re/Start','Can the portal handle an enrollment campaign?','I analyzed and presented how downtime affects applicants. With the Kadmus team, I helped design a two-zone architecture with 2 to 6 EC2 instances and RDS for MySQL Multi-AZ.','I would run a load test with synthetic applications and measure errors, latency and completed enrollments. This is a design proposal with no production benchmarks.']],
+crm:[['Projeto autoral · Automação','Como acompanhar a mesma vaga em dois canais?','Estruturei um fluxo com Airtable, Google Sheets, Outlook e IA para classificar oportunidades e acompanhar candidaturas. Defini critérios para detectar duplicidades, preservar o histórico e controlar pendências.','Um teste seria importar duas versões fictícias da mesma vaga. Eu verificaria se a candidatura mantém o histórico e se vagas parecidas, com identificadores diferentes, seguem separadas.'],
+['Personal project · Automation','How do I track the same opening across two channels?','I designed a workflow with Airtable, Google Sheets, Outlook and AI to classify openings and track applications. I defined rules for duplicates, history retention and pending tasks.','I would import two synthetic versions of one opening and verify that the application retains its history while similar roles with different identifiers stay separate.']]};
+function render(){
+ document.documentElement.lang=en?'en':'pt-BR';
+ const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
+ set('lang','EN','PT');set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
+ set('jump','Explorar os estudos de caso ↓','Explore case studies ↓');set('sim','Simulação','Simulation');
+ set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
+ document.querySelector('figure').classList.toggle('fail',failed);el('state').textContent='EC2 · AZ B '+(failed?'×':'✓');
+ if(failed)set('caption','B falhou na verificação de integridade. Enquanto A estiver saudável, o balanceador direciona as novas requisições a A.','B failed its health check. While A remains healthy, the load balancer routes new requests to A.');
+ else set('caption','Duas instâncias saudáveis em zonas distintas recebem tráfego. Simule uma falha para explorar o comportamento do balanceador.','Two healthy instances in separate zones receive traffic. Simulate a failure to explore load balancer behavior.');
+ set('heading','Estudos de caso','Case studies');set('label','Como eu validaria','How I would validate it');set('recent','Repositórios públicos recentes','Recent public repositories');
+ const hash=location.hash.slice(1),key=Object.hasOwn(cases,hash)?hash:'aws';
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+ ['type','question','work','next'].forEach((id,i)=>el(id).textContent=cases[key][Number(en)][i]);
+}
+el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
+el('fault').onclick=()=>{failed=!failed;render()};
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
+window.onpopstate=render;render();
+if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView();
+if(location.protocol==="https:") fetch('https://api.github.com/users/CleitonSaturninoDosSantos/repos?sort=pushed&per_page=6').then(r=>r.ok?r.json():[]).then(list=>{
+ const links=list.filter(x=>!x.private&&!x.fork&&/^[a-zA-Z0-9_.-]+$/.test(x.name)).slice(0,3).map(x=>{let a=document.createElement('a');a.href='https://github.com/CleitonSaturninoDosSantos/'+x.name;a.textContent=x.name;a.style.overflowWrap='anywhere';return a});
+ if(links.length){el('repos').replaceChildren();links.forEach(a=>el('repos').append(a,document.createElement('br')))}
+}).catch(()=>{});
+</script></html>
