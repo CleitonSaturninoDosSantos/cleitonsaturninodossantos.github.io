@@ -1,6 +1,5 @@
 """Offline browser checks. Set CHROMIUM to use a system browser."""
 import os
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as engine:
@@ -20,7 +19,15 @@ with sync_playwright() as engine:
         for key, token in [('kadmus','matrículas'), ('aws','tráfego'), ('crm','vaga')]:
             page.click('[data-key='+key+']')
             assert token in page.inner_text('#question')
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            for option in range(3):
+                button = page.locator(f'#choice{option}')
+                button.click()
+                assert button.get_attribute('aria-pressed') == 'true'
+                assert page.inner_text('#trace') and page.inner_text('#reason')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('#lang')
+        assert 'same receipt' in page.inner_text('#reason')
+        page.click('#lang')
         page.click('#fault')
         assert 'falhou' in page.inner_text('#caption')
         page.click('#fault')

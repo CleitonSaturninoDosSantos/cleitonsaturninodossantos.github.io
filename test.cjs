@@ -15,6 +15,26 @@ assert.match(ids.question.textContent,/opening/);
 ids.lang.onclick();
 for(const [i,word] of ['tráfego','matrículas','vaga'].entries()){
 controls[i].onclick();assert.ok(ids.question.textContent.includes(word));assert.equal(controls[i]['aria-pressed'],true)}
+const samples=[
+ [/404 Not Found/,/Connection refused/,/200 OK/],
+ [/DesiredCapacity: "1"/,/DesiredCapacity: "4"/,/DesiredCapacity: "7"/],
+ [/newsletter/,/login_required/,/DEMO-8/]
+];
+for(const [i,control] of controls.entries()){
+ control.onclick();
+ for(const [j,pattern] of samples[i].entries()){
+  ids['choice'+j].onclick();
+  assert.match(ids.trace.textContent,pattern);
+  const original=ids.reason.textContent;
+  assert.ok(original.length>32);
+  ids.lang.onclick();
+  assert.notEqual(ids.reason.textContent,original);
+  assert.match(ids.trace.textContent,pattern);
+  ids.lang.onclick();
+  assert.equal(ids.reason.textContent,original);
+ }
+}
+controls[1].onclick();assert.match(ids.reason.textContent,/Acima do máximo/);
 ids.fault.onclick();assert.match(ids.caption.textContent,/falhou/);
 ids.fault.onclick();assert.match(ids.caption.textContent,/saudáveis/);
 await new Promise(resolve=>setImmediate(resolve));
