@@ -1,0 +1,24 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const script=html.split('<script>')[1].split('</script>')[0];
+function element(){return {classList:{toggle(){}},setAttribute(k,v){this[k]=v},scrollIntoView(){},style:{},children:[],replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}}}
+async function test(offline){
+const controls=[...html.matchAll(/data-key="(.*?)"/g)].map(m=>Object.assign(element(),{dataset:{key:m[1]}}));
+const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(m=>[m[1],element()]));
+const location=new URL('https://portfolio.test/?lang=en#crm');
+function navigate(a,b,u){location.href=new URL(u,location).href}
+const document={getElementById:id=>ids[id],documentElement:{},querySelectorAll:()=>controls,querySelector:element,createElement:element};
+vm.runInNewContext(script,{document,window:{},location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
+if(offline)throw Error('offline');
+return {ok:true,json:()=>[{name:'ok'},{private:true,name:'hidden'},{name:'fork',fork:true},{name:'invalid/name'}]}}});
+assert.match(ids.question.textContent,/opening/);
+ids.lang.onclick();
+for(const [i,word] of ['tráfego','matrículas','vaga'].entries()){
+controls[i].onclick();assert.ok(ids.question.textContent.includes(word));assert.equal(controls[i]['aria-pressed'],true)}
+ids.fault.onclick();assert.match(ids.caption.textContent,/falhou/);
+ids.fault.onclick();assert.match(ids.caption.textContent,/saudáveis/);
+await new Promise(resolve=>setImmediate(resolve));
+assert.equal(ids.repos.children.length,offline?0:2);
+if(!offline)assert.equal(ids.repos.children[0].textContent,'ok');
+}
+Promise.all([test(true),test(false)]).then(()=>console.log('OK: routes, languages, cases, failure, recovery, API filtering and offline fallback'));

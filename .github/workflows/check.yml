@@ -1,0 +1,23 @@
+name: Portfolio checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * 1'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node test.cjs
+          python -m venv .venv
+          .venv/bin/pip install playwright==1.51.0
+          .venv/bin/playwright install --with-deps chromium
+          .venv/bin/python check.py
