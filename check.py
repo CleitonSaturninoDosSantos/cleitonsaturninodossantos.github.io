@@ -33,5 +33,28 @@ with sync_playwright() as engine:
         page.click('#fault')
         assert 'saudáveis' in page.inner_text('#caption')
         assert not errors, errors
+        for route, language in [('marketing/', 'pt-BR'), ('marketing/en/', 'en')]:
+            page.route('https://portfolio.test/' + route, lambda r: r.fulfill(path=route+'index.html'))
+            page.goto('https://portfolio.test/' + route)
+            assert page.locator('html').get_attribute('lang') == language
+            assert '500' in page.inner_text('#m2') and '4%' in page.inner_text('#m3')
+            inputs = page.locator('#simulador input')
+            inputs.nth(3).fill('0')
+            assert page.inner_text('#m2') == '—'
+            inputs.nth(3).fill('31')
+            assert page.inner_text('#m0') == '—'
+            page.click('#reset')
+            assert '500' in page.inner_text('#m2')
+            for idx in range(1, 4):
+                page.click(f'[data-offer="{idx}"]')
+                assert page.input_value('#service') == str(idx)
+                from urllib.parse import urlparse, parse_qs
+                link = urlparse(page.locator('#whats').get_attribute('href'))
+                assert link.netloc == 'wa.me' and link.path == '/5531920077792'
+                assert parse_qs(link.query)['text'] == [page.inner_text('#message')]
+                assert '3000' not in page.inner_text('#message')
+            page.locator('summary').first.click()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert not errors, errors
         print(width, theme, 'OK')
     browser.close()

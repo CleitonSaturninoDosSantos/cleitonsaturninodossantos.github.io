@@ -79,10 +79,18 @@ nav button{color:var(--lime)}
 .fail #branch{stroke:white}.fail #b rect{stroke:var(--lime);stroke-width:2}
 footer a{color:var(--lime)}
 @media(max-width:850px){.hero{padding-top:92px}.art{min-height:220px}.intro{flex-direction:column;align-items:flex-start}.pitch{width:100%;max-width:520px}.mark{width:min(53vw,350px)}h1{font-size:clamp(53px,10vw,84px)}h1 br{display:none}article,.grid{grid-template-columns:100%;gap:35px}#choices button{padding:15px 9px;font-size:14px}.pitch p{font-size:21px}.actions{margin-top:18px}}
-@media(max-width:540px){header{top:14px}nav{padding:5px}nav a,nav button{font-size:10px;padding:11px 8px;letter-spacing:.04em}#lang{margin-left:2px;padding:8px}nav a:nth-child(4){display:none}.hero{padding-bottom:40px;min-height:92svh}.art{padding:16px 0 32px}.mark{width:65vw}h1 br{display:block}h1{font-size:clamp(54px,15vw,76px)}.eyebrow{font-size:10px;letter-spacing:.07em}.pitch p{font-size:19px}.cta,#repository{font-size:14px;gap:10px;min-height:48px;padding-left:15px}.primary:after,#repository:after{width:32px;line-height:32px}.row{gap:8px}#fault{padding:8px 11px;font-size:12px}article{margin-top:30px}.actions{gap:8px}#choices{margin-top:25px}#choices button{font-size:13px}#lab,figure{padding:19px}footer{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+@media(max-width:540px){header{top:14px}nav{padding:5px}nav a,nav button{font-size:10px;padding:11px 8px;letter-spacing:.04em}#lang{margin-left:2px;padding:8px}nav a:nth-child(5){display:none}.hero{padding-bottom:40px;min-height:92svh}.art{padding:16px 0 32px}.mark{width:65vw}h1 br{display:block}h1{font-size:clamp(54px,15vw,76px)}.eyebrow{font-size:10px;letter-spacing:.07em}.pitch p{font-size:19px}.cta,#repository{font-size:14px;gap:10px;min-height:48px;padding-left:15px}.primary:after,#repository:after{width:32px;line-height:32px}.row{gap:8px}#fault{padding:8px 11px;font-size:12px}article{margin-top:30px}.actions{gap:8px}#choices{margin-top:25px}#choices button{font-size:13px}#lab,figure{padding:19px}footer{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.offer{background:#061917;color:white;border-bottom:1px solid #ffffff25}
+.offer .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:32px 0}
+.offer small{color:var(--lime);margin:0 0 6px}
+.offer p{font-size:clamp(19px,2vw,30px);letter-spacing:-.04em;line-height:1.2}
+.offer .cta{flex:none}
+#servicesLink{color:var(--lime)}
+@media(max-width:760px){.offer .wrap{flex-direction:column;align-items:flex-start}}
+@media(max-width:390px){nav a{padding-inline:5px;letter-spacing:0}#lang{margin-left:0}}
+</style>
 <body id="home">
-<header><nav><a href="#home" id="homeLink">Início</a><a href="#cases" id="projectsLink">Projetos</a><a href="#about" id="aboutLink">Sobre</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><button id="lang">EN</button></nav></header>
+<header><nav><a href="#home" id="homeLink">Início</a><a href="#cases" id="projectsLink">Projetos</a><a id="servicesLink" href="/marketing/">Serviços</a><a href="#about" id="aboutLink">Sobre</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><button id="lang">EN</button></nav></header>
 <main>
 <div class="hero">
 <div class="trails" aria-hidden="true"><i style="--x:5%;--w:31%;--y:14%;--d:-0s"></i><i style="--x:55%;--w:43%;--y:10%;--d:-2.3s"></i><i style="--x:22%;--w:19%;--y:23%;--d:-4.6s"></i><i style="--x:72%;--w:38%;--y:31%;--d:-6.8999999999999995s"></i><i style="--x:-12%;--w:60%;--y:42%;--d:-9.2s"></i><i style="--x:44%;--w:42%;--y:49%;--d:-11.5s"></i><i style="--x:15%;--w:24%;--y:56%;--d:-13.799999999999999s"></i><i style="--x:63%;--w:60%;--y:63%;--d:-16.099999999999998s"></i><i style="--x:-5%;--w:35%;--y:74%;--d:-18.4s"></i><i style="--x:42%;--w:21%;--y:87%;--d:-20.7s"></i><i style="--x:5%;--w:68%;--y:96%;--d:-23s"></i></div>
@@ -93,6 +101,7 @@ footer a{color:var(--lime)}
 </g></svg></div>
 <div class="intro"><div><span class="eyebrow">AWS Certified Cloud Practitioner</span><h1>Cleiton <br>Saturnino</h1></div>
 <div class="pitch"><p id="pitch"></p><div class="actions"><a class="cta primary" href="#contatos" id="contact">LinkedIn</a><a class="cta" id="jump" href="#cases"></a></div></div></div></div>
+<aside class="offer"><div class="wrap"><div><small id="business">Para empresas</small><p id="offerText">Assessoria de marketing, CRM e automação comercial</p></div><a class="cta primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
 <section class="wrap" id="cases"><small id="summary"></small><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · AWS TCC</button><button data-key="crm">03 · CRM de Carreira</button><button data-key="inplanta">04 · INPLANTA AI SDR</button><button data-key="saas">05 · CRM Kadmus</button></div><article aria-live="polite"><div><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a id="repository"></a></div><div id="lab">
 <small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
 <div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
@@ -285,6 +294,8 @@ function render(){
  const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
  set('lang','EN','PT');set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
+ set('servicesLink','Serviços','Services');set('business','Para empresas','For businesses');set('offerText','Assessoria de marketing, CRM e automação comercial','Marketing consulting, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
+ el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','05 projetos   /   15 cenários interativos','05 projects   /   15 interactive scenarios');
  set('pitch','Trabalho com suporte técnico, infraestrutura AWS e automação de processos comerciais.','I work in IT support, AWS infrastructure and sales automation.');
