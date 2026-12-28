@@ -12,6 +12,10 @@
   function enter(event) {
     stop()
     const transition = event?.viewTransition
+    // Both an explicit skip and a rapid second navigation can abort the snapshot.
+    transition?.ready.catch(error => {
+      if (error.name !== 'AbortError') throw error
+    })
     const mode = performance.getEntriesByType('navigation')[0]?.type
     if (reduced.matches || root.hasAttribute('data-still') || location.hash ||
         mode === 'back_forward' || window.navigation?.activation?.navigationType === 'traverse') {
