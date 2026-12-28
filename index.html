@@ -24,16 +24,16 @@ nav a:hover,nav button:hover{color:var(--lime);background:#ffffff14;text-decorat
 #motion:hover{border-color:var(--lime);color:var(--lime)}
 .play,.kinetic,.hero[data-still] .pause{display:none}
 .hero[data-still] .play{display:block}
-.hero[data-still] .trails i{animation-play-state:paused}
+.hero[data-still] .trails i{animation:none;left:var(--x)}.hero[data-still] .mark *{animation:none!important}
 .trails i:nth-child(even){animation-duration:3.4s}
 @media(prefers-reduced-motion:reduce){.trails i{left:var(--x)}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @media(prefers-reduced-motion:no-preference){
 .hero:not([data-still]) .kinetic{display:inline}
 .hero:not([data-still]) .engine{transform-origin:50% 50%;animation:thrust 4.8s ease-in-out infinite}
-.runner{animation:lap 4.8s linear infinite}
-.wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
-.wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
+.hero:not([data-still]) .runner{animation:lap 4.8s linear infinite}
+.hero:not([data-still]) .wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
+.hero:not([data-still]) .wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
 @keyframes lap{
  0%{stroke-dashoffset:var(--origin);animation-timing-function:cubic-bezier(.38,.26,.68,.56)}
  50%{stroke-dashoffset:calc(var(--origin) - 1200);animation-timing-function:cubic-bezier(.32,.44,.62,.74)}
@@ -127,11 +127,11 @@ footer a{color:var(--lime)}
 <path d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z"/>
 <path d="M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/>
 </g>
-<clipPath id="letter-window"><use href="#cs-shape"/></clipPath>
+<clipPath id="letter-window" clipPathUnits="userSpaceOnUse"><path transform="translate(45 12) skewX(-12)" d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/></clipPath>
 <linearGradient id="alloy" x2="0" y2="1">
  <stop stop-color="#fff"/><stop offset=".48" stop-color="#e0fff8"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#aeede2"/>
 </linearGradient>
-<path id="circuit" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375"/>
+
 </defs>
 <g class="kinetic wake" fill="none" stroke-linecap="round">
 <path pathLength="800" style="--lag:-0.5s;--pace:2.3s" d="M-410 52 H-140 C-10 52 20 24 145 24 S343 30 428 30 H840"/>
@@ -145,17 +145,17 @@ footer a{color:var(--lime)}
  <g class="joined" fill="url(#alloy)"><use href="#cs-shape"/></g>
  <g class="kinetic" clip-path="url(#letter-window)">
   <g transform="translate(45 12) skewX(-12)" fill="none" stroke-linecap="round" class="laps">
-   <use href="#circuit" stroke="#016b61" stroke-width="1.4" opacity=".26"/>
-   <use href="#circuit" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
-   <use href="#circuit" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
-   <use class="runner" href="#circuit" stroke="#24e7c1" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144"/>
-   <use class="runner" href="#circuit" stroke="#019688" stroke-width="12" stroke-dasharray="107 493" style="--origin:107"/>
-   <use class="runner" href="#circuit" stroke="#003d39" stroke-width="7" stroke-dasharray="73 527" style="--origin:73"/>
-   <use class="runner" href="#circuit" stroke="#cedc00" stroke-width="5" stroke-dasharray="38 562" style="--origin:38"/>
-   <use class="runner" href="#circuit" stroke="#003d39" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0"/>
-   <use class="runner" href="#circuit" stroke="#ddf617" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0"/>
-   <use class="runner" href="#circuit" stroke="#007567" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75"/>
-   <use class="runner" href="#circuit" stroke="#007567" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#016b61" stroke-width="1.4" opacity=".26"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#24e7c1" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#019688" stroke-width="12" stroke-dasharray="107 493" style="--origin:107"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#003d39" stroke-width="7" stroke-dasharray="73 527" style="--origin:73"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#cedc00" stroke-width="5" stroke-dasharray="38 562" style="--origin:38"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#003d39" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#ddf617" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#007567" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#007567" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94"/>
   </g>
  </g>
 </g>
