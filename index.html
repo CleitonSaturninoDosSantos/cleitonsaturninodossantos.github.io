@@ -26,7 +26,7 @@ section{border-top:1px solid var(--line);padding:30px 0}h2{letter-spacing:-1px;l
 <rect x="15" y="143" width="168" height="46" rx="9"/><text x="99" y="171">EC2 · AZ A ✓</text>
 <g id="b"><rect x="217" y="143" width="168" height="46" rx="9"/><text id="state" x="301" y="171">EC2 · AZ B ✓</text></g></svg>
 <figcaption aria-live="polite" id="caption"></figcaption></figure></div>
-<section id="cases"><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · Kadmus</button><button data-key="crm">03 · CRM</button></div><article aria-live="polite"><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><div id="lab">
+<section id="cases"><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · AWS TCC</button><button data-key="crm">03 · CRM de Carreira</button><button data-key="inplanta">04 · INPLANTA AI SDR</button><button data-key="saas">05 · CRM Kadmus</button></div><article aria-live="polite"><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a id="repository"></a><div id="lab">
 <small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
 <div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
 <pre id="trace"></pre><p id="reason"></p>
@@ -72,7 +72,114 @@ const labs={
    ['Confirmação','Confirmation','portal-A / 1042\nstatus: confirmed · receipt: DEMO-8','Registrar o comprovante fictício e marcar a candidatura como enviada. Uma segunda confirmação do mesmo protocolo não aumenta a contagem.','Save the sample receipt and mark the application as submitted. A second confirmation with the same receipt does not increase the count.']
   ]}
 };
-const selections={aws:0,kadmus:1,crm:0};
+Object.assign(cases,{
+ "inplanta": [
+  [
+   "Arquitetura proposta · Automação comercial imobiliária",
+   "Como passar um contato ao corretor sem fazer o cliente repetir a conversa?",
+   "Desenhei para a Inplanta Imóveis um fluxo de qualificação de leads e passagem de contexto à equipe comercial.",
+   "Verificaria se um pedido de atendimento humano interrompe as perguntas automáticas."
+  ],
+  [
+   "INPLANTA AI SDR · Design",
+   "How can an agent pick up a conversation without asking the same questions?",
+   "I designed a lead qualification and handoff flow for a real estate team.",
+   "I would verify that a request for a person pauses automated questions."
+  ]
+ ],
+ "saas": [
+  [
+   "Arquitetura de produto · SaaS multi-tenant",
+   "Como duas operações comerciais podem usar o mesmo CRM sem compartilhar suas carteiras?",
+   "Desenhei a arquitetura do CRM Kadmus para equipes de vendas que precisam manter carteiras separadas na mesma aplicação.",
+   "Testaria consultas, alterações e exportações com duas organizações fictícias."
+  ],
+  [
+   "Kadmus CRM · SaaS design",
+   "How can sales teams share an app and keep contacts separate?",
+   "I designed a multi-tenant architecture for separate sales organizations.",
+   "I would check reads, updates and exports using two fictional tenants."
+  ]
+ ]
+});
+Object.assign(labs,{
+ "inplanta": {
+  "topic": [
+   "Transferência ao corretor",
+   "Sales handoff"
+  ],
+  "note": [
+   "O fluxo proposto liga formulários e campanhas ao Airtable via Activepieces. A conversa segue pelo WhatsApp.",
+   "The proposed flow connects forms and campaigns to Airtable via Activepieces and continues on WhatsApp."
+  ],
+  "prompt": [
+   "Qual foi a resposta do comprador?",
+   "What did the buyer reply?"
+  ],
+  "options": [
+   [
+    "Preferência",
+    "Preference",
+    "“2 quartos” / “2 bedrooms”",
+    "Registrar dois quartos e perguntar em qual bairro a pessoa procura imóvel.",
+    "Record two bedrooms and ask about the preferred neighborhood."
+   ],
+   [
+    "Dúvida",
+    "Unclear reply",
+    "“Talvez” / “Maybe”",
+    "Oferecer opções claras sem deduzir a preferência.",
+    "Offer choices without inferring a preference."
+   ],
+   [
+    "Atendimento humano",
+    "Human help",
+    "“Quero um corretor” / “An agent, please”",
+    "Pausar perguntas e encaminhar o contexto disponível ao corretor.",
+    "Pause questions and pass the available context to an agent."
+   ]
+  ]
+ },
+ "saas": {
+  "topic": [
+   "Visibilidade por organização",
+   "Tenant isolation"
+  ],
+  "note": [
+   "A proposta combina interface JavaScript e API REST em Java com Spring Boot. O exemplo mostra as regras esperadas, sem um servidor conectado.",
+   "The design combines JavaScript and a Java Spring Boot REST API. This example shows expected rules without a live server."
+  ],
+  "prompt": [
+   "Duas organizações têm um lead de número 42. Quem faz a consulta?",
+   "Two organizations have a lead numbered 42. Who is requesting it?"
+  ],
+  "options": [
+   [
+    "Equipe A",
+    "Team A",
+    "tenant A · lead 42 → A/42",
+    "Exibir somente o contato A/42.",
+    "Show only contact A/42."
+   ],
+   [
+    "Equipe B",
+    "Team B",
+    "tenant B · lead 42 → B/42",
+    "O mesmo número identifica outro registro na carteira B.",
+    "The same number refers to a different record in team B."
+   ],
+   [
+    "Sem vínculo",
+    "No membership",
+    "tenant ∅ · lead 42 → 403",
+    "Recusar a consulta sem revelar dados de nenhuma carteira.",
+    "Deny access without returning contact data."
+   ]
+  ]
+ }
+});
+const repositories={"aws":"aws-cloud-labs","kadmus":"aws-enrollment-platform","crm":"career-crm-automation","inplanta":"inplanta-ai-sdr","saas":"kadmus-crm-saas"};
+const selections={aws:0,kadmus:1,crm:0,inplanta:0,saas:0};
 function showLab(key){
  const lab=labs[key],language=Number(en),selected=selections[key];
  for(const field of ['note','topic','prompt'])el(field).textContent=lab[field][language];
@@ -98,6 +205,9 @@ function render(){
  else set('caption','Duas instâncias saudáveis em zonas distintas recebem tráfego. Simule uma falha para explorar o comportamento do balanceador.','Two healthy instances in separate zones receive traffic. Simulate a failure to explore load balancer behavior.');
  set('heading','Estudos de caso','Case studies');set('label','Como eu validaria','How I would validate it');set('recent','Repositórios públicos recentes','Recent public repositories');
  const hash=location.hash.slice(1),key=Object.hasOwn(cases,hash)?hash:'aws';
+ el('repository').href='https://github.com/CleitonSaturninoDosSantos/'+repositories[key];
+ set('repository','Ver projeto no GitHub ↗','View project on GitHub ↗');
+ el('choices').querySelector('[data-key="crm"]').textContent=en?'03 · Career CRM':'03 · CRM de Carreira';
  showLab(key);
  document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
  ['type','question','work','next'].forEach((id,i)=>el(id).textContent=cases[key][Number(en)][i]);
