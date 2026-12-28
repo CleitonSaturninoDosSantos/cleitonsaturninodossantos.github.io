@@ -15,6 +15,20 @@ with sync_playwright() as engine:
         assert 'opening' in page.inner_text('#question')
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
+        page.emulate_media(reduced_motion='no-preference')
+        assert page.locator('.mark .slice').count() == 5
+        assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length >= 8')
+        page.click('#motion')
+        assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
+        assert page.locator('.joined').evaluate("e => getComputedStyle(e).opacity == '1'")
+        assert not page.locator('.pieces').is_visible()
+        page.click('#motion')
+        assert page.locator('#motion').get_attribute('aria-label') == 'Pause animation'
+        page.emulate_media(reduced_motion='reduce')
+        assert not page.locator('#motion').is_visible()
+        assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length === 0')
+        assert page.locator('.joined').is_visible()
+        page.emulate_media(reduced_motion='no-preference')
         page.click('#lang')
         for key, token in [('kadmus','matrículas'), ('aws','tráfego'), ('inplanta','corretor'), ('saas','carteiras'), ('crm','vaga')]:
             page.click('[data-key='+key+']')
