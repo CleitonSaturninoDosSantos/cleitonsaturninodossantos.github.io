@@ -15,7 +15,9 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Page transitions
 
-[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The opening on the home page lasts 1080 ms. Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
+[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 3.4 s home opening brings in two strokes from opposite directions. They pivot into the upper end of the C and lower end of the S. A short light trail marks the appearance of the full vector, which aligns with the real hero before the background fades. The bilingual caption resolves into Cleiton Saturnino. The script uses the animation clock for the caption and measures the hero once for the final position.
+
+Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
 
 [Motion behavior](../assets/motion.js) uses the browser's page reveal event to blend the outgoing page into the incoming one. When that API is unavailable, the incoming page can still play the animation for same-origin referrals. The links remain ordinary anchors. No click interception, network request for the logo, navigation timer or scroll lock is needed.
 
@@ -29,7 +31,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 | Gate | What it checks | What it does not prove |
 | --- | --- | --- |
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
-| Playwright | 360 px and 1366 px viewports, CS assembly and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
+| Playwright | 360 px and 1366 px viewports, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
 
