@@ -25,3 +25,9 @@ Os exemplos abaixo são simulações no navegador. Nenhum cenário acessa a AWS 
 | [CRM Kadmus](https://cleitonsaturninodossantos.github.io/#saas) | Identificar a organização do usuário | Regras ilustrativas sem conexão com um banco real. |
 
 Referências técnicas da AWS · [Health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [Auto Scaling no CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html)
+
+## Qualidade, SEO e documentação
+
+- [Guia de qualidade e arquitetura](docs/QUALITY.md) — estrutura do site, cobertura dos testes, acessibilidade, SEO, segurança e limitações.
+- [Robots](robots.txt) · [Sitemap](sitemap.xml).
+- O workflow também verifica links locais, blocos Markdown e padrões comuns de credenciais antes dos testes de interface.
