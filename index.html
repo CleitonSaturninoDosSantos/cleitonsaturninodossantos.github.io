@@ -1,37 +1,93 @@
 <!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:0 5%;background:#080f1e;color:#f4f7ff;font:17px/1.6 system-ui,sans-serif;--blue:#88caff;--muted:#bac8de;--line:#2a3b56;--card:#101e35;--warm:#ffbf70}
-a{color:var(--blue);text-underline-offset:5px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid var(--line)}header b{letter-spacing:-.6px}header b:before{content:"◈";margin-right:9px;color:var(--blue)}nav{font-size:15px}
-button{cursor:pointer;border:1px solid var(--line);color:inherit;padding:9px 15px;border-radius:30px;background:transparent;font:inherit;font-size:15px}button:hover,button:focus-visible{border-color:var(--blue)}button[aria-pressed=true],#fault{background:var(--blue);color:#0b1b33;font-weight:650}
-.hero{padding:65px 0 55px;display:grid;grid-template-columns:1fr .94fr;align-items:center;gap:6%}h1{font-size:clamp(46px,6vw,80px);line-height:1.01;letter-spacing:-.065em;margin:20px 0}p{color:var(--muted)}small,.tag{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
-figure{margin:0;background:radial-gradient(ellipse at top,#193d77,#0c192f 78%);border-radius:20px;border:1px solid #34517d;padding:22px;color:#ecf4ff}figure small{color:#ffcf91}svg{width:100%;display:block}path{fill:none;stroke:#81d4ff;stroke-width:2;stroke-dasharray:6 5;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}rect{fill:#132e55;stroke:#608dca}text{font:15px monospace;fill:currentColor;text-anchor:middle}.fail #b rect{stroke:#ffbb6e;fill:#652d22}.fail #branch{animation:none;opacity:.25}figcaption{font-size:14px;min-height:5em;color:#d1e2ff}
-section{border-top:1px solid var(--line);padding:30px 0}h2{letter-spacing:-1px;line-height:1.2;margin:0;font-size:30px}#choices{margin:22px 0;display:flex;gap:8px;flex-wrap:wrap}article{background:var(--card);padding:clamp(20px,4vw,42px);border-radius:18px;border-left:3px solid var(--blue)}h3{font-size:clamp(23px,3vw,33px);line-height:1.24;letter-spacing:-1px;margin:12px 0}article p{max-width:75ch}article p:last-child{margin-bottom:0}strong{color:var(--warm)}footer{font-size:14px;padding-bottom:45px}
-@media(max-width:820px){.hero{display:block;padding:36px 0}figure{margin-top:28px;padding:16px}header{gap:8px}figcaption{min-height:0}button{padding:8px 12px}nav{gap:12px}}
-@media(prefers-reduced-motion:reduce){path{animation:none}}
-@media(prefers-color-scheme:light){body{background:#f5f9ff;color:#0d2143;--blue:#105ab0;--muted:#304965;--line:#b4c6de;--card:#e6f0fe;--warm:#8b4900}button[aria-pressed=true],#fault{color:white}figure button{background:#528ff0}}
-#lab{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
-#lab h4{font-size:22px;margin:6px 0}
-#switches{display:flex;gap:8px;flex-wrap:wrap}
-#trace{background:#081427;color:#a8e1ff;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace}
-#reason{border-left:2px solid var(--warm);padding-left:16px}
-</style>
-<header><b>Cleiton Saturnino</b><nav><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn ↗</a><button id="lang">EN</button></nav></header>
-<main><div class="hero"><div><small>Bahia, Brasil · AWS re/Start</small><h1>Cleiton<br>Saturnino</h1><b>Cloud Support &nbsp; / &nbsp; AWS Certified Cloud Practitioner</b><p id="bio"></p><a id="jump" href="#cases"></a></div>
+<meta name="theme-color" content="#a41108">
+<meta name="description" content="Cleiton Saturnino • Suporte técnico, infraestrutura AWS e automação. Experimente 15 cenários em cinco projetos.">
+<style>*{box-sizing:border-box}
+:root{--red:#c6160d;--ink:#191718;--line:#dedbda;--gutter:clamp(20px,6vw,128px)}
+body{margin:0;color:var(--ink);font:17px/1.56 Arial,Helvetica,sans-serif;letter-spacing:-.015em}
+h1,h2,h3,h4,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button{scroll-margin-block:94px 12px;cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0}
+a,button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #3982ff;outline-offset:4px}
+header{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:5;max-width:96vw}
+nav{background:rgba(48,3,1,.63);backdrop-filter:blur(18px);border-radius:60px;border:1px solid #ffffff40;box-shadow:0 12px 28px #29000038;display:flex;align-items:center;padding:6px 10px;color:white;white-space:nowrap}
+nav a,nav button,small,.eyebrow{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+nav a,nav button{padding:12px 17px;border-radius:26px}
+nav a:hover,nav button:hover{background:#ffffff24;text-decoration:none}
+#lang{border:1px solid #ffffff73;padding:8px 12px;margin-left:7px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% -15%,#ff3423 0%,transparent 59%),linear-gradient(155deg,#ba1206 5%,#9f1005 46%,#380100 106%);color:white;display:flex;flex-direction:column;min-height:94vh;min-height:94svh;padding:104px var(--gutter) clamp(48px,7vh,100px)}
+.art{flex:1;display:grid;place-items:center;min-height:305px;padding:24px 0 50px}
+.mark{width:clamp(280px,32vw,615px);max-width:86vw;color:white;filter:drop-shadow(0 10px 21px #5e03032e);animation:enter .85s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.94)}}
+.trails{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.trails i{position:absolute;width:var(--w);height:1px;left:var(--x);top:var(--y);background:linear-gradient(90deg,transparent,#ffffff69,transparent);animation:travel 11s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes travel{from{transform:translateX(-15%);opacity:.35}to{transform:translateX(22%);opacity:1}}
+.intro,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.intro{align-items:flex-end;width:100%;max-width:1680px;margin:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.13em}
+.eyebrow:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 0 4px #ffffff20}
+h1{font-size:clamp(64px,6.6vw,130px);font-weight:600;line-height:.91;letter-spacing:-.073em;margin:20px 0 0}
+.pitch{width:min(42%,470px)}.pitch p{font-size:clamp(21px,1.7vw,32px);line-height:1.23;letter-spacing:-.032em;text-wrap:balance}
+.actions,#choices,#switches{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cta,#repository,#fault{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;font-size:15px;font-weight:bold;gap:19px;border:1px solid #ffffffba;padding:7px 20px;min-height:54px;transition:transform .2s,background .2s}
+.cta.primary,#repository{padding-right:7px;background:#087d34;border-color:transparent}
+.cta:hover,#repository:hover,#fault:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 7px 15px #20000024}
+.primary:after,#repository:after{content:"↗";font:700 23px/38px Arial;text-align:center;width:38px;background:white;color:#096730;border-radius:50%}
+#jump:after{content:"↓";font-size:20px}
+.wrap{width:min(calc(100% - 2 * var(--gutter)),1460px);margin:auto}
+section{padding-block:clamp(62px,7vw,124px);scroll-margin-top:78px}
+h2{font-size:clamp(42px,5vw,84px);font-weight:500;line-height:1.03;letter-spacing:-.065em;text-wrap:balance}
+small{display:block;color:var(--red);margin-bottom:17px}
+#choices{margin:38px 0 0;border-block:1px solid var(--line);gap:0}
+#choices button{padding:23px 12px;flex:auto;position:relative;font-weight:bold;font-size:15px}
+#choices button[aria-pressed=true],#choices button:hover{color:var(--red);box-shadow:inset 0 -3px var(--red)}
+article,.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(35px,6vw,110px);align-items:start}
+article{margin-top:50px}h3{font-size:clamp(29px,2.8vw,48px);letter-spacing:-.05em;line-height:1.08;margin-bottom:26px}
+article p,#bio{color:#484447;margin:14px 0;max-width:64ch}#label{display:block;margin-top:24px}#next{margin-top:3px}
+#repository{margin-top:14px;background:var(--red);color:white}#repository:after{color:var(--red)}
+#lab,figure{border-radius:24px;padding:clamp(22px,3.2vw,52px);min-width:0}
+#lab{background:#f4f2f1}h4{font-size:28px;line-height:1.14;letter-spacing:-.04em}
+#switches{gap:7px}#switches button{padding:10px 15px;border:1px solid #ccc5c3;border-radius:35px;font-weight:bold;font-size:14px}
+#switches button[aria-pressed=true],#switches button:hover{background:var(--ink);color:white;border-color:var(--ink)}
+pre{background:#201b1c;color:white;padding:20px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;margin:22px 0}
+#reason{margin-bottom:0;color:var(--ink)}
+#about{background:#171415;color:white}#about small{color:#ff8177}#bio{color:#eee8e7;font-size:20px;margin:26px 0}
+figure{background:linear-gradient(135deg,#a80902,#580706);align-self:center}figure small{margin:0;color:white!important}#fault{font-size:14px;min-height:43px}
+figure svg{width:100%;margin-top:22px}figure path{fill:none;stroke:white;stroke-width:2}figure rect{fill:#fff}figure text{text-anchor:middle;fill:#241717;font:bold 14px Arial}
+.fail #branch{stroke-dasharray:4 6;opacity:.5}.fail #b rect{fill:#2b1212}.fail #state{fill:white}
+figcaption{font-size:15px}#repos{margin-top:36px}#repos br{display:none}#repos a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:20px 0;gap:12px;font-size:clamp(19px,2vw,34px);letter-spacing:-.03em}
+#repos a:after{content:"↗";color:var(--red)}#repos a:hover{color:var(--red);text-decoration:none}
+footer{background:#870c05;color:white;padding:36px var(--gutter);flex-wrap:wrap;font-weight:bold}
+@media(max-width:850px){.hero{padding-top:92px}.art{min-height:220px}.intro{flex-direction:column;align-items:flex-start}.pitch{width:100%;max-width:520px}.mark{width:min(53vw,350px)}h1{font-size:clamp(53px,10vw,84px)}h1 br{display:none}article,.grid{grid-template-columns:100%;gap:35px}#choices button{padding:15px 9px;font-size:14px}.pitch p{font-size:21px}.actions{margin-top:18px}}
+@media(max-width:540px){header{top:14px}nav{padding:5px}nav a,nav button{font-size:10px;padding:11px 8px;letter-spacing:.04em}#lang{margin-left:2px;padding:8px}nav a:nth-child(4){display:none}.hero{padding-bottom:40px;min-height:92svh}.art{padding:16px 0 32px}.mark{width:65vw}h1 br{display:block}h1{font-size:clamp(54px,15vw,76px)}.eyebrow{font-size:10px;letter-spacing:.07em}.pitch p{font-size:19px}.cta,#repository{font-size:14px;gap:10px;min-height:48px;padding-left:15px}.primary:after,#repository:after{width:32px;line-height:32px}.row{gap:8px}#fault{padding:8px 11px;font-size:12px}article{margin-top:30px}.actions{gap:8px}#choices{margin-top:25px}#choices button{font-size:13px}#lab,figure{padding:19px}footer{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+<body id="home">
+<header><nav><a href="#home" id="homeLink">Início</a><a href="#cases" id="projectsLink">Projetos</a><a href="#about" id="aboutLink">Sobre</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><button id="lang">EN</button></nav></header>
+<main>
+<div class="hero">
+<div class="trails" aria-hidden="true"><i style="--x:5%;--w:31%;--y:14%;--d:-0s"></i><i style="--x:55%;--w:43%;--y:10%;--d:-2.3s"></i><i style="--x:22%;--w:19%;--y:23%;--d:-4.6s"></i><i style="--x:72%;--w:38%;--y:31%;--d:-6.8999999999999995s"></i><i style="--x:-12%;--w:60%;--y:42%;--d:-9.2s"></i><i style="--x:44%;--w:42%;--y:49%;--d:-11.5s"></i><i style="--x:15%;--w:24%;--y:56%;--d:-13.799999999999999s"></i><i style="--x:63%;--w:60%;--y:63%;--d:-16.099999999999998s"></i><i style="--x:-5%;--w:35%;--y:74%;--d:-18.4s"></i><i style="--x:42%;--w:21%;--y:87%;--d:-20.7s"></i><i style="--x:5%;--w:68%;--y:96%;--d:-23s"></i></div>
+<div class="art"><svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
+<g transform="translate(45 12) skewX(-12)">
+<path d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z"/>
+<path d="M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/>
+</g></svg></div>
+<div class="intro"><div><span class="eyebrow">AWS Certified Cloud Practitioner</span><h1>Cleiton <br>Saturnino</h1></div>
+<div class="pitch"><p id="pitch"></p><div class="actions"><a class="cta primary" href="https://www.linkedin.com/in/cleitonsaturnino/" id="contact">LinkedIn</a><a class="cta" id="jump" href="#cases"></a></div></div></div></div>
+<section class="wrap" id="cases"><small id="summary"></small><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · AWS TCC</button><button data-key="crm">03 · CRM de Carreira</button><button data-key="inplanta">04 · INPLANTA AI SDR</button><button data-key="saas">05 · CRM Kadmus</button></div><article aria-live="polite"><div><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a id="repository"></a></div><div id="lab">
+<small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
+<div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
+<pre id="trace"></pre><p id="reason"></p>
+</div></article></section>
+
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="bio"></p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="cta">LinkedIn ↗</a></div>
 <figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
 <path d="M200 0V28M200 70V102H99V143"/><path id="branch" d="M200 102H301V143"/>
 <rect x="75" y="28" width="250" height="42" rx="9"/><text x="200" y="54">Application Load Balancer</text>
 <rect x="15" y="143" width="168" height="46" rx="9"/><text x="99" y="171">EC2 · AZ A ✓</text>
 <g id="b"><rect x="217" y="143" width="168" height="46" rx="9"/><text id="state" x="301" y="171">EC2 · AZ B ✓</text></g></svg>
-<figcaption aria-live="polite" id="caption"></figcaption></figure></div>
-<section id="cases"><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · AWS TCC</button><button data-key="crm">03 · CRM de Carreira</button><button data-key="inplanta">04 · INPLANTA AI SDR</button><button data-key="saas">05 · CRM Kadmus</button></div><article aria-live="polite"><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a id="repository"></a><div id="lab">
-<small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
-<div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
-<pre id="trace"></pre><p id="reason"></p>
-</div></article></section>
-<section><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub ↗</a></p></section></main>
+<figcaption aria-live="polite" id="caption"></figcaption></figure></div></section>
+<section class="wrap"><small>GitHub</small><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub ↗</a></p></section></main>
 <footer>Cleiton Saturnino dos Santos <a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn ↗</a></footer>
 <script>
 const el=id=>document.getElementById(id),url=new URL(location.href);
@@ -194,19 +250,27 @@ function showLab(key){
  el('reason').textContent=lab.options[selected][3+language];
 }
 
+let currentCase='aws';
 function render(){
  document.documentElement.lang=en?'en':'pt-BR';
  const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
  set('lang','EN','PT');set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
- set('jump','Explorar os estudos de caso ↓','Explore case studies ↓');set('sim','Simulação','Simulation');
+ set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
+ set('summary','05 projetos   /   15 cenários interativos','05 projects   /   15 interactive scenarios');
+ set('pitch','Trabalho com suporte técnico, infraestrutura AWS e automação de processos comerciais.','I work in IT support, AWS infrastructure and sales automation.');
+ set('contact','Falar comigo','Contact me');set('jump','Ver projetos','View projects');
+ set('aboutLabel','Sobre mim   /   Bahia, Brasil','About me   /   Bahia, Brazil');
+ set('introTitle','Do suporte técnico à nuvem.','From IT support to cloud.');
+ set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
  document.querySelector('figure').classList.toggle('fail',failed);el('state').textContent='EC2 · AZ B '+(failed?'×':'✓');
  if(failed)set('caption','B falhou na verificação de integridade. Enquanto A estiver saudável, o balanceador direciona as novas requisições a A.','B failed its health check. While A remains healthy, the load balancer routes new requests to A.');
  else set('caption','Duas instâncias saudáveis em zonas distintas recebem tráfego. Simule uma falha para explorar o comportamento do balanceador.','Two healthy instances in separate zones receive traffic. Simulate a failure to explore load balancer behavior.');
- set('heading','Estudos de caso','Case studies');set('label','Como eu validaria','How I would validate it');set('recent','Repositórios públicos recentes','Recent public repositories');
- const hash=location.hash.slice(1),key=Object.hasOwn(cases,hash)?hash:'aws';
+ set('heading','Estudos de caso','Case studies');set('label','Como eu validaria','How I would validate it');set('recent','Repositórios recentes','Recent repositories');
+ const hash=location.hash.slice(1),key=Object.hasOwn(cases,hash)?hash:currentCase;
+ currentCase=key;
  el('repository').href='https://github.com/CleitonSaturninoDosSantos/'+repositories[key];
- set('repository','Ver projeto no GitHub ↗','View project on GitHub ↗');
+ set('repository','Ver projeto no GitHub','View project on GitHub');
  el('choices').querySelector('[data-key="crm"]').textContent=en?'03 · Career CRM':'03 · CRM de Carreira';
  showLab(key);
  document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
@@ -215,7 +279,7 @@ function render(){
 el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
 el('fault').onclick=()=>{failed=!failed;render()};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
-window.onpopstate=render;render();
+window.onpopstate=()=>{if(Object.hasOwn(cases,location.hash.slice(1))) render()};render();
 if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView();
 if(location.protocol==="https:") fetch('https://api.github.com/users/CleitonSaturninoDosSantos/repos?sort=pushed&per_page=6').then(r=>r.ok?r.json():[]).then(list=>{
  const links=list.filter(x=>!x.private&&!x.fork&&/^[a-zA-Z0-9_.-]+$/.test(x.name)).slice(0,3).map(x=>{let a=document.createElement('a');a.href='https://github.com/CleitonSaturninoDosSantos/'+x.name;a.textContent=x.name;a.style.overflowWrap='anywhere';return a});
