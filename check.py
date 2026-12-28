@@ -26,6 +26,17 @@ with sync_playwright() as engine:
                 resolve(start !== getComputedStyle(runner).strokeDashoffset))))
         }""", timeout=5000)
         assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length >= 8')
+        assert page.locator('.runner').first.evaluate("""e => {
+            const lap = e.getAnimations()[0]
+            lap.pause()
+            const offsets = [0, 600, 2400, 4200].map(t => {
+                lap.currentTime = t
+                return parseFloat(getComputedStyle(e).strokeDashoffset)
+            })
+            lap.play()
+            return offsets[0] === 144 && offsets[1] < -50 &&
+                Math.abs(offsets[2] + 1056) < 1 && offsets[3] < -1900
+        }""")
         page.click('#motion')
         assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
         assert page.locator('.joined').evaluate("e => getComputedStyle(e).opacity == '1'")
