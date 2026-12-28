@@ -36,8 +36,48 @@ def expect_passage(page, mode):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_opening(page, lang, motto):
+    # Seek the real CSS animations to deterministic frames. The caption and final
+    # alignment are still computed by the production code.
+    page.goto(ORIGIN + '/?lang=' + lang)
+    page.wait_for_function('!!window.seekIntro', timeout=5000)
+    assert page.locator('.cs-opening').get_attribute('aria-hidden') == 'true'
+    assert page.locator('.cs-opening').evaluate("e => getComputedStyle(e).pointerEvents") == 'none'
+    assert not page.locator('.cs-passage').is_visible()
+
+    page.evaluate('seekIntro(.29)')
+    strokes = page.locator('.cs-stroke')
+    top, bottom = [item.bounding_box() for item in strokes.all()]
+    assert top['y'] < bottom['y'] and top['x'] < bottom['x']
+    assert top['height'] > top['width'] and bottom['height'] > bottom['width']
+    assert page.locator('.cs-caption').text_content() == motto
+    assert page.locator('.cs-signature').evaluate('e => getComputedStyle(e).opacity') == '0'
+    page.evaluate('seekIntro(.72)')
+    assert page.locator('.cs-caption').text_content() == 'Cleiton Saturnino'
+    assert page.locator('.cs-signature').evaluate('e => getComputedStyle(e).opacity') == '1'
+    assert strokes.first.evaluate('e => getComputedStyle(e).opacity') == '0'
+    page.evaluate('seekIntro(.98)')
+    target = page.locator('.hero .mark').bounding_box()
+    actual = page.locator('.cs-stage svg').bounding_box()
+    assert all(abs(actual[k] - target[k]) < 2 for k in target), (actual, target)
+    page.keyboard.press('Escape')
+    assert not page.locator('.cs-opening').is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_navigation(page):
     page.add_init_script("""document.addEventListener('animationstart', event => {
+        if (event.animationName === 'cs-opening') {
+            const animations = event.target.getAnimations({subtree: true})
+            animations.forEach(a => a.pause())
+            window.seekIntro = progress => {
+                for (const animation of animations) {
+                    animation.currentTime = animation.effect.getTiming().duration * progress
+                }
+                return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))
+            }
+            return
+        }
         if (event.animationName !== 'cs-reveal') return
         const screen = event.target
         window.passage = {
@@ -49,8 +89,8 @@ def check_navigation(page):
             clicks: getComputedStyle(screen).pointerEvents
         }
     })""")
-    page.goto(ORIGIN + '/')
-    expect_passage(page, 'intro')
+    check_opening(page, 'en', 'Always evolving')
+    check_opening(page, 'pt', 'Sempre em evolução')
     page.locator('#servicesLink').press('Enter')
     page.wait_for_url(ORIGIN + '/marketing/')
     expect_passage(page, 'route')
@@ -81,6 +121,7 @@ def check_navigation(page):
     page.locator('a[href="/?lang=en#inplanta"]').click()
     page.wait_for_url(ORIGIN + '/?lang=en#inplanta')
     assert not page.locator('.cs-passage').is_visible()
+    assert not page.locator('.cs-opening').is_visible()
     assert page.locator('[data-key=inplanta]').get_attribute('aria-pressed') == 'true'
 
 
@@ -93,6 +134,15 @@ with sync_playwright() as engine:
         page.route('https://api.github.com/**', lambda route: route.fulfill(json=[
             {'name': 'public-demo'}, {'name': 'private-demo', 'private': True}]))
         page.route(ORIGIN + '/**', serve)
+        page.goto(ORIGIN + '/')
+        page.locator('.cs-opening').wait_for(state='visible', timeout=5000)
+        page.locator('.cs-opening').wait_for(state='hidden', timeout=6000)
+        assert not page.locator('html[data-passage]').count()
+        page.emulate_media(reduced_motion='reduce')
+        page.reload()
+        assert not page.locator('.cs-opening').is_visible()
+        assert page.locator('.mark').is_visible()
+        page.emulate_media(reduced_motion='no-preference')
         check_navigation(page)
         page.goto('https://portfolio.test/?lang=en#crm')
         assert 'opening' in page.inner_text('#question')
