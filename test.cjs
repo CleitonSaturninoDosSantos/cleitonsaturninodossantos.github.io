@@ -3,8 +3,9 @@ const html=fs.readFileSync('index.html','utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 function element(){return {classList:{toggle(){}},setAttribute(k,v){this[k]=v},scrollIntoView(){},style:{},children:[],replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}}}
 async function test(offline){
-const controls=[...html.matchAll(/data-key="(.*?)"/g)].map(m=>Object.assign(element(),{dataset:{key:m[1]}}));
+const controls=[...html.matchAll(/<button data-key="(.*?)"/g)].map(m=>Object.assign(element(),{dataset:{key:m[1]}}));
 const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(m=>[m[1],element()]));
+ids.choices.querySelector = selector => controls.find(c=>selector==='[data-key="'+c.dataset.key+'"]');
 const location=new URL('https://portfolio.test/?lang=en#crm');
 function navigate(a,b,u){location.href=new URL(u,location).href}
 const document={getElementById:id=>ids[id],documentElement:{},querySelectorAll:()=>controls,querySelector:element,createElement:element};
@@ -13,15 +14,18 @@ if(offline)throw Error('offline');
 return {ok:true,json:()=>[{name:'ok'},{private:true,name:'hidden'},{name:'fork',fork:true},{name:'invalid/name'}]}}});
 assert.match(ids.question.textContent,/opening/);
 ids.lang.onclick();
-for(const [i,word] of ['tráfego','matrículas','vaga'].entries()){
+for(const [i,word] of ['tráfego','matrículas','vaga','corretor','carteiras'].entries()){
 controls[i].onclick();assert.ok(ids.question.textContent.includes(word));assert.equal(controls[i]['aria-pressed'],true)}
 const samples=[
  [/404 Not Found/,/Connection refused/,/200 OK/],
  [/DesiredCapacity: "1"/,/DesiredCapacity: "4"/,/DesiredCapacity: "7"/],
- [/newsletter/,/login_required/,/DEMO-8/]
+ [/newsletter/,/login_required/,/DEMO-8/],
+ [/quartos/,/Talvez/,/corretor/],
+ [/A\/42/,/B\/42/,/403/]
 ];
 for(const [i,control] of controls.entries()){
  control.onclick();
+ assert.equal(ids.repository.href,'https://github.com/CleitonSaturninoDosSantos/'+["aws-cloud-labs","aws-enrollment-platform","career-crm-automation","inplanta-ai-sdr","kadmus-crm-saas"][i]);
  for(const [j,pattern] of samples[i].entries()){
   ids['choice'+j].onclick();
   assert.match(ids.trace.textContent,pattern);

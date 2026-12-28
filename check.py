@@ -16,7 +16,7 @@ with sync_playwright() as engine:
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
         page.click('#lang')
-        for key, token in [('kadmus','matrículas'), ('aws','tráfego'), ('crm','vaga')]:
+        for key, token in [('kadmus','matrículas'), ('aws','tráfego'), ('inplanta','corretor'), ('saas','carteiras'), ('crm','vaga')]:
             page.click('[data-key='+key+']')
             assert token in page.inner_text('#question')
             for option in range(3):

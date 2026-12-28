@@ -2,7 +2,7 @@
 
 [Português](https://cleitonsaturninodossantos.github.io/) · [English](https://cleitonsaturninodossantos.github.io/?lang=en)
 
-Reuni três experiências com papéis distintos. Executei o laboratório orientado do Cloud Trilhas, participei do TCC da equipe Kadmus e estruturei o CRM de Carreira. A simulação é didática e não se conecta a uma conta AWS.
+Reuni cinco experiências com papéis distintos. Executei o laboratório orientado do Cloud Trilhas, participei do TCC da equipe Kadmus e estruturei o CRM de Carreira. Também desenhei a qualificação de leads da INPLANTA e a separação de carteiras do CRM Kadmus. A simulação é didática e não se conecta a uma conta AWS.
 
 ## Execução e testes
 
@@ -21,5 +21,7 @@ Os exemplos abaixo são simulações no navegador. Nenhum cenário acessa a AWS 
 | [AWS](https://cleitonsaturninodossantos.github.io/#aws) | Comparar resposta local, porta e rota HTTP com a verificação do balanceador | A resposta local não comprova conectividade externa. |
 | [Kadmus](https://cleitonsaturninodossantos.github.io/#kadmus) | Conferir se a capacidade desejada está entre 2 e 6 instâncias | Exemplo parcial de CloudFormation, sem implantação ou teste de carga. |
 | [CRM](https://cleitonsaturninodossantos.github.io/#crm) | Distinguir duplicidade de vaga, login pendente e envio confirmado | Eventos e comprovante fictícios, sem integração com o portal. |
+| [INPLANTA](https://cleitonsaturninodossantos.github.io/#inplanta) | Perguntar, esclarecer ou transferir ao corretor | Nenhuma mensagem enviada. |
+| [CRM Kadmus](https://cleitonsaturninodossantos.github.io/#saas) | Identificar a organização do usuário | Regras ilustrativas sem conexão com um banco real. |
 
 Referências técnicas da AWS · [Health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [Auto Scaling no CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html)
