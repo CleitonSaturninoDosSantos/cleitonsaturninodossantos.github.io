@@ -8,11 +8,19 @@ const ids=Object.fromEntries([...html.matchAll(/ id="(.*?)"/g)].map(m=>[m[1],ele
 ids.choices.querySelector = selector => controls.find(c=>selector==='[data-key="'+c.dataset.key+'"]');
 const location=new URL('https://portfolio.test/?lang=en#crm');
 function navigate(a,b,u){location.href=new URL(u,location).href}
-const document={getElementById:id=>ids[id],documentElement:{},querySelectorAll:()=>controls,querySelector:element,createElement:element};
+const flags=new Set();
+const document={getElementById:id=>ids[id],documentElement:{
+ hasAttribute:key=>flags.has(key),
+ toggleAttribute(key){if(flags.has(key))flags.delete(key);else flags.add(key)}
+},querySelectorAll:()=>controls,querySelector:element,createElement:element};
 vm.runInNewContext(script,{document,window:{},location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
 if(offline)throw Error('offline');
 return {ok:true,json:()=>[{name:'ok'},{private:true,name:'hidden'},{name:'fork',fork:true},{name:'invalid/name'}]}}});
 assert.match(ids.question.textContent,/opening/);
+ids.motion.onclick();
+assert.equal(ids.motion['aria-label'],'Play animation');
+ids.motion.onclick();
+assert.equal(ids.motion['aria-label'],'Pause animation');
 ids.lang.onclick();
 for(const [i,word] of ['tráfego','matrículas','vaga','corretor','carteiras'].entries()){
 controls[i].onclick();assert.ok(ids.question.textContent.includes(word));assert.equal(controls[i]['aria-pressed'],true)}

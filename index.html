@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR" data-portfolio><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
 <meta name="theme-color" content="#00534c">
 <meta name="description" content="Cleiton Saturnino • Suporte técnico, infraestrutura AWS e automação. Experimente 15 cenários em cinco projetos.">
@@ -38,6 +38,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/motion.css">
+<script src="assets/motion.js"></script>
 <style>*{box-sizing:border-box}
 :root{--racing:#00665e;--lime:#cedc00;--ink:#0a2221;--line:#d1dfdc;--gutter:clamp(20px,6vw,128px)}
 body{margin:0;color:var(--ink);font:17px/1.56 Arial,Helvetica,sans-serif;letter-spacing:-.015em}
@@ -57,18 +59,18 @@ nav a:hover,nav button:hover{color:var(--lime);background:#ffffff14;text-decorat
 .mark{display:block;overflow:visible;pointer-events:none}.hero{overflow:hidden}
 #motion{position:absolute;bottom:3px;right:0;border-radius:50%;border:1px solid #ffffff69;color:white;background:#00231f65;width:42px;height:42px;display:grid;place-items:center}
 #motion:hover{border-color:var(--lime);color:var(--lime)}
-.play,.kinetic,.hero[data-still] .pause{display:none}
-.hero[data-still] .play{display:block}
-.hero[data-still] .trails i{animation:none;left:var(--x)}.hero[data-still] .mark *{animation:none!important}
+.play,.kinetic,html[data-still] .hero .pause{display:none}
+html[data-still] .hero .play{display:block}
+html[data-still] .hero .trails i{animation:none;left:var(--x)}html[data-still] .hero .mark *{animation:none!important}
 .trails i:nth-child(even){animation-duration:3.4s}
 @media(prefers-reduced-motion:reduce){.trails i{left:var(--x)}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @media(prefers-reduced-motion:no-preference){
-.hero:not([data-still]) .kinetic{display:inline}
-.hero:not([data-still]) .engine{transform-origin:50% 50%;animation:thrust 4.8s ease-in-out infinite}
-.hero:not([data-still]) .runner{animation:lap 4.8s linear infinite}
-.hero:not([data-still]) .wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
-.hero:not([data-still]) .wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
+html:not([data-still]) .hero .kinetic{display:inline}
+html:not([data-still]) .hero .engine{transform-origin:50% 50%;animation:thrust 4.8s ease-in-out infinite}
+html:not([data-still]) .hero .runner{animation:lap 4.8s linear infinite}
+html:not([data-still]) .hero .wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
+html:not([data-still]) .hero .wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
 @keyframes lap{
  0%{stroke-dashoffset:var(--origin);animation-timing-function:cubic-bezier(.38,.26,.68,.56)}
  50%{stroke-dashoffset:var(--half);animation-timing-function:cubic-bezier(.32,.44,.62,.74)}
@@ -151,6 +153,11 @@ footer a{color:var(--lime)}
 @media(max-width:390px){nav a{padding-inline:5px;letter-spacing:0}#lang{margin-left:0}}
 </style>
 <body id="home">
+<div class="cs-passage" hidden aria-hidden="true">
+  <svg viewBox="0 0 424 222" focusable="false">
+    <use href="#cs-shape"/><use href="#cs-shape"/>
+  </svg>
+</div>
 <header><nav><a href="#home" id="homeLink">Início</a><a href="#cases" id="projectsLink">Projetos</a><a id="servicesLink" href="/marketing/">Serviços</a><a href="#about" id="aboutLink">Sobre</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><button id="lang">EN</button></nav></header>
 <main>
 <div class="hero" id="hero">
@@ -387,15 +394,14 @@ function showLab(key){
 }
 
 let currentCase='aws';
-let still=false
 function motionLabel(){
+ const still=document.documentElement.hasAttribute("data-still")
  const title=still?(en?'Play animation':'Reproduzir animação'):(en?'Pause animation':'Pausar animação')
  el('motion').setAttribute('aria-label',title)
  el('motion').setAttribute('title',title)
 }
 el('motion').onclick=()=>{
- still=!still
- el('hero').toggleAttribute('data-still',still)
+ document.documentElement.toggleAttribute('data-still')
  motionLabel()
 }
 function render(){
