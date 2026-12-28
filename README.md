@@ -6,7 +6,9 @@ Reuni cinco experiências com papéis distintos. Executei o laboratório orienta
 
 ## Execução e testes
 
-Abra index.html em um navegador. A consulta de repositórios públicos só é feita em HTTPS. Na ausência da API, o link do GitHub continua disponível.
+Para testar as transições entre o portfólio e Serviços, execute `python -m http.server 8000 --bind 127.0.0.1` na raiz do projeto e abra [o portfólio local](http://127.0.0.1:8000/). O botão de pausa na capa desativa a animação nesta aba. A preferência do sistema por movimento reduzido também é respeitada.
+
+A consulta de repositórios públicos só é feita em HTTPS. Na ausência da API, o link do GitHub continua disponível.
 
 - Execute `node test.cjs` com Node 20 ou superior para testar a lógica com dados simulados.
 - Em um ambiente virtual Python, instale `pip install playwright==1.51.0` e `playwright install chromium`. Execute `python check.py` para testar as duas larguras, os idiomas e a simulação no navegador.

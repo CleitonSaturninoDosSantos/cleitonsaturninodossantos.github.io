@@ -13,12 +13,23 @@
 
 The interactive case studies use synthetic data. They do not provision AWS resources, submit job applications, send WhatsApp messages or connect to private CRM records.
 
+## Page transitions
+
+[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The opening on the home page lasts 1080 ms. Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
+
+[Motion behavior](../assets/motion.js) uses the browser's page reveal event to blend the outgoing page into the incoming one. When that API is unavailable, the incoming page can still play the animation for same-origin referrals. The links remain ordinary anchors. No click interception, network request for the logo, navigation timer or scroll lock is needed.
+
+- A fragment link goes straight to its destination, including direct project URLs. Back and forward navigation skip the intro.
+- Keyboard, pointer, wheel and touch input dismiss the screen. It is hidden from assistive technology.
+- The pause button on the home page applies to the tab via session storage when available. System reduced motion takes precedence.
+- To verify manually, open the home page, follow **Serviços**, choose **EN** and use the CS mark to return. Repeat after pausing and with reduced motion. Open a project link directly and verify the selected case.
+
 ## Quality gates
 
 | Gate | What it checks | What it does not prove |
 | --- | --- | --- |
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
-| Playwright | 360 px and 1366 px viewports, language paths, interactive cases, reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
+| Playwright | 360 px and 1366 px viewports, CS assembly and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
 

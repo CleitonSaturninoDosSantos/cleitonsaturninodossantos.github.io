@@ -1,6 +1,88 @@
 """Offline browser checks. Set CHROMIUM to use a system browser."""
 import os
+from urllib.parse import parse_qs, urlparse, urlsplit
+
 from playwright.sync_api import sync_playwright
+
+
+ORIGIN = 'https://portfolio.test'
+FILES = {
+    '/': 'index.html',
+    '/marketing/': 'marketing/index.html',
+    '/marketing/en/': 'marketing/en/index.html',
+    '/assets/motion.js': 'assets/motion.js',
+    '/assets/motion.css': 'assets/motion.css',
+}
+
+
+def serve(route):
+    path = FILES.get(urlsplit(route.request.url).path)
+    if path:
+        route.fulfill(path=path)
+    else:
+        route.fulfill(status=404)
+
+
+def expect_passage(page, mode):
+    # The event is recorded at first paint, even if CI is slow to resume Python.
+    page.wait_for_function("window.passage !== undefined", timeout=5000)
+    sample = page.evaluate("window.passage")
+    assert sample['mode'] == mode, sample
+    assert sample['width'] > 100 and sample['shape'] > 300, sample
+    assert sample['halves'] == 2 and sample['line'] == '2px', sample
+    assert sample['clicks'] == 'none', sample
+    page.wait_for_function("!document.documentElement.hasAttribute('data-passage')", timeout=5000)
+    assert not page.locator('.cs-passage').is_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def check_navigation(page):
+    page.add_init_script("""document.addEventListener('animationstart', event => {
+        if (event.animationName !== 'cs-reveal') return
+        const screen = event.target
+        window.passage = {
+            mode: document.documentElement.dataset.passage,
+            width: screen.querySelector('svg').getBoundingClientRect().width,
+            shape: screen.querySelector('use').getBBox().width,
+            halves: screen.querySelectorAll('use').length,
+            line: getComputedStyle(screen,'::after').height,
+            clicks: getComputedStyle(screen).pointerEvents
+        }
+    })""")
+    page.goto(ORIGIN + '/')
+    expect_passage(page, 'intro')
+    page.locator('#servicesLink').press('Enter')
+    page.wait_for_url(ORIGIN + '/marketing/')
+    expect_passage(page, 'route')
+    page.locator('nav a[href="#simulador"]').click()
+    assert page.url.endswith('#simulador') and not page.locator('.cs-passage').is_visible()
+    page.locator('nav a[href="/marketing/en/"]').click()
+    page.wait_for_url(ORIGIN + '/marketing/en/')
+    expect_passage(page, 'route')
+    page.locator('nav a[aria-label="Portfolio"]').click()
+    page.wait_for_url(ORIGIN + '/?lang=en')
+    expect_passage(page, 'route')
+    page.click('#motion')
+    page.click('#offerLink')
+    page.wait_for_url(ORIGIN + '/marketing/en/')
+    assert page.locator('html').get_attribute('data-still') is not None
+    assert not page.locator('.cs-passage').is_visible()
+    assert page.locator('.pulse').first.evaluate('e => !e.getAnimations().length')
+    page.go_back()
+    assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
+    assert not page.locator('.cs-passage').is_visible()
+    page.click('#motion')
+    page.emulate_media(reduced_motion='reduce')
+    page.click('#servicesLink')
+    page.wait_for_url(ORIGIN + '/marketing/en/')
+    assert not page.locator('.cs-passage').is_visible()
+    assert page.evaluate("window.passage === undefined")
+    page.emulate_media(reduced_motion='no-preference')
+    page.locator('a[href="/?lang=en#inplanta"]').click()
+    page.wait_for_url(ORIGIN + '/?lang=en#inplanta')
+    assert not page.locator('.cs-passage').is_visible()
+    assert page.locator('[data-key=inplanta]').get_attribute('aria-pressed') == 'true'
+
 
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
@@ -10,7 +92,8 @@ with sync_playwright() as engine:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('https://api.github.com/**', lambda route: route.fulfill(json=[
             {'name': 'public-demo'}, {'name': 'private-demo', 'private': True}]))
-        page.route('https://portfolio.test/**', lambda route: route.fulfill(path='index.html'))
+        page.route(ORIGIN + '/**', serve)
+        check_navigation(page)
         page.goto('https://portfolio.test/?lang=en#crm')
         assert 'opening' in page.inner_text('#question')
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
@@ -68,7 +151,6 @@ with sync_playwright() as engine:
         assert 'saudáveis' in page.inner_text('#caption')
         assert not errors, errors
         for route, language in [('marketing/', 'pt-BR'), ('marketing/en/', 'en')]:
-            page.route('https://portfolio.test/' + route, lambda r: r.fulfill(path=route+'index.html'))
             page.goto('https://portfolio.test/' + route)
             assert page.locator('html').get_attribute('lang') == language
             assert '500' in page.inner_text('#m2') and '4%' in page.inner_text('#m3')
@@ -82,7 +164,6 @@ with sync_playwright() as engine:
             for idx in range(1, 4):
                 page.click(f'[data-offer="{idx}"]')
                 assert page.input_value('#service') == str(idx)
-                from urllib.parse import urlparse, parse_qs
                 link = urlparse(page.locator('#whats').get_attribute('href'))
                 assert link.netloc == 'wa.me' and link.path == '/5531920077792'
                 assert parse_qs(link.query)['text'] == [page.inner_text('#message')]
@@ -90,5 +171,6 @@ with sync_playwright() as engine:
             page.locator('summary').first.click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert not errors, errors
-        print(width, theme, 'OK')
+        print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
+        page.close()
     browser.close()
