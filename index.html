@@ -22,48 +22,32 @@ nav a:hover,nav button:hover{color:var(--lime);background:#ffffff14;text-decorat
 .mark{display:block;overflow:visible;pointer-events:none}.hero{overflow:hidden}
 #motion{position:absolute;bottom:3px;right:0;border-radius:50%;border:1px solid #ffffff69;color:white;background:#00231f65;width:42px;height:42px;display:grid;place-items:center}
 #motion:hover{border-color:var(--lime);color:var(--lime)}
-.play,.bars,.pieces,.speed,.hero[data-still] .pause{display:none}
+.play,.kinetic,.hero[data-still] .pause{display:none}
 .hero[data-still] .play{display:block}
 .hero[data-still] .trails i{animation-play-state:paused}
+.trails i:nth-child(even){animation-duration:3.4s}
+@media(prefers-reduced-motion:reduce){.trails i{left:var(--x)}}
 @media(prefers-reduced-motion:reduce){#motion{display:none}}
 @media(prefers-reduced-motion:no-preference){
-.hero:not([data-still]) .mark{--cycle:8.4s}
-.hero:not([data-still]) .joined{animation:lockup var(--cycle) linear infinite both}
-.hero:not([data-still]) .pieces,.hero:not([data-still]) .bars,.hero:not([data-still]) .speed{display:inline}
-.blade{animation:blade-in var(--cycle) cubic-bezier(.2,.7,.2,1) infinite both;--ax:88px;--ay:-110px}
-.second{--ax:-88px;--ay:110px;animation-delay:.04s}
-.slice{animation:assemble var(--cycle) cubic-bezier(.24,.76,.22,1) var(--lag) infinite both}
-.speed{animation:sweep var(--cycle) ease-in-out infinite both}
-@keyframes lockup{
- 0%,23%,66%,100%{opacity:0}
- 25%,60%{opacity:1}
+.hero:not([data-still]) .kinetic{display:inline}
+.hero:not([data-still]) .engine{transform-origin:50% 50%;animation:thrust 4.8s ease-in-out infinite}
+.runner{animation:lap 4.8s linear infinite}
+.wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
+.wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
+@keyframes lap{
+ 0%{stroke-dashoffset:var(--origin);animation-timing-function:cubic-bezier(.38,.26,.68,.56)}
+ 50%{stroke-dashoffset:calc(var(--origin) - 1200);animation-timing-function:cubic-bezier(.32,.44,.62,.74)}
+ 100%{stroke-dashoffset:calc(var(--origin) - 2400)}
 }
-@keyframes blade-in{
- 0%,100%{opacity:1;transform:translate(0,0);fill:white}
- 6%,10%{opacity:1;transform:translate(0,0);fill:white}
- 14%{opacity:.95;transform:translate(0,0);fill:#cedc00}
- 22%,94%{opacity:0;transform:translate(var(--ax),var(--ay));fill:#32e2bd}
- 98%{opacity:.95;transform:translate(0,0);fill:#94ffdf}
+@keyframes thrust{
+ 0%,100%{transform:translateX(-3px) scale(.994)}
+ 50%{transform:translateX(4px) scale(1.022)}
 }
-@keyframes assemble{
- 0%,10%{opacity:0;transform:translate(var(--x),var(--y));fill:#38e6bd}
- 14%{opacity:.85;transform:translate(var(--tx),var(--ty));fill:#a0ffee;filter:drop-shadow(var(--dx) var(--dy) 0 #3ff9ce66)}
- 21%,25%,61%,68%{opacity:1;transform:translate(0,0);fill:white}
- 27%,59%{opacity:0;transform:translate(0,0);fill:white}
- 73%{opacity:1;transform:translate(var(--sx),var(--sy));fill:#eafffa;filter:drop-shadow(var(--dx) var(--dy) 0 #34e4c257)}
- 79%,91%{opacity:1;transform:translate(0,0);fill:white}
- 94%{opacity:.97;transform:translate(var(--dx),var(--dy))}
- 99%,100%{transform:translate(var(--x),var(--y));opacity:0;fill:#50e7ce}
-}
-@keyframes sweep{
- 0%,10%,66%,93%{opacity:0;transform:translate(-45px,56px)}
- 15%,73%,97%{opacity:.65;transform:translate(0,0)}
- 23%,48%,81%,90%,100%{opacity:0;transform:translate(55px,-69px)}
-}
+@keyframes slipstream{to{stroke-dashoffset:400}}
 }
 .trails{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.trails i{position:absolute;width:var(--w);height:1px;left:var(--x);top:var(--y);background:linear-gradient(90deg,transparent,#37f5cbad,transparent);animation:travel 11s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes travel{from{transform:translateX(-15%);opacity:.35}to{transform:translateX(22%);opacity:1}}
+.trails i{position:absolute;width:var(--w);height:1px;left:0;top:var(--y);background:linear-gradient(90deg,transparent,#37f5cbad,transparent);animation:travel 5.3s linear infinite;animation-delay:var(--d)}
+@keyframes travel{from{transform:translateX(100vw);opacity:.6}to{transform:translateX(-100%);opacity:.6}}
 .intro,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .intro{align-items:flex-end;width:100%;max-width:1680px;margin:auto}
 .eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.13em}
@@ -143,29 +127,38 @@ footer a{color:var(--lime)}
 <path d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z"/>
 <path d="M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/>
 </g>
-<clipPath id="slice0"><polygon points="-40.9,0 204,0 26.400000000000006,222 -218.5,222"/></clipPath>
-<clipPath id="slice1"><polygon points="203.1,0 277,0 99.4,222 25.5,222"/></clipPath>
-<clipPath id="slice2"><polygon points="276.1,0 354,0 176.4,222 98.50000000000003,222"/></clipPath>
-<clipPath id="slice3"><polygon points="353.1,0 427,0 249.4,222 175.50000000000003,222"/></clipPath>
-<clipPath id="slice4"><polygon points="426.1,0 665,0 487.4,222 248.50000000000003,222"/></clipPath>
-<linearGradient id="streak" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#38ffcb" stop-opacity="0"/><stop offset=".55" stop-color="#bcfff3"/><stop offset="1" stop-color="#cedc00" stop-opacity="0"/></linearGradient>
+<clipPath id="letter-window"><use href="#cs-shape"/></clipPath>
+<linearGradient id="alloy" x2="0" y2="1">
+ <stop stop-color="#fff"/><stop offset=".48" stop-color="#e0fff8"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#aeede2"/>
+</linearGradient>
+<path id="circuit" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375"/>
 </defs>
-<g class="speed" fill="none" stroke="url(#streak)" stroke-width="1.1"><path d="M-42 210L151 -31M84 275L329 -31M245 253L470 -28M292 255L442 67"/></g>
-<g class="bars">
-<path class="blade" d="M218 9H271L139 174H86Z"/>
-<path class="blade second" d="M285 48H338L206 213H153Z"/>
+<g class="kinetic wake" fill="none" stroke-linecap="round">
+<path pathLength="800" style="--lag:-0.5s;--pace:2.3s" d="M-410 52 H-140 C-10 52 20 24 145 24 S343 30 428 30 H840"/>
+<path pathLength="800" style="--lag:-1.36s;--pace:1.68s" d="M-410 77 H-140 C-10 77 20 58 145 58 S343 62 428 62 H840"/>
+<path pathLength="800" style="--lag:-2.1s;--pace:2s" d="M-410 102 H-140 C-10 102 20 92 145 92 S343 94 428 94 H840"/>
+<path pathLength="800" style="--lag:-0.2s;--pace:1.52s" d="M-410 127 H-140 C-10 127 20 126 145 126 S343 126 428 126 H840"/>
+<path pathLength="800" style="--lag:-1.8s;--pace:2.12s" d="M-410 152 H-140 C-10 152 20 160 145 160 S343 158 428 158 H840"/>
+<path pathLength="800" style="--lag:-1.04s;--pace:1.75s" d="M-410 177 H-140 C-10 177 20 194 145 194 S343 190 428 190 H840"/>
 </g>
-<g class="joined"><use href="#cs-shape"/></g>
-<g class="pieces"><g class="slice" style="--x:-48px;--y:60px;--sx:-10.56px;--sy:13.2px;--tx:-15.36px;--ty:19.2px;--dx:3.12px;--dy:-3.9000000000000004px;--lag:0.06s">
-<g clip-path="url(#slice0)"><use href="#cs-shape"/></g></g>
-<g class="slice" style="--x:101px;--y:-126px;--sx:22.22px;--sy:-27.72px;--tx:32.32px;--ty:-40.32px;--dx:-6.565px;--dy:8.19px;--lag:0s">
-<g clip-path="url(#slice1)"><use href="#cs-shape"/></g></g>
-<g class="slice" style="--x:-65px;--y:81px;--sx:-14.3px;--sy:17.82px;--tx:-20.8px;--ty:25.92px;--dx:4.2250000000000005px;--dy:-5.265000000000001px;--lag:0.09s">
-<g clip-path="url(#slice2)"><use href="#cs-shape"/></g></g>
-<g class="slice" style="--x:74px;--y:-92px;--sx:16.28px;--sy:-20.24px;--tx:23.68px;--ty:-29.44px;--dx:-4.8100000000000005px;--dy:5.98px;--lag:0.035s">
-<g clip-path="url(#slice3)"><use href="#cs-shape"/></g></g>
-<g class="slice" style="--x:-46px;--y:57px;--sx:-10.12px;--sy:12.540000000000001px;--tx:-14.72px;--ty:18.240000000000002px;--dx:2.99px;--dy:-3.705px;--lag:0.12s">
-<g clip-path="url(#slice4)"><use href="#cs-shape"/></g></g></g>
+<g class="engine">
+ <g class="joined" fill="url(#alloy)"><use href="#cs-shape"/></g>
+ <g class="kinetic" clip-path="url(#letter-window)">
+  <g transform="translate(45 12) skewX(-12)" fill="none" stroke-linecap="round" class="laps">
+   <use href="#circuit" stroke="#016b61" stroke-width="1.4" opacity=".26"/>
+   <use href="#circuit" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
+   <use href="#circuit" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
+   <use class="runner" href="#circuit" stroke="#24e7c1" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144"/>
+   <use class="runner" href="#circuit" stroke="#019688" stroke-width="12" stroke-dasharray="107 493" style="--origin:107"/>
+   <use class="runner" href="#circuit" stroke="#003d39" stroke-width="7" stroke-dasharray="73 527" style="--origin:73"/>
+   <use class="runner" href="#circuit" stroke="#cedc00" stroke-width="5" stroke-dasharray="38 562" style="--origin:38"/>
+   <use class="runner" href="#circuit" stroke="#003d39" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0"/>
+   <use class="runner" href="#circuit" stroke="#ddf617" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0"/>
+   <use class="runner" href="#circuit" stroke="#007567" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75"/>
+   <use class="runner" href="#circuit" stroke="#007567" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94"/>
+  </g>
+ </g>
+</g>
 </svg>
 <button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação"><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="M5 3l12 7-12 7z"/></svg></button>
 </div>

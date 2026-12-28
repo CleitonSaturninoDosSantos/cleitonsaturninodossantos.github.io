@@ -16,12 +16,21 @@ with sync_playwright() as engine:
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
         page.emulate_media(reduced_motion='no-preference')
-        assert page.locator('.mark .slice').count() == 5
+        assert page.locator('.mark .runner').count() == 8
+        assert page.locator('.mark .blade, .mark .slice, .mark .bars').count() == 0
+        assert page.locator('.joined').is_visible()
+        page.wait_for_function("""() => {
+            const runner = document.querySelector('.runner')
+            const start = getComputedStyle(runner).strokeDashoffset
+            return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() =>
+                resolve(start !== getComputedStyle(runner).strokeDashoffset))))
+        }""", timeout=5000)
         assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length >= 8')
         page.click('#motion')
         assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
         assert page.locator('.joined').evaluate("e => getComputedStyle(e).opacity == '1'")
-        assert not page.locator('.pieces').is_visible()
+        assert not page.locator('.laps').is_visible()
+        assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length === 0')
         page.click('#motion')
         assert page.locator('#motion').get_attribute('aria-label') == 'Pause animation'
         page.emulate_media(reduced_motion='reduce')
