@@ -54,3 +54,45 @@ assert.equal(ids.repos.children.length,offline?0:2);
 if(!offline)assert.equal(ids.repos.children[0].textContent,'ok');
 }
 Promise.all([test(true),test(false)]).then(()=>console.log('OK: routes, languages, cases, failure, recovery, API filtering and offline fallback'));
+
+// Keep both localized editions in sync with the same calculator and WhatsApp topic.
+for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/index.html','en']]) {
+ const source=fs.readFileSync(file,'utf8')
+ const hook=()=>({style:{},addEventListener(event,fn){this[event]=fn},setAttribute(k,v){this[k]=v}})
+ const inputs=[...source.matchAll(/<input type="number" [^>]*?value="(\d+)"/g)].map(([,v])=>({...hook(),value:v,defaultValue:v,get valueAsNumber(){return Number(this.value)},validity:{valid:true}}))
+ assert.equal(inputs.length,5)
+ const nodes=Object.fromEntries([...source.matchAll(/ id="([^"]+)"/g)].map(([,key])=>[key,hook()]))
+ const items=[...source.matchAll(/<option value="(\d+)">([^<]+)<\/option>/g)].map(([,v,t])=>({value:v,textContent:t}))
+ const offers=[...source.matchAll(/data-offer="(\d+)"/g)].map(([,v])=>Object.assign(hook(),{dataset:{offer:v}}))
+ Object.defineProperty(nodes.service,'selectedOptions',{get(){return [items[this.value||0]]}})
+ const bars=[hook(),hook(),hook(),hook()]
+ const document={documentElement:{lang:language},getElementById:id=>nodes[id],querySelectorAll:s=>({'#simulador input':inputs,'.bars i > i':bars,'[data-offer]':offers})[s]}
+ vm.runInNewContext(fs.readFileSync('assets/consultoria.js','utf8'),{document})
+ const setValue=(i,n)=>{inputs[i].value=String(n);inputs[i].input()}
+ assert.match(nodes.m4.textContent,/166[,.]67/)
+ assert.match(nodes.reading.textContent,/60%/)
+ assert.match(nodes.m2.textContent,/500/)
+ setValue(3,10)
+ assert.match(nodes.m4.textContent,/300/)
+ setValue(4,11)
+ assert.equal(nodes.m4.textContent,'—')
+ assert.equal(inputs[4]['aria-invalid'],'true')
+ setValue(4,0)
+ setValue(3,0)
+ assert.equal(nodes.m4.textContent,'—')
+ assert.match(nodes.m1.textContent,/100/)
+ setValue(2,0)
+ setValue(1,0)
+ assert.equal(nodes.m3.textContent,'—')
+ nodes.reset.click()
+ assert.equal(nodes.n2.textContent,'18')
+ assert.equal(offers.length,3)
+ for (const offer of offers) {
+   offer.click({})
+   const message=new URL(nodes.whats.href).searchParams.get('text')
+   assert.equal(message,nodes.message.textContent)
+   assert.ok(message.includes(items[offer.dataset.offer].textContent))
+   assert.doesNotMatch(message,/\d/)
+ }
+ console.log('OK:',language,'viewings, spend, stage ordering, no sales, reset, topics and message privacy')
+}

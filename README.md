@@ -24,11 +24,11 @@ Usei dados fictícios nos 15 cenários. Tudo acontece no navegador, sem acessar 
 ## Como construí a experiência
 
 - **Interface.** Usei HTML, CSS e JavaScript. Organizei os cenários por links diretos e mantive a escolha do visitante ao alternar entre português e inglês.
-- **Identidade.** Escolhi uma pista de corrida como referência. Coloquei minhas iniciais na asa traseira, usei sinais de largada e trabalhei o desenho dos traços em SVG. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
-- **Leitura.** Em [motion.js](assets/motion.js), mantive a pausa durante a navegação na mesma aba quando o armazenamento de sessão está disponível. Dei prioridade à preferência de movimento reduzido do sistema. Hospedei as fontes e a imagem junto com o site.
+- **Identidade.** Usei lâminas verdes e uma linha de luz para sugerir fluxo e precisão. Animei minhas iniciais em SVG e alinhei a trajetória da luz à curva da imagem. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
+- **Leitura.** Em [motion.js](assets/motion.js), mantive a pausa durante a navegação na mesma aba quando o armazenamento de sessão está disponível. Dei prioridade à preferência de movimento reduzido do sistema. Hospedei as fontes e as imagens junto com o site.
 - **GitHub.** Consultei a API pública apenas em HTTPS. Mantive o link para o perfil disponível mesmo quando a consulta falha.
 
-Também criei uma [página de serviços com simulador de funil](marketing/README.md) para explicar a relação entre investimento em mídia, contatos e vendas.
+Também criei uma [página de serviços com simulador de funil](marketing/README.md) para mostrar a consultores imobiliários como comparo anúncios pelo custo de cada visita e de cada venda.
 
 ## Como testo no meu computador
 

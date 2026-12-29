@@ -5,6 +5,7 @@
   const hero = document.querySelector('.hero')
   const identity = document.querySelector('.identity')
   const bridge = document.querySelector('.gantry')
+  const world = document.querySelector('.world')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const constrained = !!navigator.connection?.saveData
   let gl, spray, uniforms, tried = false, running = false, request
@@ -67,10 +68,10 @@
       float vapor=smoothstep(.24,.79,billow*.72+veil*.47-.085);
       float coverage=mix(.082+.105*edge+.035*focus,.077*left+bank*(.09+.53*edge)+.04*focus,hero);
       float opacity=coverage*vapor;
-      vec3 tint=mix(vec3(.38,.64,.74),vec3(.81,.94,1.),veil+bank*.18);
+      vec3 tint=mix(vec3(.02,.35,.26),vec3(.29,.91,.63),veil+bank*.18);
       float sparks=specks(p,t,16.)*.50+specks(p+4.,t*.58,24.)*.25;
       sparks *= (.25+.75*edge)*smoothstep(.035,.34,uv.y)*(1.-smoothstep(.75,.96,uv.y));
-      gl_FragColor=vec4(tint*opacity+vec3(.79,.94,1.)*sparks,opacity+sparks);
+      gl_FragColor=vec4(tint*opacity+vec3(.87,1.,.47)*sparks,opacity+sparks);
     }`
 
   function prepare() {
@@ -137,9 +138,9 @@
       const radius = Math.max(0,1-4*((u-.5)**2+(v-.5)**2))
       const haze = noise(u*7,v*7)*.63+noise(u*18,v*18)*.25+noise(u*45,v*45)*.12
       const offset = (j*size+i)*4
-      image.data[offset]=188
+      image.data[offset]=61
       image.data[offset+1]=229
-      image.data[offset+2]=245
+      image.data[offset+2]=164
       image.data[offset+3]=Math.max(0,haze-.2)*320*radius*radius
     }
     brush.putImageData(image,0,0)
@@ -163,7 +164,7 @@
         ctx.drawImage(sprite,-.5,-.5,1,1)
         ctx.restore()
       }
-      ctx.fillStyle='#e0f6ff'
+      ctx.fillStyle='#e5ff96'
       for (const [u,v,z] of droplets) {
         const dx=(u+t*(.01+z*.018))%1
         const dy=(v+t*(.022+z*.02))%1
@@ -198,8 +199,10 @@
     const progress = Math.min(1,distance/heroHeight)
     if (progress < 1) {
       const ambient = Math.sin(elapsed*.58)
-      bridge.style.translate = (x*8+ambient*1.7)+'px '+(y*4+progress*42)+'px'
-      if (identity) identity.style.translate = (x*3)+'px '+(y*2+progress*70)+'px'
+      bridge.style.translate = (x*8+ambient*1.7)+'px '+(y*2)+'px'
+      if (root.dataset.passage !== 'intro') {
+        world.style.translate = (-x*6)+'px '+(y*4+progress*34)+'px'
+      }
     }
     if (!gl) return spray?.(progress)
     // A slow GPU gets a smaller canvas, never a smaller or blurry DOM.
@@ -231,7 +234,7 @@
       request=requestAnimationFrame(tick)
     } else {
       bridge.style.translate=''
-      if (identity) identity.style.translate=''
+      world.style.translate=''
     }
   }
   canvas.addEventListener('webglcontextlost', e=>{
