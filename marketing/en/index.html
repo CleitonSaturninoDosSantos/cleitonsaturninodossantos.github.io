@@ -21,10 +21,20 @@
 <link rel="preload" href="../../assets/residencial.webp?v=5" as="image">
 <link rel="stylesheet" href="../../assets/site.css?v=5">
 <link rel="stylesheet" href="../../assets/motion.css?v=5">
+<!-- Keep the logo and pause control separate even before the floating skin loads. -->
+<style>
+ .brand-side {display:flex;align-items:center;gap:8px}
+ .brand-side .brand {display:flex;align-items:center;min-height:44px}
+ header nav .brand-side #motion {position:static}
+ .brand-side #motion::before {display:none}
+ @media(max-width:430px){.tools .language .icon,.tools .consult-link span {display:none}}
+</style>
+<link rel="stylesheet" href="/marketing/consultores.css?v=6">
 <script src="../../assets/motion.js?v=5"></script>
 <script defer src="../../assets/atmosphere.js?v=5"></script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Skip to content</a>
 <div class="cs-passage" hidden aria-hidden="true">
   <svg viewBox="0 0 424 222" focusable="false">
     <use href="#cs-shape"/><use href="#cs-shape"/>
@@ -32,28 +42,47 @@
 </div>
 <div class="weather" aria-hidden="true"><div class="drift"></div><canvas></canvas></div>
 <header>
- <nav>
-  <a class="brand" href="/?lang=en" aria-label="Portfolio"><svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
+ <nav aria-label="Main navigation">
+  <div class="brand-side">
+   <a class="brand" href="/?lang=en" aria-label="Portfolio"><svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
 <g id="cs-shape" transform="translate(45 12) skewX(-12)">
 <path d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z"/>
 <path d="M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/>
 </g></svg></a>
-  <div id="navlinks"><a href="#servicos">Services</a><a href="#simulador">Calculator</a><a href="#inplanta">Case study</a><a href="#proposta">Proposal</a></div>
+   <button id="motion" type="button" aria-label="Pause animation" title="Pause animation">
+ <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+  <path class="pause" d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/><path class="play" d="M5 3l12 7-12 7z"/>
+ </svg>
+</button>
+  </div>
+  <div id="navlinks">
+   <a href="#top">Home</a>
+   <div id="solutions-nav">
+    <a id="solutions-title" href="/marketing/en/solutions/">Solutions</a>
+    <button id="solutions-toggle" type="button" aria-expanded="false" aria-controls="solutions-list" aria-label="Solutions menu" hidden></button>
+    <div id="solutions-list" hidden>
+      <a href="/marketing/en/solutions/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#all"/></svg>All solutions</a>
+      <a href="/marketing/en/solutions/#marketing-advisory"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#strategy"/></svg>Marketing</a>
+      <a href="/marketing/en/solutions/#paid-media"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#media"/></svg>Paid media</a>
+      <a href="/marketing/en/solutions/#crm"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#crm"/></svg>CRM</a>
+      <a href="/marketing/en/solutions/#sales-consulting"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#sales"/></svg>Sales with AI</a>
+      <a href="/marketing/en/solutions/#pages"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#web"/></svg>Pages</a>
+      <a href="/marketing/en/solutions/#ad-creative"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#creative"/></svg>Ad creative</a>
+    </div>
+   </div>
+   <a href="#simulador">Calculator</a>
+   <a href="#inplanta">Case study</a>
+   <a href="#duvidas">FAQ</a>
+  </div>
   <div class="tools">
-   <a href="https://github.com/CleitonSaturninoDosSantos" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.1.8-.25.8-.55v-2.2c-3.2.7-3.88-1.35-3.88-1.35-.51-1.3-1.26-1.65-1.26-1.65-1.03-.72.08-.7.08-.7 1.15.09 1.76 1.18 1.76 1.18 1 1.74 2.65 1.24 3.3.94.1-.74.4-1.24.73-1.53-2.54-.3-5.21-1.28-5.21-5.65 0-1.25.45-2.27 1.17-3.06-.12-.3-.51-1.47.12-3.03 0 0 .98-.31 3.15 1.17 1.82-.5 3.86-.5 5.7 0 2.17-1.48 3.14-1.17 3.14-1.17.64 1.56.24 2.73.13 3.03.73.8 1.16 1.81 1.16 3.06 0 4.38-2.68 5.35-5.23 5.64.4.36.78 1.06.78 2.14v3.2c0 .31.2.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
-   <a href="https://www.linkedin.com/in/cleitonsaturnino/" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect fill="currentColor" stroke="none" x="1" y="1" width="22" height="22" rx="2.6"/><path stroke="#003731" stroke-width="3" d="M6.2 10.5v7.9m0-12v.12M11 10.5v7.9m0-4.9c0-5.2 7-5.4 7 .1v4.8"/></svg></a>
-   <a class="language" href="/marketing/"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg>PT</a>
+   <a class="language" lang="pt-BR" hreflang="pt-BR" aria-label="Português" href="/marketing/"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg>PT</a>
+   <a href="#proposta" class="consult-link"><span>Get a&nbsp;</span>quote</a>
    <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i><i></i></button>
   </div>
  </nav>
  <div class="progress" aria-hidden="true"></div>
 </header>
-<button id="motion" type="button" aria-label="Pause animation" title="Pause animation">
- <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-  <path class="pause" d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/><path class="play" d="M5 3l12 7-12 7z"/>
- </svg>
-</button>
-<main>
+<main id="conteudo" tabindex="-1">
 <div class="hero" id="top">
  <div class="world" aria-hidden="true"><img src="../../assets/residencial.webp?v=5" width="1672" height="941" alt="" fetchpriority="high"><svg class="lumen" viewBox="0 0 1672 941" fill="none" aria-hidden="true">
   <path class="pulse s0" d="M690 939C805 757 861 631 1077 656C1366 646 1470 720 1673 742" pathLength="1000" stroke="#ffe2a2" stroke-width="4" stroke-linecap="round" stroke-dasharray="51 949" opacity="0"/>
@@ -86,6 +115,7 @@
   <p>I link individual ads to viewings, offers and sales so you can compare developments before deciding where to spend your next ad budget.</p>
   <a data-offer="3" href="#proposta">Review my funnel<svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
  </article></div>
+ <a class="btn quiet all-services" href="/marketing/en/solutions/">Explore all solutions</a>
 </section>
 <section id="simulador">
  <div class="wrap split">
@@ -119,7 +149,7 @@
 <a href="/?lang=en#inplanta">Try a sample enquiry</a></div>
 <div class="route"><b>Meta Ads</b><i>↙ &nbsp; &nbsp; ↘</i><div><span>Native form<br>Google Sheets</span><span>Tally<br>Webhook</span></div><i>↘ &nbsp; &nbsp; ↙</i><b>Activepieces</b><i>↓</i><b>Airtable + sales notification</b></div></section>
 
-<section class="wrap split faq"><div><small>FAQ</small><h2>Before we start</h2></div>
+<section class="wrap split faq" id="duvidas"><div><small>FAQ</small><h2>Before we start</h2></div>
  <div><details><summary>Do you work with independent agents?</summary><p>Yes. I start with your listings, your lead sources and the time you have between viewings. If a spreadsheet will do the job, we can start there.</p></details>
 <details><summary>Can I keep my CRM?</summary><p>Yes. I check how enquiries enter your CRM and what integrations it supports before recommending any other tool.</p></details>
 <details><summary>Do I have to book every service?</summary><p>We can start with your biggest obstacle, such as reviewing a launch campaign or scheduling WhatsApp follow-ups.</p></details>
@@ -130,12 +160,14 @@
  <img src="../../assets/visita.webp" loading="lazy" decoding="async" width="1672" height="941" alt="">
  <div class="wrap"><div>
  <small>Tailored proposal</small>
- <h2>Which listing should we start with?</h2>
+ <h2>How can I help?</h2>
  <p class="lead">Pick a topic. In WhatsApp, you can add the location, property type and your biggest challenge before sending.</p>
- <label>I’m interested in<select id="service"><option value="0">real estate marketing</option><option value="1">ad campaigns for my listings</option><option value="2">CRM and automated follow-ups</option><option value="3">viewing and sales reports</option></select></label>
- <p id="message"></p>
+ <label>I’m interested in<select id="service" data-topics=",paid-media,crm,,marketing-advisory,sales-consulting,pages,ad-creative" data-alternate-topics=",midia-paga,crm,,assessoria-de-marketing-digital,consultoria-de-vendas,paginas,criativos"><option value="0">real estate marketing</option><option value="1">paid media for my listings</option><option value="2">CRM and automated follow-ups</option><option value="3">viewing and sales reports</option><option value="4">digital marketing advisory</option><option value="5">sales consulting and AI-assisted enquiries</option><option value="6">websites and landing pages for my listings</option><option value="7">creative work for real estate ads</option></select></label>
+ <p id="message" aria-live="polite"></p>
  <a class="btn primary" id="whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920077792">Open WhatsApp<svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
  </div></div>
 </section>
-</main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/?lang=en">Portfolio</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
-<script src="../../assets/consultoria.js?v=5" defer></script></body></html>
+</main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/?lang=en">Portfolio</a><a href="/marketing/en/solutions/">Solutions</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
+<script src="../../assets/consultoria.js?v=5" defer></script>
+<script defer src="/marketing/navegacao.js?v=6"></script>
+</body></html>

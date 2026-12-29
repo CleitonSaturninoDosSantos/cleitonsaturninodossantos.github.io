@@ -1,0 +1,134 @@
+/* Only the real estate pages load this file. The portfolio keeps its own header. */
+:root {--float-top:clamp(16px,2.7svh,32px);--glass:rgba(3,30,25,.78);scroll-padding-top:104px}
+.skip {position:fixed;top:8px;left:8px;z-index:12;background:var(--accent);color:var(--night);padding:12px 20px;transform:translateY(-150%)}
+.skip:focus {transform:none}
+header,.scrolled header,[data-menu] header {
+  inset:var(--float-top) 0 auto;
+  border:0;background:none;backdrop-filter:none;
+  pointer-events:none;
+}
+header nav,.scrolled header nav {
+  height:auto;position:relative;
+  padding-inline:clamp(20px,3.8vw,84px);
+  gap:12px;
+}
+header nav>* {pointer-events:auto}
+.progress {display:none}
+.brand-side {gap:clamp(12px,1.45vw,26px);justify-self:start}
+.brand {width:clamp(56px,4.45vw,74px);filter:drop-shadow(0 2px 8px #001610b3)}
+.brand svg {height:auto}
+header #navlinks,.tools .language,#solutions-list,.brand-side #motion {
+  background:var(--glass);border:1px solid #d6ffef35;
+  box-shadow:inset 0 1px 1px #ffffff0a,0 7px 26px #00140e30;
+  -webkit-backdrop-filter:blur(21px) saturate(140%);backdrop-filter:blur(21px) saturate(140%);
+}
+html:not([data-portfolio]) body .brand-side #motion {
+  position:static;width:44px;height:44px;inset:auto;color:#f2fff8;
+}
+.tools .language::before {display:none}
+.brand-side #motion:hover,.tools .language:hover {background:#164339;border-color:#eaffb5}
+#navlinks {gap:0;border-radius:99px;padding:5px 10px;line-height:1.25}
+#navlinks a {display:flex;align-items:center;gap:.8rem;min-height:44px;white-space:nowrap;font-size:.875rem;letter-spacing:.025em}
+#navlinks>a,#navlinks #solutions-title {
+  padding:10px clamp(11px,1.06vw,19px);border-radius:99px;
+  text-transform:uppercase;letter-spacing:.044em;font-size:.875rem;
+}
+#navlinks a::after {display:none}
+#navlinks a:is(:hover,:focus-visible,[aria-current]),#solutions-nav:has([aria-expanded=true]) #solutions-title {color:var(--accent)}
+header :focus-visible {outline-offset:1px}
+#solutions-nav {display:flex;align-items:center;position:relative}
+#navlinks #solutions-nav #solutions-title {padding-right:0}
+#solutions-toggle {min-width:34px;min-height:44px;border-radius:50%;color:#ecfff7}
+#solutions-toggle::before {content:"";display:block;width:7px;height:7px;border:solid currentColor;border-width:0 1.75px 1.75px 0;margin:-3px auto 0;transform:rotate(45deg)}
+#solutions-toggle[aria-expanded=true]::before {transform:rotate(225deg);margin-top:4px;color:var(--accent)}
+#solutions-list {position:absolute;top:calc(100% + 14px);left:50%;translate:-50% 0;width:max-content;min-width:238px;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:8px;border-radius:23px;background:#06251ff5;z-index:2}
+#navlinks #solutions-list a {padding:10px 14px;border-radius:15px;min-height:45px;font-size:.96rem;letter-spacing:0;font-weight:400}
+#navlinks #solutions-list a:first-child {font-weight:700;margin-bottom:6px}
+#navlinks #solutions-list a:first-child::before {content:"";position:absolute;left:14px;right:14px;bottom:-4px;border-bottom:1px solid var(--hair)}
+#solutions-list a:is(:focus-visible,:hover) {background:#d7ffed12}
+.sol-icon {width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#solutions-list .sol-icon {color:var(--accent)}
+/* Keep a continuous hover target between the floating bar and the list. */
+@media(min-width:781px) {
+  #solutions-nav:has([aria-expanded=true])::after {
+    content:"";position:absolute;top:100%;height:16px;left:50%;width:238px;translate:-50% 0;
+  }
+}
+#conteudo:focus-visible {outline-offset:-4px}
+.tools {gap:10px}
+.tools .language {border-radius:60px;padding:0 13px;gap:7px;font-size:.875rem;letter-spacing:0}
+.tools .consult-link {min-height:46px;padding:10px 20px;color:var(--night);background:var(--accent);border-radius:55px;line-height:1.14;text-align:center;box-shadow:0 6px 26px #0002;white-space:nowrap;letter-spacing:-.01em}
+.tools .consult-link:hover {background:#edff92;color:var(--night)}
+.scrolled header {--float-top:12px}
+.scrolled header nav::before {content:"";position:absolute;inset:-12px 0 -20px;background:linear-gradient(#001a1596,transparent);pointer-events:none;z-index:-1}
+#servicos .all-services {margin-top:2.2rem}
+#proposta select {line-height:1.5;height:auto;min-height:54px;max-width:100%;font-size:1rem}
+#proposta label {display:block}
+#message {overflow-wrap:anywhere}
+@media (min-width:781px) and (max-width:1170px) {
+  header nav {padding-inline:2.5%;grid-template-columns:auto auto auto;justify-content:space-between;gap:6px}
+  #navlinks>a,#navlinks #solutions-title {font-size:.875rem;padding-inline:10px;letter-spacing:0;text-transform:none}
+  .tools .consult-link {padding-inline:16px}
+}
+@media (min-width:781px) and (max-width:945px) {
+  #navlinks>a,#navlinks #solutions-title {padding-inline:8px}
+  #navlinks {padding-inline:6px}
+  .tools .language .icon {display:none}
+  .tools .language {padding:0;min-width:44px}
+  .tools,.brand-side {gap:6px}
+  .brand {width:48px}
+  .tools .consult-link {padding-inline:12px}
+  .consult-link span {display:none}
+  .tools .consult-link {text-transform:capitalize}
+}
+@media (max-width:780px) {
+  :root {--float-top:max(12px,env(safe-area-inset-top));scroll-padding-top:88px}
+  .scrolled header {--float-top:max(12px,env(safe-area-inset-top))}
+  header nav,.scrolled header nav {
+    width:min(95%,580px);padding:6px 9px 6px 17px;gap:6px;
+    background:var(--glass);border:1px solid #d6ffef38;border-radius:38px;
+    box-shadow:0 7px 24px #00140e33;
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  }
+  .scrolled header nav::before {display:none}
+  .brand-side {gap:8px}
+  .brand {width:49px}
+  .tools {gap:6px}
+  .tools .language,html:not([data-portfolio]) body .brand-side #motion {
+    min-width:44px;min-height:44px;gap:5px;padding:0 4px;
+    background:none;border:none;box-shadow:none;backdrop-filter:none;
+  }
+  .tools .consult-link {min-height:42px;padding:8px 16px;font-size:.9rem}
+  #menu {margin-right:0;border-radius:99px}
+  #menu[aria-expanded=true] {background:#ffffff12}
+  header #navlinks {
+    inset:calc(100% + 8px) 0 auto;border-radius:24px;padding:10px;
+    max-height:calc(100vh - 95px);max-height:calc(100dvh - 86px - var(--float-top) - env(safe-area-inset-bottom));
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#05241ffa;
+  }
+  #navlinks>a,#navlinks #solutions-title {font-size:1.05rem;padding:12px 16px;letter-spacing:0;text-transform:none;min-height:48px}
+  #solutions-nav {flex-wrap:wrap;align-items:center}
+  #solutions-title {flex:1}
+  #solutions-toggle {min-width:46px;border-radius:14px;background:#e2fff512}
+  #solutions-list {
+    position:static;translate:none;max-height:none;flex-basis:100%;width:100%;
+    box-shadow:none;border-radius:14px;background:#011814b3;padding:6px;margin-block:4px;
+    overflow:visible;backdrop-filter:none;
+  }
+  #navlinks #solutions-list a {min-height:44px;padding:9px 12px;font-size:.94rem;white-space:normal}
+}
+@media (max-width:430px) {
+  .brand-side,.tools {gap:2px}
+  .tools .consult-link {padding-inline:14px;text-transform:capitalize}
+}
+@media (max-width:355px) {
+  header nav,.scrolled header nav {padding-inline:11px 5px}
+  .tools .consult-link {padding-inline:10px;font-size:.875rem}
+  .brand {width:44px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-still]) #solutions-toggle::before {transition:transform .24s var(--ease)}
+  html:not([data-still]) #solutions-list:not([hidden]) {animation:cs-rise .22s var(--ease)}
+  html:not([data-still]) header {transition:top .28s var(--ease)}
+  html:not([data-still]) .directory a {transition:background-color .22s,color .22s,border-color .22s}
+}

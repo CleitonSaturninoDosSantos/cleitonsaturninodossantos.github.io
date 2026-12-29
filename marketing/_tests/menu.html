@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Teste local de navegação e propostas</title>
+<style>
+body{font:16px system-ui;background:#eff7f5;color:#082d23}
+iframe{display:block;border:none;transform-origin:top left}
+#frame{height:300px;overflow:hidden;background:#fff}
+li{padding:3px} #status{position:sticky;top:0;background:#eff7f5}
+</style>
+<h1>Menu e propostas</h1>
+<p>Execute a partir da raiz do projeto em um servidor local. O teste lê o link do WhatsApp e não abre a conversa.</p>
+<button id="start">Executar testes</button>
+<h2 id="status">Pronto</h2>
+<div id="frame"></div>
+<ol id="report"></ol>
+<script>
+const statusLine = document.querySelector('#status')
+const report = document.querySelector('#report')
+const start = document.querySelector('#start')
+let context, doc, count, failures, step
+const cases = [
+  ['/marketing/','/marketing/solucoes/','pt-BR'],
+  ['/marketing/en/','/marketing/en/solutions/','en']
+]
+const sizes = [[320,640],[360,800],[390,844],[768,1024],[781,560],[820,420],[1024,768],[1280,800],[1440,900],[1920,960]]
+function assert(ok,text) {
+  count++
+  if (!ok) throw Error(text)
+}
+const $ = css => doc.querySelector(css)
+const all = css => [...doc.querySelectorAll(css)]
+const box = selector => $(selector).getBoundingClientRect()
+const visible = selector => box(selector).width > 0
+const tick = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+function key(name) {
+  doc.activeElement.dispatchEvent(new context.KeyboardEvent('keydown',{key:name,bubbles:true,cancelable:true}))
+}
+async function load(route,w,h) {
+  step = route + ' · ' + w
+  const frame = document.createElement('iframe')
+  frame.width = w
+  frame.height = h
+  frame.style.transform = 'scale('+Math.min(300/h,window.innerWidth/w)+')'
+  const ready = new Promise(resolve => frame.onload = resolve)
+  frame.src = route
+  document.querySelector('#frame').replaceChildren(frame)
+  await ready
+  context = frame.contentWindow
+  doc = frame.contentDocument
+  await doc.fonts.ready
+  if (!doc.documentElement.hasAttribute('data-still') && visible('#motion')) $('#motion').click()
+  await tick()
+}
+function checkMenu(w) {
+  assert(doc.documentElement.scrollWidth <= context.innerWidth,'Rolagem horizontal')
+  const separated = () => box('.brand').width > 0 && (!visible('#motion') || box('.brand').right <= box('#motion').left)
+  assert(separated(),'Pausa sobre o monograma')
+  const skin = $('link[href*="/marketing/consultores.css"]').sheet
+  skin.disabled = true
+  const backupOK = separated()
+  skin.disabled = false
+  assert(context.getComputedStyle($('header')).pointerEvents==='none','Estilos não restaurados')
+  assert(backupOK,'Pausa sobre o monograma sem a folha adicional')
+  assert(!$('#solutions-toggle').hidden,'Controle ausente')
+  assert(context.getComputedStyle($('header')).position === 'fixed','Posicionamento do menu')
+  const parts = ['.brand-side','#navlinks','.tools'].filter(visible).map(box)
+  assert(parts.every((r,i)=>r.left >= 0 && r.right <= context.innerWidth + .5 && (!i || parts[i-1].right <= r.left+.5)),'Sobreposição no menu')
+  assert(box('header').bottom < box('.disciplines').top,'Cabeçalho sobre o texto')
+  assert(visible('#menu') === (w<=780),'Ponto de quebra do menu')
+  if(w<=780) $('#menu').click()
+  assert(visible('#navlinks'),'Menu principal fechado')
+  $('#solutions-toggle').click()
+  assert(visible('#solutions-list') && $('#solutions-toggle').getAttribute('aria-expanded')==='true','Não abriu a lista')
+  assert(all('#solutions-list a').length===7,'Lista incompleta')
+  const drop=box('#solutions-list')
+  assert(drop.x>=0 && drop.right<=w,'Lista fora da tela')
+  assert(all('#solutions-list a').every(a=>a.querySelector('use').getBBox().width > 0),'Ícones do submenu')
+  assert($('#solutions-list').scrollWidth <= $('#solutions-list').clientWidth + 1,'Lista com transbordamento')
+  $('#solutions-toggle').focus()
+  key('ArrowDown')
+  assert(doc.activeElement===$('#solutions-list a'),'Seta para baixo')
+  key('End')
+  assert(doc.activeElement===$('#solutions-list a:last-child'),'Tecla End')
+  key('Escape')
+  assert(!visible('#solutions-list') && doc.activeElement===$('#solutions-toggle'),'Retorno do foco')
+  if(w<=780) {
+    assert(visible('#navlinks'),'Fechou o menu antes da hora')
+    key('Escape')
+    assert(!visible('#navlinks') && doc.activeElement===$('#menu'),'Escape no menu principal')
+  }
+  if(w<=780) $('#menu').click()
+  $('#solutions-toggle').click()
+  $('h1').click()
+  assert(!visible('#solutions-list'),'Fechamento por clique fora')
+  assert(!doc.documentElement.hasAttribute('data-menu'),'Painel ficou aberto')
+  context.scrollTo({top:450,behavior:'instant'})
+  assert(box('header').top>=0 && box('header').bottom<100,'Menu após rolagem')
+}
+function note(str) {
+  const line=document.createElement('li')
+  line.textContent=str
+  report.append(line)
+}
+async function unit(name,run){
+  statusLine.textContent=name
+  try {await run();note('OK · '+name)}
+  catch(e){failures++;note('FALHA · '+name+' · '+step+' · '+e.message)}
+}
+async function suite(){
+  count=0;failures=0;start.disabled=true;report.replaceChildren()
+  const original=sessionStorage.getItem('cs:motion-paused')
+  try {
+    sessionStorage.setItem('cs:motion-paused','true')
+    for(const [home,catalog,language] of cases){
+      for(const [w,h] of sizes) await unit(language+' · '+w+' × '+h,async()=>{
+        for(const route of [home,catalog]){
+          await load(route,w,h)
+          assert(doc.documentElement.lang===language,'Idioma')
+          assert($('.world img').naturalWidth>0,'Capa')
+          assert(doc.fonts.check('700 40px Space'),'Fonte')
+          checkMenu(w)
+          assert($('#solutions-title').pathname===catalog,'Destino principal')
+          if(route===catalog){
+            assert(all('.chapters article').length===6,'Seis soluções')
+            assert(all('.directory a').every(a=>doc.getElementById(a.hash.slice(1))),'Índice')
+            for(const item of all('.chapters article')){
+              item.scrollIntoView({behavior:'instant'})
+              const r=item.querySelector('h2').getBoundingClientRect()
+              assert(r.top>=box('header').bottom-1 && r.bottom<=h+2,'Título coberto em '+item.id)
+            }
+          }
+        }
+      })
+      await unit(language+' · seis propostas e exemplos',async()=>{
+        await load(catalog,1366,820)
+        const links=all('.chapters article .btn').map(a=>a.href)
+        const ids=all('.chapters article').map(el=>el.id)
+        const other=all('.directory a').map(a=>a.dataset.alternate)
+        assert(ids.length===6 && new Set(ids).size===6,'Identificadores')
+        assert(all('#solutions-list a').slice(1).every((a,i)=>a.hash.slice(1)===ids[i]),'Ordem do submenu')
+        for (const block of all('details')){
+          block.querySelector('summary').click()
+          assert(block.open && block.querySelector('p').getBoundingClientRect().height>0,'Exemplo recolhido')
+        }
+        for(const [i,url] of links.entries()) {
+          const target=new URL(url)
+          assert(target.origin===location.origin && target.pathname===home && target.hash==='#proposta','Destino inesperado')
+          assert(target.searchParams.get('solucao')===ids[i],'Assunto do botão')
+          await load(url,i%2?390:1366,840)
+          const service=$('#service')
+          $('#proposta').scrollIntoView({behavior:'instant'})
+          const selected = () => !$('#navlinks a[href="#duvidas"]').hasAttribute('aria-current') && $('.consult-link').getAttribute('aria-current') === 'location'
+          for(let round=0;round<10 && !selected();round++) await tick()
+          assert(selected(),'Destaque da proposta, topo '+Math.round(box('#proposta').top)+' px, ativo '+all('nav [aria-current]').map(a=>a.textContent).join('/'))
+          assert(service.value===['4','1','2','5','6','7'][i],'Assunto não selecionado')
+          const translated = new URL($('.tools .language').href)
+          assert(translated.searchParams.get('solucao')===other[i] && translated.hash==='#proposta','Assunto no outro idioma')
+          const input=all('#simulador input')[3]
+          input.value='12'
+          input.dispatchEvent(new context.Event('input'))
+          assert($('#m4').textContent.includes('250'),'Custo por visita')
+          const link=new URL($('#whats').href)
+          const msg=link.searchParams.get('text')
+          assert(link.hostname==='wa.me' && msg===$('#message').textContent,'Link da mensagem')
+          assert(msg.includes(service.selectedOptions[0].textContent) && !/\d/.test(msg),'Privacidade da proposta')
+        }
+        await load(home+'?solucao=ignorar-987654#proposta',360,780)
+        assert($('#service').value==='0' && !$('#message').textContent.includes('987654'),'Parâmetro desconhecido')
+      })
+    }
+  } finally {
+    if(original===null) sessionStorage.removeItem('cs:motion-paused')
+    else sessionStorage.setItem('cs:motion-paused',original)
+    statusLine.textContent=count+' verificações · '+failures+' grupos com falha'
+    start.disabled=false
+  }
+}
+start.onclick=suite
+</script>
+</html>
