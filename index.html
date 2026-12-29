@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="pt-BR" data-portfolio><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR" data-portfolio><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
-<meta name="theme-color" content="#00534c">
+<meta name="theme-color" content="#061b26">
 <meta name="description" content="Cleiton Saturnino • Suporte técnico, infraestrutura AWS e automação. Experimente 15 cenários em cinco projetos.">
 <link rel="canonical" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://cleitonsaturninodossantos.github.io/">
@@ -15,7 +15,7 @@
 <meta property="og:description" content="Suporte técnico, infraestrutura AWS e automação. Conheça cinco projetos e quinze cenários interativos.">
 <meta property="og:url" content="https://cleitonsaturninodossantos.github.io/">
 <meta property="og:locale" content="pt_BR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,120 +38,15 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/motion.css?v=3">
-<script src="assets/motion.js?v=3"></script>
-<style>*{box-sizing:border-box}
-:root{--racing:#00665e;--lime:#cedc00;--ink:#0a2221;--line:#d1dfdc;--gutter:clamp(20px,6vw,128px)}
-body{margin:0;color:var(--ink);font:17px/1.56 Arial,Helvetica,sans-serif;letter-spacing:-.015em}
-h1,h2,h3,h4,p,figure{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
-button{scroll-margin-block:94px 12px;cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0}
-a,button{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #018576;outline-offset:4px}
-header{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:5;max-width:96vw}
-nav{background:rgba(0,26,25,.79);backdrop-filter:blur(18px);border-radius:60px;border:1px solid #ffffff40;box-shadow:0 12px 28px #0017144a;display:flex;align-items:center;padding:6px 10px;color:white;white-space:nowrap}
-nav a,nav button,small,.eyebrow{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
-nav a,nav button{padding:12px 17px;border-radius:26px}
-nav a:hover,nav button:hover{color:var(--lime);background:#ffffff14;text-decoration:none}
-#lang{border:1px solid #ffffff73;padding:8px 12px;margin-left:7px}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% -15%,#007d72 0%,transparent 59%),linear-gradient(155deg,#00665e 5%,#004e49 46%,#010e0d 106%);color:white;display:flex;flex-direction:column;min-height:94vh;min-height:94svh;padding:104px var(--gutter) clamp(48px,7vh,100px)}
-.art{flex:1;display:grid;place-items:center;min-height:305px;padding:24px 0 50px}
-.mark{width:clamp(280px,32vw,615px);max-width:86vw;color:white;filter:drop-shadow(0 10px 21px #001e1b63);}
-.art{position:relative}
-.mark{display:block;overflow:visible;pointer-events:none}.hero{overflow:hidden}
-#motion{position:absolute;bottom:3px;right:0;border-radius:50%;border:1px solid #ffffff69;color:white;background:#00231f65;width:42px;height:42px;display:grid;place-items:center}
-#motion:hover{border-color:var(--lime);color:var(--lime)}
-.play,.kinetic,html[data-still] .hero .pause{display:none}
-html[data-still] .hero .play{display:block}
-html[data-still] .hero .trails i{animation:none;left:var(--x)}html[data-still] .hero .mark *{animation:none!important}
-.trails i:nth-child(even){animation-duration:3.4s}
-@media(prefers-reduced-motion:reduce){.trails i{left:var(--x)}}
-@media(prefers-reduced-motion:reduce){#motion{display:none}}
-@media(prefers-reduced-motion:no-preference){
-html:not([data-still]) .hero .kinetic{display:inline}
-html:not([data-still]) .hero .engine{transform-origin:50% 50%;animation:thrust 4.8s ease-in-out infinite}
-html:not([data-still]) .hero .runner{animation:lap 4.8s linear infinite}
-html:not([data-still]) .hero .wake path{stroke:#61ffe0;stroke-width:1;stroke-dasharray:65 135;animation:slipstream var(--pace) linear var(--lag) infinite;opacity:.42}
-html:not([data-still]) .hero .wake path:nth-child(3n){stroke:var(--lime);stroke-width:1.4;opacity:.56}
-@keyframes lap{
- 0%{stroke-dashoffset:var(--origin);animation-timing-function:cubic-bezier(.38,.26,.68,.56)}
- 50%{stroke-dashoffset:var(--half);animation-timing-function:cubic-bezier(.32,.44,.62,.74)}
- 100%{stroke-dashoffset:var(--end)}
-}
-@keyframes thrust{
- 0%,100%{transform:translateX(-3px) scale(.994)}
- 50%{transform:translateX(4px) scale(1.022)}
-}
-@keyframes slipstream{to{stroke-dashoffset:400}}
-}
-.trails{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.trails i{position:absolute;width:var(--w);height:1px;left:0;top:var(--y);background:linear-gradient(90deg,transparent,#37f5cbad,transparent);animation:travel 5.3s linear infinite;animation-delay:var(--d)}
-@keyframes travel{from{transform:translateX(100vw);opacity:.6}to{transform:translateX(-100%);opacity:.6}}
-.intro,.row,footer{display:flex;justify-content:space-between;align-items:center;gap:24px}
-.intro{align-items:flex-end;width:100%;max-width:1680px;margin:auto}
-.eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.13em}
-.eyebrow:before{content:"";width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 4px #cedc0024}
-h1{font-size:clamp(64px,6.6vw,130px);font-weight:600;line-height:.91;letter-spacing:-.073em;margin:20px 0 0}
-.pitch{width:min(42%,470px)}.pitch p{font-size:clamp(21px,1.7vw,32px);line-height:1.23;letter-spacing:-.032em;text-wrap:balance}
-.actions,#choices,#switches{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.cta,#repository,#fault{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;font-size:15px;font-weight:bold;gap:19px;border:1px solid #ffffffba;padding:7px 20px;min-height:54px;transition:transform .2s,background .2s}
-.cta.primary,#repository{padding-right:7px;background:var(--lime);color:#00231f;border-color:transparent}
-.cta:hover,#repository:hover,#fault:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 7px 15px #001c192d}
-.primary:after,#repository:after{content:"↗";font:700 23px/38px Arial;text-align:center;width:38px;background:#002e29;color:var(--lime);border-radius:50%}
-#jump:after{content:"↓";font-size:20px}
-.wrap{width:min(calc(100% - 2 * var(--gutter)),1460px);margin:auto}
-section{padding-block:clamp(62px,7vw,124px);scroll-margin-top:78px}
-h2{font-size:clamp(42px,5vw,84px);font-weight:500;line-height:1.03;letter-spacing:-.065em;text-wrap:balance}
-small{display:block;color:var(--racing);margin-bottom:17px}
-#choices{margin:38px 0 0;border-block:1px solid var(--line);gap:0}
-#choices button{padding:23px 12px;flex:auto;position:relative;font-weight:bold;font-size:15px}
-#choices button[aria-pressed=true],#choices button:hover{color:var(--racing);box-shadow:inset 0 -3px var(--racing)}
-article,.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(35px,6vw,110px);align-items:start}
-article{margin-top:50px}h3{font-size:clamp(29px,2.8vw,48px);letter-spacing:-.05em;line-height:1.08;margin-bottom:26px}
-article p,#bio{color:#344c49;margin:14px 0;max-width:64ch}#label{display:block;margin-top:24px}#next{margin-top:3px}
-#repository{margin-top:14px;background:var(--racing);color:white}#repository:after{background:white;color:var(--racing)}
-#lab,figure{border-radius:24px;padding:clamp(22px,3.2vw,52px);min-width:0}
-#lab{background:#edf3f1}h4{font-size:28px;line-height:1.14;letter-spacing:-.04em}
-#switches{gap:7px}#switches button{padding:10px 15px;border:1px solid #a9bfbb;border-radius:35px;font-weight:bold;font-size:14px}
-#switches button[aria-pressed=true],#switches button:hover{background:var(--racing);color:white;border-color:var(--racing)}
-pre{background:#082624;color:#74f8d6;padding:20px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace;margin:22px 0}
-#reason{margin-bottom:0;color:var(--ink)}
-#about{background:#061917;color:white}#about small{color:#cedc00}#bio{color:#e3efed;font-size:20px;margin:26px 0}
-figure{background:linear-gradient(135deg,#00665e,#002e29);align-self:center}figure small{margin:0;color:white!important}#fault{font-size:14px;min-height:43px}
-figure svg{width:100%;margin-top:22px}figure path{fill:none;stroke:var(--lime);stroke-width:2}figure rect{fill:#fff}figure text{text-anchor:middle;fill:#062420;font:bold 14px Arial}
-.fail #branch{stroke-dasharray:4 6;opacity:.5}.fail #b rect{fill:#061917}.fail #state{fill:white}
-figcaption{font-size:15px}#repos{margin-top:36px}#repos br{display:none}#repos a{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:20px 0;gap:12px;font-size:clamp(19px,2vw,34px);letter-spacing:-.03em}
-#repos a:after{content:"↗";color:var(--racing)}#repos a:hover{color:var(--racing);text-decoration:none}
-footer{background:linear-gradient(128deg,#004e49,#061917);color:white;padding:clamp(56px,7vw,105px) 0;scroll-margin-top:80px}
-footer small{color:var(--lime)}
-.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:36px}
-.channels a{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;background:#ffffff09;border:1px solid #ffffff50;color:white;transition:background .2s,color .2s}
-.channels a:hover,.channels a:focus-visible{background:var(--lime);color:#00231f;text-decoration:none}
-.channels svg{width:28px;flex:none;color:var(--lime)}
-.channels b{margin-left:auto;font:26px Arial;color:var(--lime)}
-.channels a:is(:hover,:focus-visible) :is(svg,b){color:inherit}
-.channels strong{font-size:19px;display:block}
-.channels span span{font-size:15px;font-weight:400;display:block;overflow-wrap:anywhere}
-.channels a>span{min-width:0}
-@media(max-width:940px){.channels{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:500px){.channels a{gap:10px;padding:16px 12px}.channels svg{width:22px}.channels span span{font-size:clamp(12px,3.15vw,15px)}.channels b{font-size:18px}footer h2{font-size:clamp(31px,9vw,42px)}}
-nav button{color:var(--lime)}
-.hero :focus-visible,nav :focus-visible,#about :focus-visible,footer :focus-visible{outline-color:var(--lime)}
-.trails i:nth-child(4n+1){background:linear-gradient(90deg,transparent,#cedc0099,transparent)}
-.cta.primary:hover{background:#e2ef35}
-#fault:hover{color:#00231f;background:var(--lime);border-color:var(--lime)}
-#choices button[aria-pressed=true]{box-shadow:inset 0 -4px var(--racing)}
-.fail #branch{stroke:white}.fail #b rect{stroke:var(--lime);stroke-width:2}
-footer a{color:var(--lime)}
-@media(max-width:850px){.hero{padding-top:92px}.art{min-height:220px}.intro{flex-direction:column;align-items:flex-start}.pitch{width:100%;max-width:520px}.mark{width:min(53vw,350px)}h1{font-size:clamp(53px,10vw,84px)}h1 br{display:none}article,.grid{grid-template-columns:100%;gap:35px}#choices button{padding:15px 9px;font-size:14px}.pitch p{font-size:21px}.actions{margin-top:18px}}
-@media(max-width:540px){header{top:14px}nav{padding:5px}nav a,nav button{font-size:10px;padding:11px 8px;letter-spacing:.04em}#lang{margin-left:2px;padding:8px}nav a:nth-child(5){display:none}.hero{padding-bottom:40px;min-height:92svh}.art{padding:16px 0 32px}.mark{width:65vw}h1 br{display:block}h1{font-size:clamp(54px,15vw,76px)}.eyebrow{font-size:10px;letter-spacing:.07em}.pitch p{font-size:19px}.cta,#repository{font-size:14px;gap:10px;min-height:48px;padding-left:15px}.primary:after,#repository:after{width:32px;line-height:32px}.row{gap:8px}#fault{padding:8px 11px;font-size:12px}article{margin-top:30px}.actions{gap:8px}#choices{margin-top:25px}#choices button{font-size:13px}#lab,figure{padding:19px}footer{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}.offer{background:#061917;color:white;border-bottom:1px solid #ffffff25}
-.offer .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:32px 0}
-.offer small{color:var(--lime);margin:0 0 6px}
-.offer p{font-size:clamp(19px,2vw,30px);letter-spacing:-.04em;line-height:1.2}
-.offer .cta{flex:none}
-#servicesLink{color:var(--lime)}
-@media(max-width:760px){.offer .wrap{flex-direction:column;align-items:flex-start}}
-@media(max-width:390px){nav a{padding-inline:5px;letter-spacing:0}#lang{margin-left:0}}
-</style>
+<meta property="og:image" content="https://cleitonsaturninodossantos.github.io/assets/circuito.webp">
+<link rel="icon" type="image/svg+xml" href="assets/cs.svg">
+<link rel="preload" href="assets/fonts/circuito.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/circuito.webp" as="image">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/motion.css?v=4">
+<script src="assets/motion.js?v=4"></script>
+<script defer src="assets/atmosphere.js?v=4"></script>
+</head>
 <body id="home">
 <div class="cs-opening" hidden aria-hidden="true">
   <div class="cs-stage">
@@ -170,12 +65,36 @@ footer a{color:var(--lime)}
     <use href="#cs-shape"/><use href="#cs-shape"/>
   </svg>
 </div>
-<header><nav><a href="#home" id="homeLink">Início</a><a href="#cases" id="projectsLink">Projetos</a><a id="servicesLink" href="/marketing/">Serviços</a><a href="#about" id="aboutLink">Sobre</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub ↗</a><button id="lang">EN</button></nav></header>
+<div class="weather" aria-hidden="true"><div class="drift"></div><canvas></canvas></div>
+<header>
+ <nav>
+  <a class="brand" href="#home" aria-label="Cleiton Saturnino"><svg viewBox="0 0 424 222" aria-hidden="true" fill="currentColor"><use href="#cs-shape"/></svg></a>
+  <div id="navlinks"><a href="#home" id="homeLink" aria-current="location">Início</a>
+   <a href="#cases" id="projectsLink">Projetos</a>
+   <a id="servicesLink" href="/marketing/">Serviços</a>
+   <a href="#about" id="aboutLink">Sobre</a>
+   <a href="#contatos" id="talkLink">Contato</a></div>
+  <div class="tools">
+   <a href="https://github.com/CleitonSaturninoDosSantos" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.1.8-.25.8-.55v-2.2c-3.2.7-3.88-1.35-3.88-1.35-.51-1.3-1.26-1.65-1.26-1.65-1.03-.72.08-.7.08-.7 1.15.09 1.76 1.18 1.76 1.18 1 1.74 2.65 1.24 3.3.94.1-.74.4-1.24.73-1.53-2.54-.3-5.21-1.28-5.21-5.65 0-1.25.45-2.27 1.17-3.06-.12-.3-.51-1.47.12-3.03 0 0 .98-.31 3.15 1.17 1.82-.5 3.86-.5 5.7 0 2.17-1.48 3.14-1.17 3.14-1.17.64 1.56.24 2.73.13 3.03.73.8 1.16 1.81 1.16 3.06 0 4.38-2.68 5.35-5.23 5.64.4.36.78 1.06.78 2.14v3.2c0 .31.2.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
+   <a href="https://www.linkedin.com/in/cleitonsaturnino/" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect fill="currentColor" stroke="none" x="1" y="1" width="22" height="22" rx="2.6"/><path stroke="#09232e" stroke-width="3" d="M6.2 10.5v7.9m0-12v.12M11 10.5v7.9m0-4.9c0-5.2 7-5.4 7 .1v4.8"/></svg></a>
+   <button class="language" id="lang" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span id="langLabel">EN</span></button>
+   <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i><i></i></button>
+  </div>
+ </nav>
+ <div class="progress" aria-hidden="true"></div>
+</header>
+<button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação">
+ <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+  <path class="pause" d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/><path class="play" d="M5 3l12 7-12 7z"/>
+ </svg>
+</button>
 <main>
 <div class="hero" id="hero">
-<div class="trails" aria-hidden="true"><i style="--x:5%;--w:31%;--y:14%;--d:-0s"></i><i style="--x:55%;--w:43%;--y:10%;--d:-2.3s"></i><i style="--x:22%;--w:19%;--y:23%;--d:-4.6s"></i><i style="--x:72%;--w:38%;--y:31%;--d:-6.8999999999999995s"></i><i style="--x:-12%;--w:60%;--y:42%;--d:-9.2s"></i><i style="--x:44%;--w:42%;--y:49%;--d:-11.5s"></i><i style="--x:15%;--w:24%;--y:56%;--d:-13.799999999999999s"></i><i style="--x:63%;--w:60%;--y:63%;--d:-16.099999999999998s"></i><i style="--x:-5%;--w:35%;--y:74%;--d:-18.4s"></i><i style="--x:42%;--w:21%;--y:87%;--d:-20.7s"></i><i style="--x:5%;--w:68%;--y:96%;--d:-23s"></i></div>
-<div class="art">
-<svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
+ <div class="sky" aria-hidden="true"></div>
+ <div class="world" aria-hidden="true">
+  <img src="assets/circuito.webp" alt="" width="1672" height="941" fetchpriority="high">
+  <div class="rain-light"></div>
+  <svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
 <defs>
 <g id="cs-shape" transform="translate(45 12) skewX(-12)">
 <path d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z"/>
@@ -183,66 +102,100 @@ footer a{color:var(--lime)}
 </g>
 <clipPath id="letter-window" clipPathUnits="userSpaceOnUse"><path transform="translate(45 12) skewX(-12)" d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/></clipPath>
 <linearGradient id="alloy" x2="0" y2="1">
- <stop stop-color="#fff"/><stop offset=".48" stop-color="#e0fff8"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#aeede2"/>
+ <stop stop-color="#fff"/><stop offset=".48" stop-color="#e1f5ff"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#c0e7fc"/>
 </linearGradient>
 
 </defs>
-<g class="kinetic wake" fill="none" stroke-linecap="round">
-<path pathLength="800" style="--lag:-0.5s;--pace:2.3s" d="M-410 52 H-140 C-10 52 20 24 145 24 S343 30 428 30 H840"/>
-<path pathLength="800" style="--lag:-1.36s;--pace:1.68s" d="M-410 77 H-140 C-10 77 20 58 145 58 S343 62 428 62 H840"/>
-<path pathLength="800" style="--lag:-2.1s;--pace:2s" d="M-410 102 H-140 C-10 102 20 92 145 92 S343 94 428 94 H840"/>
-<path pathLength="800" style="--lag:-0.2s;--pace:1.52s" d="M-410 127 H-140 C-10 127 20 126 145 126 S343 126 428 126 H840"/>
-<path pathLength="800" style="--lag:-1.8s;--pace:2.12s" d="M-410 152 H-140 C-10 152 20 160 145 160 S343 158 428 158 H840"/>
-<path pathLength="800" style="--lag:-1.04s;--pace:1.75s" d="M-410 177 H-140 C-10 177 20 194 145 194 S343 190 428 190 H840"/>
-</g>
+
 <g class="engine">
  <g class="joined" fill="url(#alloy)"><use href="#cs-shape"/></g>
  <g class="kinetic" clip-path="url(#letter-window)">
   <g transform="translate(45 12) skewX(-12)" fill="none" stroke-linecap="round" class="laps">
-   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#016b61" stroke-width="1.4" opacity=".26"/>
-   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
-   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#008e80" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#24e7c1" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144px;--half:-1056px;--end:-2256px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#019688" stroke-width="12" stroke-dasharray="107 493" style="--origin:107px;--half:-1093px;--end:-2293px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#003d39" stroke-width="7" stroke-dasharray="73 527" style="--origin:73px;--half:-1127px;--end:-2327px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#cedc00" stroke-width="5" stroke-dasharray="38 562" style="--origin:38px;--half:-1162px;--end:-2362px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#003d39" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#ddf617" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#007567" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75px;--half:-1125px;--end:-2325px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#007567" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94px;--half:-1106px;--end:-2306px"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#456a76" stroke-width="1.4" opacity=".26"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#336682" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#336682" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#a8e8ff" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144px;--half:-1056px;--end:-2256px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#88bbcd" stroke-width="12" stroke-dasharray="107 493" style="--origin:107px;--half:-1093px;--end:-2293px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#1c5169" stroke-width="7" stroke-dasharray="73 527" style="--origin:73px;--half:-1127px;--end:-2327px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#ffafad" stroke-width="5" stroke-dasharray="38 562" style="--origin:38px;--half:-1162px;--end:-2362px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#1c5169" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#fa585a" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#268897" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75px;--half:-1125px;--end:-2325px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#268897" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94px;--half:-1106px;--end:-2306px"/>
   </g>
  </g>
 </g>
 </svg>
-<button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação"><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="M5 3l12 7-12 7z"/></svg></button>
+
+ </div>
+ <div class="gantry" aria-hidden="true">
+  <div class="beam"></div>
+  <div class="signals"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <div class="identity">
+  <h1 class="dots"><span>Cleiton</span> <span>Saturnino</span></h1>
+  <p class="disciplines"><span>Cloud AWS</span><i aria-hidden="true">+</i><span id="support">Suporte</span><i aria-hidden="true">+</i><span id="automation">Automação</span></p>
+ </div>
+ <div class="actions">
+  <a class="btn primary" id="jump" href="#cases"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg><span id="jumpText">Ver projetos</span></a>
+  <a class="btn" href="#contatos" id="contact"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span id="contactText">Falar comigo</span></a>
+ </div>
+ <div class="cert">
+  <svg viewBox="0 0 48 52" width="40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+   <path d="m24 2 21 12v24L24 50 3 38V14z"/>
+   <path stroke-linecap="round" stroke-linejoin="round" d="M15 24c-6 0-7 9 1 9h16c6 0 7-9 1-10 1-9-14-11-15-2a5 5 0 0 0-3 3Z"/>
+   <path d="m21 26 2 2 5-5"/>
+  </svg>
+  <span><b>AWS Certified</b>Cloud Practitioner</span>
+ </div>
+ <a href="#cases" id="scroll" aria-label="Projetos"><span></span></a>
 </div>
-<div class="intro"><div><span class="eyebrow">AWS Certified Cloud Practitioner</span><h1>Cleiton <br>Saturnino</h1></div>
-<div class="pitch"><p id="pitch"></p><div class="actions"><a class="cta primary" href="#contatos" id="contact">LinkedIn</a><a class="cta" id="jump" href="#cases"></a></div></div></div></div>
-<aside class="offer"><div class="wrap"><div><small id="business">Para empresas</small><p id="offerText">Assessoria de marketing, CRM e automação comercial</p></div><a class="cta primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
-<section class="wrap" id="cases"><small id="summary"></small><h2 id="heading"></h2><div id="choices"><button data-key="aws">01 · AWS</button><button data-key="kadmus">02 · AWS TCC</button><button data-key="crm">03 · CRM de Carreira</button><button data-key="inplanta">04 · INPLANTA AI SDR</button><button data-key="saas">05 · CRM Kadmus</button></div><article aria-live="polite"><div><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a id="repository"></a></div><div id="lab">
+<section class="wrap" id="cases">
+ <div class="section-head">
+  <svg viewBox="0 0 310 130" class="lap-map" fill="none" stroke-linecap="round" aria-hidden="true">
+   <defs>
+    <path id="circuit" pathLength="100" d="M64 93 159 99Q169 100 175 105L183 114C194 126 209 121 221 117L285 96Q304 89 292 75L234 15Q224 5 217 18L195 58Q191 66 178 65L119 59Q108 57 111 49L115 39Q121 24 100 25L41 30Q28 31 23 39L14 53Q6 65 16 75L27 87Q34 93 64 93Z"/>
+   </defs>
+   <use href="#circuit" stroke="#668f9f" stroke-width="2.4"/>
+   <use href="#circuit" class="path-light" stroke="#cde8f3" stroke-width="2.7" stroke-dasharray="15 85"/>
+   <use href="#circuit" class="path-dot" stroke="#ff857d" stroke-width="7" stroke-dasharray=".15 99.85"/>
+  </svg>
+  <small id="summary"></small><h2 class="dots" id="heading">Estudos de caso</h2></div>
+ <div id="choices">
+ <button data-key="aws">01 · AWS</button>
+ <button data-key="kadmus">02 · AWS TCC</button>
+ <button data-key="crm">03 · CRM de Carreira</button>
+ <button data-key="inplanta">04 · INPLANTA AI SDR</button>
+ <button data-key="saas">05 · CRM Kadmus</button></div>
+<article aria-live="polite">
+<div><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a class="btn" id="repository"></a></div>
+<div id="lab">
+ <div class="lab-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
 <div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
 <pre id="trace"></pre><p id="reason"></p>
 </div></article></section>
 
-<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="bio"></p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="cta">LinkedIn ↗</a></div>
+<aside class="offer"><div class="wrap"><div><small id="business">Para empresas</small><p id="offerText">Assessoria de marketing, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
 <figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
-<path d="M200 0V28M200 70V102H99V143"/><path id="branch" d="M200 102H301V143"/>
+<path d="M200 0V28M200 70V102H99V143 M200 102H301V143" class="base-line"/>
+<path d="M200 0V28M200 70V102H99V143" class="packet"/><path id="branch" class="packet" d="M200 102H301V143"/>
 <rect x="75" y="28" width="250" height="42" rx="9"/><text x="200" y="54">Application Load Balancer</text>
 <rect x="15" y="143" width="168" height="46" rx="9"/><text x="99" y="171">EC2 · AZ A ✓</text>
 <g id="b"><rect x="217" y="143" width="168" height="46" rx="9"/><text id="state" x="301" y="171">EC2 · AZ B ✓</text></g></svg>
 <figcaption aria-live="polite" id="caption"></figcaption></figure></div></section>
-<section class="wrap"><small>GitHub</small><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub ↗</a></p></section></main>
+<section class="wrap" id="code"><small class="dots">GitHub</small><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub</a></p></section></main>
 <footer id="contatos" aria-labelledby="talk">
 <div class="wrap">
 <small>Cleiton Saturnino dos Santos</small>
-<h2 id="talk">Vamos conversar?</h2>
+<h2 class="dots" id="talk">Vamos conversar?</h2>
 <div class="channels">
-<a href="https://wa.me/5531920077792" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9 9 0 1 1 3 3l-4 1z"/><path fill="currentColor" stroke="none" d="M8 7q1-1 1.6.4l1 2q.2.6-.8 1.5 1 2.2 3.5 3.3l1.2-1.3 2.7 1.3q.5 2.6-2.5 2.8-5-1-7.4-6.5Q6.6 8 8 7Z"/></svg><span><strong>WhatsApp</strong><span>(31) 92007-7792</span></span><b aria-hidden="true">↗</b></a>
-<a href="https://www.instagram.com/cleitonsaturnino/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".65" fill="currentColor"/></svg><span><strong>Instagram</strong><span>@cleitonsaturnino</span></span><b aria-hidden="true">↗</b></a>
-<a href="https://www.linkedin.com/in/cleitonsaturnino/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10v7m0-11v.2M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg><span><strong>LinkedIn</strong><span>Cleiton Saturnino dos Santos</span></span><b aria-hidden="true">↗</b></a>
-<a href="mailto:cleitonsaturninosantos@outlook.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span><strong id="mailLabel">E-mail</strong><span>cleitonsaturninosantos@outlook.com</span></span><b aria-hidden="true">↗</b></a>
+<a href="https://wa.me/5531920077792" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9 9 0 1 1 3 3l-4 1z"/><path fill="currentColor" stroke="none" d="M8 7q1-1 1.6.4l1 2q.2.6-.8 1.5 1 2.2 3.5 3.3l1.2-1.3 2.7 1.3q.5 2.6-2.5 2.8-5-1-7.4-6.5Q6.6 8 8 7Z"/></svg><span><strong>WhatsApp</strong><span>(31) 92007-7792</span></span></a>
+<a href="https://www.instagram.com/cleitonsaturnino/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".65" fill="currentColor"/></svg><span><strong>Instagram</strong><span>@cleitonsaturnino</span></span></a>
+<a href="https://www.linkedin.com/in/cleitonsaturnino/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 10v7m0-11v.2M11 10v7m0-4a3 3 0 0 1 6 0v4"/></svg><span><strong>LinkedIn</strong><span>Cleiton Saturnino dos Santos</span></span></a>
+<a href="mailto:cleitonsaturninosantos@outlook.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span><strong id="mailLabel">E-mail</strong><span>cleitonsaturninosantos@outlook.com</span></span></a>
 </div></div></footer>
 <script>
 const el=id=>document.getElementById(id),url=new URL(location.href);
@@ -420,15 +373,21 @@ function render(){
  motionLabel()
  document.documentElement.lang=en?'en':'pt-BR';
  const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
- set('lang','EN','PT');set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
+ set('langLabel','EN','PT');
+ set('support','Suporte','Support');
+ set('automation','Automação','Automation');
+ set('talkLink','Contato','Contact');
+ el('scroll').setAttribute('aria-label',en?'Projects':'Projetos');
+ document.title=en?'Cleiton Saturnino · Cloud Support':'Cleiton Saturnino · Suporte Cloud';
+ set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
  set('servicesLink','Serviços','Services');set('business','Para empresas','For businesses');set('offerText','Assessoria de marketing, CRM e automação comercial','Marketing consulting, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
  el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
- set('summary','05 projetos   /   15 cenários interativos','05 projects   /   15 interactive scenarios');
+ set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');
  set('pitch','Trabalho com suporte técnico, infraestrutura AWS e automação de processos comerciais.','I work in IT support, AWS infrastructure and sales automation.');
- set('contact','Falar comigo','Contact me');set('jump','Ver projetos','View projects');
- set('aboutLabel','Sobre mim   /   Bahia, Brasil','About me   /   Bahia, Brazil');
+ set('contactText','Falar comigo','Contact me');set('jumpText','Ver projetos','View projects');
+ set('aboutLabel','Sobre mim / Bahia, Brasil','About me / Bahia, Brazil');
  set('introTitle','Do suporte técnico à nuvem.','From IT support to cloud.');
  set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
@@ -449,9 +408,9 @@ el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set
 el('fault').onclick=()=>{failed=!failed;render()};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
 window.onpopstate=()=>{if(Object.hasOwn(cases,location.hash.slice(1))) render()};render();
-if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView();
+if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView({behavior:'instant'});
 if(location.protocol==="https:") fetch('https://api.github.com/users/CleitonSaturninoDosSantos/repos?sort=pushed&per_page=6').then(r=>r.ok?r.json():[]).then(list=>{
  const links=list.filter(x=>!x.private&&!x.fork&&/^[a-zA-Z0-9_.-]+$/.test(x.name)).slice(0,3).map(x=>{let a=document.createElement('a');a.href='https://github.com/CleitonSaturninoDosSantos/'+x.name;a.textContent=x.name;a.style.overflowWrap='anywhere';return a});
  if(links.length){el('repos').replaceChildren();links.forEach(a=>el('repos').append(a,document.createElement('br')))}
 }).catch(()=>{});
-</script></html>
+</script></body></html>
