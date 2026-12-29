@@ -98,6 +98,35 @@
     window.addEventListener('pageshow',translateProposal)
     document.querySelectorAll('[data-offer]').forEach(a => a.addEventListener('click',translateProposal))
     translateProposal()
+
+    // The proposal link is next to the floating menu, outside the group
+    // tracked by the shared scroll handler. Keep the two indicators in sync.
+    document.addEventListener('DOMContentLoaded', () => {
+      const proposal = byId('proposta')
+      const question = byId('duvidas')
+      const faqLink = document.querySelector('#navlinks a[href="#duvidas"]')
+      const action = document.querySelector('.consult-link')
+      let pending
+      function update() {
+        pending = 0
+        const line = innerHeight * .34
+        const bottom = scrollY + innerHeight >= root.scrollHeight - 2
+        const active = proposal.getBoundingClientRect().top <= line || bottom
+        if (active) {
+          faqLink.removeAttribute('aria-current')
+          action.setAttribute('aria-current','location')
+        } else {
+          action.removeAttribute('aria-current')
+          if (question.getBoundingClientRect().top <= line) faqLink.setAttribute('aria-current','location')
+        }
+      }
+      function sync() {
+        if (!pending) pending = requestAnimationFrame(update)
+      }
+      window.addEventListener('scroll',sync,{passive:true})
+      window.addEventListener('resize',sync,{passive:true})
+      sync()
+    })
     return
   }
 
