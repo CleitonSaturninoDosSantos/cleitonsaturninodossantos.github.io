@@ -4,14 +4,20 @@
 
 Reuni cinco experiências com papéis distintos. Executei o laboratório orientado do Cloud Trilhas, participei do TCC da equipe Kadmus e estruturei o CRM de Carreira. Também desenhei a qualificação de leads da INPLANTA e a separação de carteiras do CRM Kadmus. A simulação é didática e não se conecta a uma conta AWS.
 
+## Movimento e identidade visual
+
+A assinatura CS se forma na asa traseira do carro. A névoa, os sinais de largada e os traços em SVG continuam em movimento durante a leitura. Na seção de projetos, cada escolha atualiza o cenário simulado. A página de [Serviços](https://cleitonsaturninodossantos.github.io/marketing/) usa os mesmos controles de movimento e mostra o percurso dos contatos até a venda.
+
+O navegador escolhe entre WebGL, Canvas 2D e CSS para desenhar a névoa. A imagem da pista e as fontes são locais. Em telas estreitas o botão de pausa acompanha o cabeçalho durante a leitura. A preferência vale para a aba atual quando o armazenamento de sessão está disponível. A opção de reduzir movimento do sistema tem prioridade.
+
 ## Execução e testes
 
-Para testar as transições entre o portfólio e Serviços, execute `python -m http.server 8000 --bind 127.0.0.1` na raiz do projeto e abra [o portfólio local](http://127.0.0.1:8000/). O botão de pausa na capa desativa a animação nesta aba. A preferência do sistema por movimento reduzido também é respeitada.
+Para testar as transições entre o portfólio e Serviços, execute `python -m http.server 8000 --bind 127.0.0.1` na raiz do projeto e abra [o portfólio local](http://127.0.0.1:8000/).
 
 A consulta de repositórios públicos só é feita em HTTPS. Na ausência da API, o link do GitHub continua disponível.
 
 - Execute `node test.cjs` com Node 20 ou superior para testar a lógica com dados simulados.
-- Em um ambiente virtual Python, instale `pip install playwright==1.51.0` e `playwright install chromium`. Execute `python check.py` para testar as duas larguras, os idiomas e a simulação no navegador.
+- Em um ambiente virtual Python, instale `pip install playwright==1.51.0` e `playwright install chromium`. Execute `python check.py` para testar a capa, a pausa, a navegação, os idiomas e as simulações em larguras de 320 a 1920 px.
 - O workflow de verificação roda em pushes, pull requests, acionamento manual e semanalmente. Não grava commits nem altera o perfil.
 
 ## Cenários interativos

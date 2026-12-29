@@ -154,12 +154,12 @@
         const side=i%2 ? 1 : -1
         const phase=t*(.26+.012*i)+i*1.5
         const lateral=.36+.14*Math.sin(phase)+x*.03
-        const lift=.6+.13*Math.cos(phase*1.35)+y*.04-progress*.33
+        const lift=.6+.13*Math.cos(phase*1.35)+y*.04-progress*.22
         ctx.save()
         ctx.translate(w*(.5+side*lateral),h*(lift+(i>=8 ? -.32 : 0)))
         ctx.scale(w*.78,h*(.58+.1*Math.cos(i+phase)))
         ctx.rotate(side*phase*.47)
-        ctx.globalAlpha=.16+.34*front
+        ctx.globalAlpha=.12+.34*front
         ctx.drawImage(sprite,-.5,-.5,1,1)
         ctx.restore()
       }

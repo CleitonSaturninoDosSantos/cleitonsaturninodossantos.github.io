@@ -171,6 +171,21 @@ def responsive_scene(browser):
         print(width, height, 'OK: responsive cover, atmosphere', mode or 'CSS', flush=True)
         if width == 320:
             assert mode == 'canvas'
+            # Exercise the fallback for real, including a pause and a resume.
+            stamp = "document.querySelector('canvas').toDataURL()"
+            first = page.evaluate(stamp)
+            page.wait_for_function("first => " + stamp + " !== first", arg=first, timeout=4000)
+            page.click('#motion')
+            frozen = page.evaluate(stamp)
+            page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))")
+            assert page.evaluate(stamp) == frozen
+            page.click('#motion')
+            page.wait_for_function("first => " + stamp + " !== first", arg=frozen, timeout=4000)
+        if width == 1440:
+            page.mouse.move(1300, 250)
+            page.wait_for_function("parseFloat(document.querySelector('.gantry').style.translate) > 3")
+            page.mouse.move(20, 300)
+            page.wait_for_function("parseFloat(document.querySelector('.gantry').style.translate) < -3")
         if page.evaluate("!!document.createElement('canvas').getContext('webgl')"):
             assert mode == 'webgl'
         page.locator('#jump').click()

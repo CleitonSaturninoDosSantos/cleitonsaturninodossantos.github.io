@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (open) links.firstElementChild.focus({preventScroll:true})
   })
   document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) toggleMenu(false)
+    if (root.hasAttribute('data-menu') && !menu.contains(e.target)) toggleMenu(false)
   })
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && root.hasAttribute('data-menu')) {
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })
   document.addEventListener('focusin', e => {
-    if (!e.target.closest('nav')) toggleMenu(false)
+    if (root.hasAttribute('data-menu') && !e.target.closest('nav')) toggleMenu(false)
   })
   mobile.addEventListener('change', () => toggleMenu(false))
 

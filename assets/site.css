@@ -191,7 +191,7 @@ html[data-still] .play {display:block}
   font-size:clamp(1rem,min(1.42cqw,2.65cqh),2rem);
   line-height:1.2;
   color:#f0faff;
-  letter-spacing:.26em;
+  letter-spacing:.225em;
   text-transform:uppercase;
   text-shadow:0 1px 6px #001824;
   font-weight:700;
@@ -271,8 +271,9 @@ html[data-still] .play {display:block}
 .signals i:nth-child(5) {--lag:0s}
 
 /* Case studies, cloud simulation and contact */
-section,footer {position:relative;z-index:2;padding-block:clamp(74px,7.7vw,145px)}
-small,.num {
+section,footer {position:relative;padding-block:clamp(74px,7.7vw,145px)}
+section.wrap,section>.wrap,footer>.wrap {position:relative;z-index:2}
+small {
   display:block;
   font-weight:700;letter-spacing:.12em;font-size:.815rem;
   line-height:1.6;text-transform:uppercase;color:var(--blue);
@@ -586,7 +587,7 @@ footer.dark a {color:var(--ice)}
   #top small .dots {font-size:4.62vw}
   .fields label {font-size:.87rem}
   input {padding:10px}
-  .diagram text {font-size:17px}
+  .diagram text {font-size:18px}
   .funnel {width:100%}
   #top .actions {gap:10px}
   #top .btn {font-size:.918rem;padding:12px 16px;min-height:48px}
@@ -614,7 +615,8 @@ footer.dark a {color:var(--ice)}
 @media(max-height:600px) and (min-width:611px) {
   :root {--bar:67px}
   #hero {height:max(100svh,520px)}
-  #hero .world {height:90cqh;width:max(100%,120cqh)}
+  #hero .world {height:90cqh;width:max(100%,120cqh);mask-image:linear-gradient(transparent,black 16% 91%,transparent)}
+  #hero .sky {background:linear-gradient(transparent 48%,#051d28 75%),url(circuito.webp) center top / 100% 220% no-repeat}
   .identity {top:17.2%}
   #hero .actions {bottom:6%}
   #hero .actions .btn {min-height:43px;padding:10px 17px;font-size:.92rem}
@@ -648,7 +650,7 @@ footer.dark a {color:var(--ice)}
   .scrolled #motion,html:not([data-portfolio]) #motion {left:calc(var(--edge) + 68px)}
   .scrolled .tools a[aria-label="GitHub"],html:not([data-portfolio]) .tools a[aria-label="GitHub"] {display:none}
 }
-@media(max-height:640px) and (max-width:610px) {
+@media(max-height:640px) and (max-width:780px) {
   #motion {top:16px;right:auto;left:calc(var(--edge) + 68px);z-index:9}
   .tools a[aria-label="GitHub"] {display:none}
 }
