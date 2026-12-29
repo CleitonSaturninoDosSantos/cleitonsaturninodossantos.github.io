@@ -56,10 +56,11 @@ function checkMenu(w) {
   assert(doc.documentElement.scrollWidth <= context.innerWidth,'Rolagem horizontal')
   const separated = () => box('.brand').width > 0 && (!visible('#motion') || box('.brand').right <= box('#motion').left)
   assert(separated(),'Pausa sobre o monograma')
-  const skin = $('link[href*="/marketing/consultores.css"]')
+  const skin = $('link[href*="/marketing/consultores.css"]').sheet
   skin.disabled = true
   const backupOK = separated()
   skin.disabled = false
+  assert(context.getComputedStyle($('header')).pointerEvents==='none','Estilos não restaurados')
   assert(backupOK,'Pausa sobre o monograma sem a folha adicional')
   assert(!$('#solutions-toggle').hidden,'Controle ausente')
   assert(context.getComputedStyle($('header')).position === 'fixed','Posicionamento do menu')
@@ -149,8 +150,9 @@ async function suite(){
           await load(url,i%2?390:1366,840)
           const service=$('#service')
           $('#proposta').scrollIntoView({behavior:'instant'})
-          await tick()
-          assert(!$('#navlinks a[href="#duvidas"]').hasAttribute('aria-current') && $('.consult-link').hasAttribute('aria-current'),'Destaque da proposta')
+          const selected = () => !$('#navlinks a[href="#duvidas"]').hasAttribute('aria-current') && $('.consult-link').getAttribute('aria-current') === 'location'
+          for(let round=0;round<10 && !selected();round++) await tick()
+          assert(selected(),'Destaque da proposta, topo '+Math.round(box('#proposta').top)+' px, ativo '+all('nav [aria-current]').map(a=>a.textContent).join('/'))
           assert(service.value===['4','1','2','5','6','7'][i],'Assunto não selecionado')
           const translated = new URL($('.tools .language').href)
           assert(translated.searchParams.get('solucao')===other[i] && translated.hash==='#proposta','Assunto no outro idioma')

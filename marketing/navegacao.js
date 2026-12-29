@@ -125,7 +125,9 @@
       }
       window.addEventListener('scroll',sync,{passive:true})
       window.addEventListener('resize',sync,{passive:true})
-      sync()
+      // Do not queue the initial pass before the shared listener handles
+      // a URL fragment. Its next scroll update must finish before ours.
+      update()
     })
     return
   }
