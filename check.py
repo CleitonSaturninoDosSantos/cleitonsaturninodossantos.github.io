@@ -1,5 +1,6 @@
 """Offline browser checks. Set CHROMIUM to use a system browser."""
 import os
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse, urlsplit
 
 from playwright.sync_api import sync_playwright
@@ -10,9 +11,9 @@ FILES = {
     '/': 'index.html',
     '/marketing/': 'marketing/index.html',
     '/marketing/en/': 'marketing/en/index.html',
-    '/assets/motion.js': 'assets/motion.js',
-    '/assets/motion.css': 'assets/motion.css',
 }
+FILES.update({'/' + path.as_posix(): str(path)
+              for path in Path('assets').rglob('*') if path.is_file()})
 
 
 def serve(route):
@@ -65,6 +66,13 @@ def check_opening(page, lang, motto):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def open_nav(page):
+    if page.locator('#menu').is_visible():
+        page.locator('#menu').click()
+        assert page.locator('#menu').get_attribute('aria-expanded') == 'true'
+        assert page.locator('#navlinks').is_visible()
+
+
 def check_navigation(page):
     page.add_init_script("""document.addEventListener('animationstart', event => {
         if (event.animationName === 'cs-opening') {
@@ -91,9 +99,11 @@ def check_navigation(page):
     })""")
     check_opening(page, 'en', 'Always evolving')
     check_opening(page, 'pt', 'Sempre em evolução')
+    open_nav(page)
     page.locator('#servicesLink').press('Enter')
     page.wait_for_url(ORIGIN + '/marketing/')
     expect_passage(page, 'route')
+    open_nav(page)
     page.locator('nav a[href="#simulador"]').click()
     assert page.url.endswith('#simulador') and not page.locator('.cs-passage').is_visible()
     page.locator('nav a[href="/marketing/en/"]').click()
@@ -108,11 +118,17 @@ def check_navigation(page):
     assert page.locator('html').get_attribute('data-still') is not None
     assert not page.locator('.cs-passage').is_visible()
     assert page.locator('.pulse').first.evaluate('e => !e.getAnimations().length')
+    assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
+    page.click('#motion')
+    assert page.locator('html').get_attribute('data-still') is None
+    assert page.locator('.pulse').first.evaluate('e => e.getAnimations().length === 1')
+    page.click('#motion')
     page.go_back()
     assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
     assert not page.locator('.cs-passage').is_visible()
     page.click('#motion')
     page.emulate_media(reduced_motion='reduce')
+    open_nav(page)
     page.click('#servicesLink')
     page.wait_for_url(ORIGIN + '/marketing/en/')
     assert not page.locator('.cs-passage').is_visible()
@@ -123,6 +139,65 @@ def check_navigation(page):
     assert not page.locator('.cs-passage').is_visible()
     assert not page.locator('.cs-opening').is_visible()
     assert page.locator('[data-key=inplanta]').get_attribute('aria-pressed') == 'true'
+
+
+def responsive_scene(browser):
+    for width, height in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 820)]:
+        page = browser.new_page(viewport={'width': width, 'height': height})
+        page.route(ORIGIN + '/**', serve)
+        page.route('https://api.github.com/**', lambda route: route.fulfill(json=[]))
+        if width == 320:
+            page.add_init_script("""const actual = HTMLCanvasElement.prototype.getContext
+                HTMLCanvasElement.prototype.getContext = function(type,...params) {
+                    return type === 'webgl' ? null : actual.call(this,type,...params)
+                }""")
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(ORIGIN + '/#home')
+        page.evaluate('document.fonts.ready')
+        assert page.evaluate("""() => {
+            const box = s => document.querySelector(s).getBoundingClientRect()
+            const label = box('.identity'), lights = box('.signals'), logo = box('.world .mark')
+            const buttons = box('#hero .actions')
+            return document.fonts.check('40px Circuito') && document.querySelector('.world img').naturalWidth > 0
+                && label.bottom < lights.top && lights.bottom < logo.top
+                && buttons.left >= 0 && buttons.right <= innerWidth
+                && document.documentElement.scrollWidth <= innerWidth
+        }"""), (width, height)
+        assert page.locator('.signals i').count() == 5
+        assert page.locator('.signals i').first.evaluate(
+            "e => getComputedStyle(e, '::after').animationName === 'lamps'")
+        mode = page.locator('html').get_attribute('data-fog')
+        print(width, height, 'OK: responsive cover, atmosphere', mode or 'CSS', flush=True)
+        if width == 320:
+            assert mode == 'canvas'
+            # Exercise the fallback for real, including a pause and a resume.
+            stamp = "document.querySelector('canvas').toDataURL()"
+            first = page.evaluate(stamp)
+            page.wait_for_function("first => " + stamp + " !== first", arg=first, timeout=4000)
+            page.click('#motion')
+            frozen = page.evaluate(stamp)
+            page.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))")
+            assert page.evaluate(stamp) == frozen
+            page.click('#motion')
+            page.wait_for_function("first => " + stamp + " !== first", arg=frozen, timeout=4000)
+        if width == 1440:
+            page.mouse.move(1300, 250)
+            page.wait_for_function("parseFloat(document.querySelector('.gantry').style.translate) > 3")
+            page.mouse.move(20, 300)
+            page.wait_for_function("parseFloat(document.querySelector('.gantry').style.translate) < -3")
+        if page.evaluate("!!document.createElement('canvas').getContext('webgl')"):
+            assert mode == 'webgl'
+        page.locator('#jump').click()
+        page.wait_for_function("document.querySelector('#cases').getBoundingClientRect().top < 90")
+        if width < 780:
+            pause = page.locator('#motion').bounding_box()
+            assert pause['y'] + pause['height'] <= 68, pause
+            open_nav(page)
+            page.keyboard.press('Escape')
+            assert not page.locator('#navlinks').is_visible()
+        assert not errors, errors
+        page.close()
 
 
 with sync_playwright() as engine:
@@ -149,6 +224,9 @@ with sync_playwright() as engine:
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
         page.emulate_media(reduced_motion='no-preference')
+        # Offscreen loops intentionally sleep. Check the mark when the car is visible.
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        page.wait_for_function("!document.querySelector('.hero').classList.contains('offscreen')")
         assert page.locator('.mark .runner').count() == 8
         assert page.locator('.mark .blade, .mark .slice, .mark .bars').count() == 0
         assert page.locator('.joined').is_visible()
@@ -174,11 +252,15 @@ with sync_playwright() as engine:
         assert page.locator('#motion').get_attribute('aria-label') == 'Play animation'
         assert page.locator('.joined').evaluate("e => getComputedStyle(e).opacity == '1'")
         assert not page.locator('.laps').is_visible()
+        assert not page.locator('.weather').is_visible()
+        assert page.locator('.signals i').first.evaluate(
+            "e => getComputedStyle(e, '::after').animationName === 'none'")
         assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length === 0')
         page.click('#motion')
         assert page.locator('#motion').get_attribute('aria-label') == 'Pause animation'
         page.emulate_media(reduced_motion='reduce')
         assert not page.locator('#motion').is_visible()
+        assert not page.locator('.weather').is_visible()
         assert page.locator('.mark').evaluate('e => e.getAnimations({subtree:true}).length === 0')
         assert page.locator('.joined').is_visible()
         page.emulate_media(reduced_motion='no-preference')
@@ -223,4 +305,5 @@ with sync_playwright() as engine:
             assert not errors, errors
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
+    responsive_scene(browser)
     browser.close()

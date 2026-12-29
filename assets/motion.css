@@ -17,7 +17,7 @@ html[data-still] .pulse { animation: none }
   html[data-passage="route"]:not([data-still]) .cs-passage {
     --time: 820ms;
     --size: clamp(124px, 13vw, 176px);
-    --surface: radial-gradient(ellipse at center, #092321, #030c0c 65%);
+    --surface: radial-gradient(ellipse at center, #235267, #03101c 65%);
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -54,10 +54,10 @@ html[data-still] .pulse { animation: none }
     position: absolute;
     inset: 0 -30%;
     background:
-      linear-gradient(90deg, transparent, #92fff045) 6% 32% / 23% 1px,
-      linear-gradient(90deg, transparent, #cedc0075) 87% 43% / 14% 1px,
-      linear-gradient(90deg, transparent, #60fddb50) 24% 59% / 15% 1px,
-      linear-gradient(90deg, transparent, #92fff038) 98% 68% / 24% 1px;
+      linear-gradient(90deg, transparent, #92ddff45) 6% 32% / 23% 1px,
+      linear-gradient(90deg, transparent, #ff665975) 87% 43% / 14% 1px,
+      linear-gradient(90deg, transparent, #60d9fd50) 24% 59% / 15% 1px,
+      linear-gradient(90deg, transparent, #92ddff38) 98% 68% / 24% 1px;
     background-repeat: no-repeat;
     animation: cs-streaks var(--time) linear both;
   }
@@ -65,11 +65,11 @@ html[data-still] .pulse { animation: none }
     content: "";
     width: min(164px, var(--size));
     height: 2px;
-    background: linear-gradient(90deg, #73ecda, var(--lime)) left / 0% 100% no-repeat #ffffff30;
+    background: linear-gradient(90deg, #73cdea, var(--signal)) left / 0% 100% no-repeat #ffffff30;
     animation: cs-line var(--time) both;
   }
 
-  html[data-passage="route"]:not([data-still]) .hero :is(.intro, .split > div) {
+  html[data-passage="route"]:not([data-still]) .hero :is(.identity, .split > div) {
     animation: cs-rise 300ms 490ms cubic-bezier(.2,.7,.3,1) backwards;
   }
 
@@ -101,7 +101,7 @@ html[data-still] .pulse { animation: none }
 /* First visit or reload. The short inter-page transition above is independent. */
 @media (prefers-reduced-motion: no-preference) {
   html[data-passage="intro"]:not([data-still]) .cs-opening {
-    --duration: 3400ms;
+    --duration: 2480ms;
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -109,15 +109,15 @@ html[data-still] .pulse { animation: none }
     overflow: hidden;
     pointer-events: none;
     color: white;
-    background: radial-gradient(ellipse at 50% 46%, #008475, #00453e 56%, #011d1b);
+    background: radial-gradient(ellipse 33vmin 19vmin at 50% 57%, #01121df2, transparent);
     animation: cs-opening var(--duration) linear both;
   }
   .cs-stage {
     position: absolute;
-    top: 46%;
+    top: min(55%, 55svh);
     left: 50%;
-    width: min(80vw, 71vh, 680px);
-    width: min(80vw, 71svh, 680px);
+    width: min(32vw, 21vh, 240px);
+    width: min(32vw, 21svh, 240px);
     transform: translate(-50%, -50%);
   }
   .cs-stage svg {
@@ -149,39 +149,40 @@ html[data-still] .pulse { animation: none }
   }
   .cs-signature { animation: cs-form var(--duration) both }
   .cs-echo {
-    fill: #8fffe7;
+    fill: #bfe8ff;
     transform-origin: center;
     animation: cs-echo var(--duration) both;
   }
-  .cs-echo-late { animation-delay: 65ms; fill: #c4fbea }
+  .cs-echo-late { animation-delay: 65ms; fill: #c4e6fb }
   .cs-caption {
     position: absolute;
-    top: 128%;
+    top: 116%;
     left: 50%;
     transform: translateX(-50%);
-    font: 700 clamp(12px, min(3.2vw, 2.15vh), 22px)/1.2 Arial, Helvetica, sans-serif;
+    font: 700 clamp(12px, min(3.2vw, 1.86vh), 18px)/1.2 Arial, Helvetica, sans-serif;
     text-transform: uppercase;
     letter-spacing: .24em;
     padding-left: .24em;
+    text-shadow:0 1px 5px #022330,0 0 12px #022330;
     white-space: nowrap;
     animation: cs-caption var(--duration) both;
   }
   .cs-opening::before, .cs-opening::after {
     content: "";
     position: absolute;
-    inset: -8vmin;
+    inset: 26% 24% 16%;
   }
   .cs-opening::before {
-    background: radial-gradient(ellipse closest-side, #39ffd98c, transparent 76%);
+    background: radial-gradient(ellipse closest-side, #3cadff8c, transparent 76%);
     animation: cs-glow var(--duration) both;
   }
   .cs-opening::after {
     background:
-      linear-gradient(135deg, transparent 49.6%, #b1ffef59 50%, transparent 50.4%) 24% 30% / 14vmin 14vmin,
-      linear-gradient(135deg, transparent 49.7%, #a2ffe754 50%, transparent 50.3%) 67% 17% / 21vmin 21vmin,
-      linear-gradient(135deg, transparent 49.6%, #cedc0080 50%, transparent 50.4%) 80% 45% / 9vmin 9vmin,
-      linear-gradient(135deg, transparent 49.7%, #aafff048 50%, transparent 50.3%) 33% 76% / 22vmin 22vmin,
-      linear-gradient(135deg, transparent 49.6%, #c6fff056 50%, transparent 50.4%) 72% 77% / 12vmin 12vmin;
+      linear-gradient(135deg, transparent 49.6%, #b1deff59 50%, transparent 50.4%) 24% 30% / 14vmin 14vmin,
+      linear-gradient(135deg, transparent 49.7%, #a2d6ff54 50%, transparent 50.3%) 67% 17% / 21vmin 21vmin,
+      linear-gradient(135deg, transparent 49.6%, #ff665980 50%, transparent 50.4%) 80% 45% / 9vmin 9vmin,
+      linear-gradient(135deg, transparent 49.7%, #aad4ff48 50%, transparent 50.3%) 33% 76% / 22vmin 22vmin,
+      linear-gradient(135deg, transparent 49.6%, #c6ecff56 50%, transparent 50.4%) 72% 77% / 12vmin 12vmin;
     background-repeat: no-repeat;
     animation: cs-traces var(--duration) linear both;
   }
@@ -206,7 +207,7 @@ html[data-still] .pulse { animation: none }
   }
   @keyframes cs-glow {
     0%, 40% { opacity: 0; transform: scale(.3) }
-    56% { opacity: .68 }
+    56% { opacity: .38 }
     79%, 100% { opacity: 0; transform: scale(1.2) }
   }
   @keyframes cs-traces {
@@ -226,4 +227,103 @@ html[data-still] .pulse { animation: none }
     0%, 93% { opacity: 1 }
     100% { opacity: 0; visibility: hidden }
   }
+}
+
+/* The first visit ends on the same CS that sits on the rear wing. */
+html[data-passage=intro] .world .mark {opacity:0}
+.weather {
+  position:fixed;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.weather canvas {width:100%;height:100%;display:block}
+.drift {
+  position:absolute;inset:-18%;
+  opacity:.65;
+  background:
+    radial-gradient(ellipse 36% 23% at 8% 49%,#d9f6ff73,transparent),
+    radial-gradient(ellipse 26% 17% at 84% 63%,#d5f9ff7a,transparent),
+    radial-gradient(ellipse 31% 31% at 72% 19%,#b8e9ff33,transparent);
+}
+[data-fog] .drift {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-still]) {scroll-behavior:smooth}
+  html:not([data-still]) :is(nav,header,#motion,.brand,.tools a,.language,.btn,#navlinks a::after,#menu i,.services article::before,#switches button,#choices button,#choices button::before,#fault,summary::after,.channels svg,#repos a,.services a,details summary) {
+    transition:transform .38s var(--ease), color .25s,background-color .28s,border-color .28s,box-shadow .28s,height .26s,width .3s,bottom .4s var(--ease),right .4s var(--ease);
+  }
+  html:not([data-still]) .brand:hover {transform:skewX(-6deg) scale(1.05)}
+  html:not([data-still]) :is(.btn,.tools a):hover {transform:translateY(-3px)}
+  html:not([data-still]) .btn:active {transform:scale(.97)}
+  html:not([data-still]) #repos a:hover {transform:translateX(.4em)}
+  html:not([data-still]) .channels a:hover svg {transform:rotate(-9deg) scale(1.13)}
+  .services article:hover::before {width:100%}
+  .drift {animation:bank 8s ease-in-out infinite alternate}
+  .signals i::after {animation:lamps 6.4s ease-in-out infinite;animation-delay:calc(-2s - var(--lag))}
+  .signals {animation:haze 9s ease-in-out infinite alternate}
+  .rain-light {animation:rain 2.7s ease-in-out infinite}
+  .dots {
+    background:linear-gradient(104deg,#fff 15%,#fff 36%,#a0def0 42%,#fff 47%,#fff 75%) 100% 0 / 240% 100%;
+    background-clip:text;
+    color:transparent;
+    animation:sheen 9.5s ease-in-out infinite;
+  }
+  #hero .identity h1 {color:transparent}
+  #scroll span {animation:hint 2.75s infinite var(--ease)}
+  .world {transform-origin:50% 65%;animation:approach 18s ease-in-out alternate infinite}
+  [data-passage=intro] .world {animation-play-state:paused}
+  .packet {stroke-dasharray:16 68;animation:transmit 2.4s linear infinite}
+  .pulse {animation:drop 4.5s ease-in-out infinite}
+  .diagram ellipse[stroke-dasharray] {animation:transmit 12s linear infinite}
+  .diagram {animation:float 6s ease-in-out infinite alternate}
+  .lab-lights i,.route i {animation:relay 3.8s ease-in-out infinite}
+  .lab-lights i:nth-child(2),.route i:nth-of-type(2) {animation-delay:.24s}
+  .lab-lights i:nth-child(3),.route i:nth-of-type(3) {animation-delay:.48s}
+  .lab-lights i:nth-child(4) {animation-delay:.72s}
+  .lab-lights i:nth-child(5) {animation-delay:.96s}
+  /* The runners use the original CS clip path. */
+  .engine {transform-origin:center;animation:thrust 4.8s ease-in-out infinite}
+  .runner {animation:lap 4.8s linear infinite}
+  [data-menu] #navlinks,details[open] p {animation:cs-rise .32s var(--ease)}
+  @keyframes bank {from {transform:translate3d(-8%,-3%,0) scale(.97)}to {transform:translate3d(10%,4%,0) scale(1.12)}}
+  @keyframes lamps {
+    0%,49%,100% {opacity:1}
+    60%,72% {opacity:.29}
+    78% {opacity:.98}
+  }
+  @keyframes haze {from {opacity:.83}to {opacity:1}}
+  @keyframes rain {0%,100% {opacity:.16} 47% {opacity:1}}
+  @keyframes hint {0% {transform:translateY(-105%)} 68%,100% {transform:translateY(105%)}}
+  @keyframes sheen {0% {background-position:100% 0} 55%,100% {background-position:0 0}}
+  @keyframes approach {from {transform:translate(-50%,-63%) scale(1)} to {transform:translate(-50%,-63%) scale(1.032)}}
+  @keyframes float {from {transform:translateY(-5px)}to {transform:translateY(7px)}}
+  @keyframes relay {0%,50%,100% {opacity:1} 25% {opacity:.3}}
+  @keyframes transmit {to {stroke-dashoffset:-168}}
+  @keyframes drop {0% {opacity:0;transform:translateY(0)}15%,75% {opacity:1}100% {opacity:0;transform:translateY(325px)}}
+  @keyframes lap {
+    0% {stroke-dashoffset:var(--origin);animation-timing-function:cubic-bezier(.38,.26,.68,.56)}
+    50% {stroke-dashoffset:var(--half);animation-timing-function:cubic-bezier(.32,.44,.62,.74)}
+    100% {stroke-dashoffset:var(--end)}
+  }
+  @keyframes thrust {0%,100% {transform:translateX(-3px) scale(.994)}50% {transform:translateX(4px) scale(1.022)}}
+}
+html[data-still] *,html[data-still] *::before,html[data-still] *::after {
+  animation:none!important;transition:none!important;
+}
+html[data-still] .weather,html[data-still] .pulse {display:none}
+@media (prefers-reduced-motion:reduce) {
+  #motion,.weather,.kinetic,.pulse {display:none}
+  *,*::after,*::before {animation:none!important;transition:none!important}
+}
+@media (forced-colors:active) {
+  .dots,#hero .identity h1 {background:none;color:CanvasText}
+  .weather {display:none}
+}
+.offscreen,.offscreen *,.offscreen *::after {animation-play-state:paused!important}
+@media (prefers-reduced-motion:no-preference) {
+  .path-light,.path-dot {animation:circuit 9s cubic-bezier(.28,.21,.56,.74) infinite}
+  @keyframes circuit {to {stroke-dashoffset:-100}}
+  .path-light {animation-name:light-tail}
+  @keyframes light-tail {to {stroke-dashoffset:-85}}
 }

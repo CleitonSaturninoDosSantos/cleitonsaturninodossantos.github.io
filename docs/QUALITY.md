@@ -13,9 +13,20 @@
 
 The interactive case studies use synthetic data. They do not provision AWS resources, submit job applications, send WhatsApp messages or connect to private CRM records.
 
+## Visual assets and rendering
+
+[The common stylesheet](../assets/site.css) handles the racing palette, navigation, responsive scene and typography on all three pages. [Circuito](../assets/fonts/circuito.woff) is a custom matrix of circular dots. Display text remains real text. The [Space Grotesk fonts](../assets/fonts/OFL.txt) are bundled locally with the SIL Open Font License. The [wet circuit scene](../assets/circuito.webp) was generated for this portfolio. It has no embedded type or logos. The monogram, text, signal lights and controls are separate layers.
+
+[The atmosphere renderer](../assets/atmosphere.js) draws a transparent layer at a capped resolution. The image, type and controls stay at browser resolution.
+
+- WebGL uses moving noise fields for rolling mist and droplets. The initial budget is 215,000 pixels at up to 30 updates per second. The renderer lowers the budget on slow frames.
+- If a WebGL context is unavailable, the Canvas 2D path draws a precomputed spray texture and moving droplets at up to 24 updates per second. Both rates are scheduling targets.
+- CSS supplies a lightweight alternative when data saving is enabled, neither context works or the WebGL context is lost.
+- The frame loop stops when the page is hidden, the visitor pauses motion or the system requests reduced motion. The SVG loops also pause outside the viewport.
+
 ## Page transitions
 
-[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 3.4 s home opening brings in two strokes from opposite directions. They pivot into the upper end of the C and lower end of the S. A short light trail marks the appearance of the full vector, which aligns with the real hero before the background fades. The bilingual caption resolves into Cleiton Saturnino. The script uses the animation clock for the caption and measures the hero once for the final position.
+[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 2.48 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles on the rear wing. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The name and navigation stay visible throughout.
 
 Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
 
@@ -23,7 +34,7 @@ Navigation between the portfolio and either marketing page uses a shorter, 820 m
 
 - A fragment link goes straight to its destination, including direct project URLs. Back and forward navigation skip the intro.
 - Keyboard, pointer, wheel and touch input dismiss the screen. It is hidden from assistive technology.
-- The pause button on the home page applies to the tab via session storage when available. System reduced motion takes precedence.
+- The pause button on every page applies to the tab via session storage when available. System reduced motion takes precedence.
 - To verify manually, open the home page, follow **Serviços**, choose **EN** and use the CS mark to return. Repeat after pausing and with reduced motion. Open a project link directly and verify the selected case.
 
 ## Quality gates
@@ -31,7 +42,8 @@ Navigation between the portfolio and either marketing page uses a shorter, 820 m
 | Gate | What it checks | What it does not prove |
 | --- | --- | --- |
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
-| Playwright | 360 px and 1366 px viewports, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
+| Playwright | Full flows at 360 and 1366 px, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
+| Responsive cover | Six additional viewports from 320 to 1920 px, lighting, title placement, menu, pointer response, renderer selection and a frame comparison with WebGL disabled. | Device-specific frame rates, mobile hardware behavior or visual parity across GPUs. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
 
@@ -45,7 +57,7 @@ A complete WCAG 2.2 AA review is still pending. Before making a conformance clai
 
 The site publishes a canonical URL, language alternates, Open Graph and Twitter metadata, Person structured data, robots.txt and sitemap.xml. The English home experience is selected with the lang query parameter; the marketing pages have separate Portuguese and English paths.
 
-No search-ranking, indexing or Core Web Vitals result is claimed here. Lighthouse/PageSpeed measurements and Search Console verification remain future checks. No social preview image is configured in this iteration.
+No search-ranking, indexing or Core Web Vitals result is claimed here. Lighthouse/PageSpeed measurements and Search Console verification remain future checks. The Open Graph image points to the self-hosted circuit artwork.
 
 ## Security and privacy
 
@@ -68,6 +80,10 @@ python3 -m venv .venv
 ~~~
 
 On Windows, use the equivalent virtual-environment paths and activate the environment before running Playwright.
+
+## Reverting the visual change
+
+Revert the squash commit through a reviewed pull request. Restore the HTML, shared assets and browser tests together. After the Pages workflow finishes, verify both languages, the project anchors and the calculator.
 
 ## Release checklist
 
