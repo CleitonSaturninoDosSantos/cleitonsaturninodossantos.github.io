@@ -1,41 +1,54 @@
-# Cleiton Saturnino dos Santos · Portfólio
+# Meu portfólio de Cloud, suporte e automação
 
-[Português](https://cleitonsaturninodossantos.github.io/) · [English](https://cleitonsaturninodossantos.github.io/?lang=en)
+[Visite meu site](https://cleitonsaturninodossantos.github.io/) · [English site](https://cleitonsaturninodossantos.github.io/?lang=en) · [Meu perfil no GitHub](https://github.com/CleitonSaturninoDosSantos) · [Testes](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/actions/workflows/check.yml)
 
-Reuni cinco experiências com papéis distintos. Executei o laboratório orientado do Cloud Trilhas, participei do TCC da equipe Kadmus e estruturei o CRM de Carreira. Também desenhei a qualificação de leads da INPLANTA e a separação de carteiras do CRM Kadmus. A simulação é didática e não se conecta a uma conta AWS.
+Quando digo que trabalhei com suporte, uma pergunta que faz sentido é “o que você verifica primeiro quando uma aplicação para de responder?”. Quis que um recrutador pudesse ver como eu raciocino antes mesmo de conversarmos. Por isso publiquei no **GitHub Pages** cinco situações interativas, cada uma com três caminhos possíveis.
 
-## Movimento e identidade visual
+Em [AWS](https://cleitonsaturninodossantos.github.io/#aws), por exemplo, dá para alternar entre um erro 404, uma conexão recusada e uma resposta 200. Em cada situação, explico o que consigo concluir e o que ainda preciso conferir.
 
-A assinatura CS se forma na asa traseira do carro. A névoa, os sinais de largada e os traços em SVG continuam em movimento durante a leitura. Na seção de projetos, cada escolha atualiza o cenário simulado. A página de [Serviços](https://cleitonsaturninodossantos.github.io/marketing/) usa os mesmos controles de movimento e mostra o percurso dos contatos até a venda.
+## O que trouxe para o site
 
-O navegador escolhe entre WebGL, Canvas 2D e CSS para desenhar a névoa. A imagem da pista e as fontes são locais. Em telas estreitas o botão de pausa acompanha o cabeçalho durante a leitura. A preferência vale para a aba atual quando o armazenamento de sessão está disponível. A opção de reduzir movimento do sistema tem prioridade.
-
-## Execução e testes
-
-Para testar as transições entre o portfólio e Serviços, execute `python -m http.server 8000 --bind 127.0.0.1` na raiz do projeto e abra [o portfólio local](http://127.0.0.1:8000/).
-
-A consulta de repositórios públicos só é feita em HTTPS. Na ausência da API, o link do GitHub continua disponível.
-
-- Execute `node test.cjs` com Node 20 ou superior para testar a lógica com dados simulados.
-- Em um ambiente virtual Python, instale `pip install playwright==1.51.0` e `playwright install chromium`. Execute `python check.py` para testar a capa, a pausa, a navegação, os idiomas e as simulações em larguras de 320 a 1920 px.
-- O workflow de verificação roda em pushes, pull requests, acionamento manual e semanalmente. Não grava commits nem altera o perfil.
-
-## Cenários interativos
-
-Os exemplos abaixo são simulações no navegador. Nenhum cenário acessa a AWS ou dados de candidatos.
-
-| Estudo | Decisão | Limite da demonstração |
+| Projeto | O que fiz | O que mostro na simulação |
 | --- | --- | --- |
-| [AWS](https://cleitonsaturninodossantos.github.io/#aws) | Comparar resposta local, porta e rota HTTP com a verificação do balanceador | A resposta local não comprova conectividade externa. |
-| [Kadmus](https://cleitonsaturninodossantos.github.io/#kadmus) | Conferir se a capacidade desejada está entre 2 e 6 instâncias | Exemplo parcial de CloudFormation, sem implantação ou teste de carga. |
-| [CRM](https://cleitonsaturninodossantos.github.io/#crm) | Distinguir duplicidade de vaga, login pendente e envio confirmado | Eventos e comprovante fictícios, sem integração com o portal. |
-| [INPLANTA](https://cleitonsaturninodossantos.github.io/#inplanta) | Perguntar, esclarecer ou transferir ao corretor | Nenhuma mensagem enviada. |
-| [CRM Kadmus](https://cleitonsaturninodossantos.github.io/#saas) | Identificar a organização do usuário | Regras ilustrativas sem conexão com um banco real. |
+| [AWS Cloud Labs](https://cleitonsaturninodossantos.github.io/#aws) | Configurei a camada web em um laboratório orientado. | Comparo rota, porta e resposta HTTP. |
+| [Portal de matrículas](https://cleitonsaturninodossantos.github.io/#kadmus) | Apresentei o problema de negócio no TCC da equipe Kadmus. | Verifico o limite de 2 a 6 instâncias na proposta da equipe. |
+| [CRM de Carreira](https://cleitonsaturninodossantos.github.io/#crm) | Organizei minha busca por emprego. | Distingo uma vaga repetida, um login pendente e um envio confirmado. |
+| [INPLANTA](https://cleitonsaturninodossantos.github.io/#inplanta) | Configurei a captação de contatos e desenhei a etapa de qualificação. | Mostro quando pergunto pelo bairro, peço confirmação ou encaminho ao corretor. |
+| [CRM Kadmus](https://cleitonsaturninodossantos.github.io/#saas) | Desenhei regras de acesso para equipes comerciais. | Comparo o contato 42 de duas empresas e a consulta sem vínculo. |
 
-Referências técnicas da AWS · [Health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [Auto Scaling no CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html)
+Usei dados fictícios nos 15 cenários. Tudo acontece no navegador, sem acessar uma conta AWS, enviar mensagens ou consultar a base de clientes.
 
-## Qualidade, SEO e documentação
+## Como construí a experiência
 
-- [Guia de qualidade e arquitetura](docs/QUALITY.md) — estrutura do site, cobertura dos testes, acessibilidade, SEO, segurança e limitações.
-- [Robots](robots.txt) · [Sitemap](sitemap.xml).
-- O workflow também verifica links locais, blocos Markdown e padrões comuns de credenciais antes dos testes de interface.
+- **Interface.** Usei HTML, CSS e JavaScript. Organizei os cenários por links diretos e mantive a escolha do visitante ao alternar entre português e inglês.
+- **Identidade.** Escolhi uma pista de corrida como referência. Coloquei minhas iniciais na asa traseira, usei sinais de largada e trabalhei o desenho dos traços em SVG. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
+- **Leitura.** Em [motion.js](assets/motion.js), mantive a pausa durante a navegação na mesma aba quando o armazenamento de sessão está disponível. Dei prioridade à preferência de movimento reduzido do sistema. Hospedei as fontes e a imagem junto com o site.
+- **GitHub.** Consultei a API pública apenas em HTTPS. Mantive o link para o perfil disponível mesmo quando a consulta falha.
+
+Também criei uma [página de serviços com simulador de funil](marketing/README.md) para explicar a relação entre investimento em mídia, contatos e vendas.
+
+## Como testo no meu computador
+
+Na raiz do projeto, inicio o servidor com Python e abro [a página local](http://127.0.0.1:8000/).
+
+~~~sh
+python -m http.server 8000 --bind 127.0.0.1
+~~~
+
+Em outro terminal, uso Node.js 20 ou superior e um ambiente virtual Python ativo.
+
+~~~sh
+node test.cjs
+python scripts/check_docs.py
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python check.py
+~~~
+
+Com [Node.js](test.cjs), verifico as escolhas, os idiomas e a resposta da página quando a API está indisponível. Com [Playwright e Chromium](check.py), testo a navegação, o movimento, as simulações e a calculadora em telas de 320 a 1920 px. Também configurei o [GitHub Actions](.github/workflows/check.yml) para repetir as verificações em pushes, pull requests, execução manual e na rotina semanal.
+
+[Meu guia de qualidade e arquitetura](docs/QUALITY.md) · [Robots](robots.txt) · [Sitemap](sitemap.xml) · [Health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [Auto Scaling](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-autoscaling-autoscalinggroup.html)
+
+## English
+
+I built this bilingual portfolio so recruiters can follow my reasoning through five projects. Each scenario runs in the browser with fictional data. I used JavaScript, CSS, SVG and WebGL for the interface, and I check navigation, motion controls and calculations with Node.js and Playwright.
