@@ -1,4 +1,7 @@
+[![Meu simulador de funil comercial · Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/marketing/#simulador)
+
 # Minha página de serviços e o simulador de funil
+
 
 [Simulador em português](https://cleitonsaturninodossantos.github.io/marketing/#simulador) · [English version](https://cleitonsaturninodossantos.github.io/marketing/en/#simulador) · [Código](index.html) · [Meu portfólio](../README.md)
 
@@ -26,3 +29,7 @@ Se eu mantiver a verba e reduzir as vendas para três, o custo de mídia por ven
 - Quando escolho um serviço, preparo o texto do WhatsApp sem incluir os valores digitados. O visitante decide se envia a mensagem.
 
 Repito esses testes nas duas versões com [Playwright](../check.py). Para rodar o site localmente, sigo os [passos do portfólio](../README.md#como-testo-no-meu-computador).
+
+---
+
+[Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [Meu portfólio](https://cleitonsaturninodossantos.github.io/) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)

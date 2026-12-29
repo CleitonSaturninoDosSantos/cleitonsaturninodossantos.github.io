@@ -1,4 +1,7 @@
+[![Portfólio de Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/)
+
 # Meu portfólio de Cloud, suporte e automação
+
 
 [Visite meu site](https://cleitonsaturninodossantos.github.io/) · [English site](https://cleitonsaturninodossantos.github.io/?lang=en) · [Meu perfil no GitHub](https://github.com/CleitonSaturninoDosSantos) · [Testes](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/actions/workflows/check.yml)
 
@@ -52,3 +55,7 @@ Com [Node.js](test.cjs), verifico as escolhas, os idiomas e a resposta da págin
 ## English
 
 I built this bilingual portfolio so recruiters can follow my reasoning through five projects. Each scenario runs in the browser with fictional data. I used JavaScript, CSS, SVG and WebGL for the interface, and I check navigation, motion controls and calculations with Node.js and Playwright.
+
+---
+
+[Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [Meu portfólio](https://cleitonsaturninodossantos.github.io/) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
