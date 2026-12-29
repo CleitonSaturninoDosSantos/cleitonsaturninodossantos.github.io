@@ -1,31 +1,34 @@
 [![Meu simulador de funil comercial · Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/marketing/#simulador)
 
-# Minha página de serviços e o simulador de funil
+# Como calculo o custo por visita a um imóvel
 
 
 [Simulador em português](https://cleitonsaturninodossantos.github.io/marketing/#simulador) · [English version](https://cleitonsaturninodossantos.github.io/marketing/en/#simulador) · [Código](index.html) · [Meu portfólio](../README.md)
 
-Em uma conversa sobre tráfego pago, eu gosto de perguntar quantos contatos chegaram até a venda. Criei esta página para que gestores e equipes comerciais consigam fazer essa conta comigo usando os números da própria operação.
+Um anúncio pode trazer muitos contatos sem gerar uma visita. Fiz esta página para o consultor imobiliário acompanhar quem pediu informações, quem visitou o imóvel e quem comprou. Assim, consigo comparar as campanhas de um mesmo empreendimento.
 
-Publiquei as versões em português e inglês no GitHub Pages. Usei HTML, CSS e JavaScript para calcular os indicadores no navegador. Reaproveitei as animações e o controle de movimento do portfólio.
+Publiquei as versões em português e inglês no GitHub Pages. Usei HTML e CSS para a apresentação. No [JavaScript do simulador](../assets/consultoria.js), calculo as etapas no navegador e atualizo o gráfico a cada alteração. Na seção da Inplanta, explico como integrei o formulário nativo do Meta Ads e o Tally a uma única carteira de contatos.
 
 ## Como faço a conta
 
-Começo com um exemplo fictício de **R$ 3.000 de mídia, 150 contatos, 30 oportunidades e 6 vendas**.
+Começo com um exemplo fictício de **R$ 3.000 de mídia, 150 contatos, 30 interessados qualificados, 18 compradores que visitaram o imóvel e 6 vendas**.
 
 | Indicador | Conta que faço | Resultado |
 | --- | --- | --- |
 | Custo por contato | R$ 3.000 ÷ 150 | R$ 20 |
-| Custo por oportunidade | R$ 3.000 ÷ 30 | R$ 100 |
+| Custo por contato qualificado | R$ 3.000 ÷ 30 | R$ 100 |
+| Custo por visita | R$ 3.000 ÷ 18 | R$ 166,67 |
 | Mídia por venda | R$ 3.000 ÷ 6 | R$ 500 |
 | Conversão de contato em venda | 6 ÷ 150 × 100 | 4% |
+
+Para evitar duplicidade, conto cada comprador uma vez por etapa, mesmo se visitar dois imóveis. Neste exemplo, 18 dos 30 qualificados fizeram uma visita, ou seja, 60%.
 
 Se eu mantiver a verba e reduzir as vendas para três, o custo de mídia por venda passa para R$ 1.000. É aí que eu investigaria o que aconteceu entre a chegada do contato e o fechamento. Nessa conta considero apenas a verba de anúncios. Salários e comissões ficam de fora.
 
 ## O que verifico antes de publicar
 
 - Com zero vendas, mostro um traço no custo por venda para evitar uma divisão por zero.
-- Se eu informar 31 vendas para 30 oportunidades, bloqueio a leitura dos indicadores até corrigir a sequência.
+- Se eu informar 31 visitas para 30 interessados qualificados, bloqueio a leitura dos indicadores até corrigir a sequência.
 - Quando escolho um serviço, preparo o texto do WhatsApp sem incluir os valores digitados. O visitante decide se envia a mensagem.
 
 Repito esses testes nas duas versões com [Playwright](../check.py). Para rodar o site localmente, sigo os [passos do portfólio](../README.md#como-testo-no-meu-computador).

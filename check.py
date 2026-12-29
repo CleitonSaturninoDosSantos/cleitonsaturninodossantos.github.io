@@ -157,10 +157,14 @@ def responsive_scene(browser):
         page.evaluate('document.fonts.ready')
         assert page.evaluate("""() => {
             const box = s => document.querySelector(s).getBoundingClientRect()
-            const label = box('.identity'), lights = box('.signals'), logo = box('.world .mark')
-            const buttons = box('#hero .actions')
-            return document.fonts.check('40px Circuito') && document.querySelector('.world img').naturalWidth > 0
-                && label.bottom < lights.top && lights.bottom < logo.top
+            const label = box('.identity h1'), lights = box('.signals'), logo = box('.world .mark')
+            const buttons = box('#hero .actions'), panel = box('.hero-base')
+            const separated = innerWidth <= 780 ? buttons.bottom < logo.top : label.right < logo.left
+            return document.fonts.check('700 40px Space') &&
+                document.querySelector('.world img').naturalWidth === 1672 &&
+                document.querySelectorAll('.world .lumen .pulse').length === 3 &&
+                lights.bottom < label.top && label.bottom < buttons.top &&
+                logo.left >= 0 && logo.right <= innerWidth && logo.bottom < panel.top && separated
                 && buttons.left >= 0 && buttons.right <= innerWidth
                 && document.documentElement.scrollWidth <= innerWidth
         }"""), (width, height)
@@ -196,6 +200,15 @@ def responsive_scene(browser):
             open_nav(page)
             page.keyboard.press('Escape')
             assert not page.locator('#navlinks').is_visible()
+        for url in ['/marketing/', '/marketing/en/']:
+            page.goto(ORIGIN + url)
+            page.evaluate('document.fonts.ready')
+            assert page.evaluate("""() => {
+                const a = document.querySelector('.hero .actions').getBoundingClientRect()
+                const b = document.querySelector('.hero-base').getBoundingClientRect()
+                return a.bottom < b.top && a.left >= 0 && a.right <= innerWidth &&
+                       document.documentElement.scrollWidth <= innerWidth
+            }"""), (url, width, height)
         assert not errors, errors
         page.close()
 
@@ -224,7 +237,7 @@ with sync_playwright() as engine:
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
         page.emulate_media(reduced_motion='no-preference')
-        # Offscreen loops intentionally sleep. Check the mark when the car is visible.
+        # Offscreen loops intentionally sleep. Check the mark while the monogram is visible.
         page.evaluate("scrollTo({top:0,behavior:'instant'})")
         page.wait_for_function("!document.querySelector('.hero').classList.contains('offscreen')")
         assert page.locator('.mark .runner').count() == 8
@@ -287,9 +300,26 @@ with sync_playwright() as engine:
             assert page.locator('html').get_attribute('lang') == language
             assert '500' in page.inner_text('#m2') and '4%' in page.inner_text('#m3')
             inputs = page.locator('#simulador input')
-            inputs.nth(3).fill('0')
-            assert page.inner_text('#m2') == '—'
+            assert inputs.count() == 5
+            assert '166' in page.inner_text('#m4')
+            assert '60%' in page.inner_text('#reading')
+            assert page.locator('.world img').evaluate('e => e.naturalWidth === 1672')
+            assert ('consultores imobiliários' if language == 'pt-BR' else 'real estate agents') in page.inner_text('.disciplines').lower()
+            inputs.nth(3).fill('10')
+            assert '300' in page.inner_text('#m4')
             inputs.nth(3).fill('31')
+            assert inputs.nth(3).get_attribute('aria-invalid') == 'true'
+            assert page.inner_text('#m4') == '—'
+            inputs.nth(3).fill('18')
+            inputs.nth(4).fill('0')
+            assert page.inner_text('#m2') == '—'
+            inputs.nth(4).fill('31')
+            assert page.inner_text('#m0') == '—'
+            inputs.nth(4).fill('0')
+            inputs.nth(3).fill('0')
+            assert page.inner_text('#m4') == '—'
+            inputs.nth(2).fill('0')
+            inputs.nth(1).fill('0')
             assert page.inner_text('#m0') == '—'
             page.click('#reset')
             assert '500' in page.inner_text('#m2')

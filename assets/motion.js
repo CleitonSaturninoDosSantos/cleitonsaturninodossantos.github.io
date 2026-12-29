@@ -201,12 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
         delay += 55
       }
     }, {rootMargin:'0px 0px -4% 0px'})
-    document.querySelectorAll('.section-head,#choices,#cases article>div,.offer .wrap,.grid>*,#code>*,.channels a,.services article,section .split>*,.case>*,.faq>*,footer h2').forEach(item=>reveal.observe(item))
+    document.querySelectorAll('.section-head,#choices,#cases article>div,.offer .wrap,.grid>*,#code>*,.channels a,.services article,section .split>*,.case>*,.faq>*,#proposta .wrap>div,footer h2').forEach(item=>reveal.observe(item))
     // Offscreen loops do not need compositor or paint work.
     const loop = new IntersectionObserver(items => {
       items.forEach(item=>item.target.classList.toggle('offscreen',!item.isIntersecting))
     },{rootMargin:'80px'})
-    document.querySelectorAll('.hero,figure,.route,.lab-lights,section .dots,footer .dots,.lap-map').forEach(item=>loop.observe(item))
+    document.querySelectorAll('.hero,figure,.route,.lab-lights,.ribbon,.bars,.lap-map').forEach(item=>loop.observe(item))
   }
 
   const sweep = [{transform:'translateX(14px)',opacity:.48},{transform:'none',opacity:1}]

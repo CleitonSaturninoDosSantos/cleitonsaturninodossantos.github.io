@@ -15,7 +15,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Visual assets and rendering
 
-[The common stylesheet](../assets/site.css) handles the racing palette, navigation, responsive scene and typography on all three pages. [Circuito](../assets/fonts/circuito.woff) is a custom matrix of circular dots. Display text remains real text. The [Space Grotesk fonts](../assets/fonts/OFL.txt) are bundled locally with the SIL Open Font License. The [wet circuit scene](../assets/circuito.webp) was generated for this portfolio. It has no embedded type or logos. The monogram, text, signal lights and controls are separate layers.
+[The common stylesheet](../assets/site.css) handles navigation, responsive composition and a dark jade palette with lime accents. [Space Grotesk](../assets/fonts/OFL.txt) is bundled locally. The portfolio uses an [abstract folded surface](../assets/circuito.webp). The consulting pages use a [residential exterior](../assets/residencial.webp) and a [viewing scene](../assets/visita.webp). All three images are original generated illustrations, independent of the featured client. SVG light paths follow the image contours. Text, controls and the monogram remain separate.
 
 [The atmosphere renderer](../assets/atmosphere.js) draws a transparent layer at a capped resolution. The image, type and controls stay at browser resolution.
 
@@ -26,7 +26,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Page transitions
 
-[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 2.48 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles on the rear wing. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The name and navigation stay visible throughout.
+[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 1.85 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles inside the arc of the folded surface. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The entry sequence can be skipped with Escape.
 
 Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
 
@@ -43,7 +43,7 @@ Navigation between the portfolio and either marketing page uses a shorter, 820 m
 | --- | --- | --- |
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
 | Playwright | Full flows at 360 and 1366 px, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
-| Responsive cover | Six additional viewports from 320 to 1920 px, lighting, title placement, menu, pointer response, renderer selection and a frame comparison with WebGL disabled. | Device-specific frame rates, mobile hardware behavior or visual parity across GPUs. |
+| Responsive cover | Six additional viewports from 320 to 1920 px on all three pages, lighting, title placement, menu, pointer response, renderer selection and a frame comparison with WebGL disabled. | Device-specific frame rates, mobile hardware behavior or visual parity across GPUs. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
 
@@ -57,7 +57,7 @@ A complete WCAG 2.2 AA review is still pending. Before making a conformance clai
 
 The site publishes a canonical URL, language alternates, Open Graph and Twitter metadata, Person structured data, robots.txt and sitemap.xml. The English home experience is selected with the lang query parameter; the marketing pages have separate Portuguese and English paths.
 
-No search-ranking, indexing or Core Web Vitals result is claimed here. Lighthouse/PageSpeed measurements and Search Console verification remain future checks. The Open Graph image points to the self-hosted circuit artwork.
+No search-ranking, indexing or Core Web Vitals result is claimed here. Lighthouse/PageSpeed measurements and Search Console verification remain future checks. Portfolio and real estate previews use separate self-hosted images.
 
 ## Security and privacy
 
