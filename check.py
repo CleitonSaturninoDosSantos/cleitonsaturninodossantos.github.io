@@ -277,6 +277,63 @@ def responsive_scene(browser):
         page.close()
 
 
+def check_funnel(browser):
+    for path, width in [('/marketing/', 320), ('/marketing/en/', 1366)]:
+        page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.route(ORIGIN + '/**', serve)
+        page.goto(ORIGIN + path)
+        page.evaluate('document.fonts.ready')
+        panel = page.locator('#funil')
+        panel.wait_for(state='visible')
+        panel.scroll_into_view_if_needed()
+        assert panel.evaluate("""box => {
+            const r = box.getBoundingClientRect()
+            return r.left >= 0 && r.right <= innerWidth && box.scrollWidth <= box.clientWidth + 1
+                && r.bottom < document.querySelector('.hero-base').getBoundingClientRect().top
+        }""")
+        def counts():
+            return [int(n.replace(',', '').replace('.', '')) for n in panel.locator('dd').all_text_contents()]
+        total = counts()
+        assert total == [12000, 2740, 764, 126], total
+        canvas = panel.locator('canvas')
+        image = lambda: canvas.evaluate('el => el.toDataURL()')
+        still = image()
+        page.wait_for_timeout(140)
+        assert len(still) > 5000 and still == image()
+        fields = page.locator('#simulador input')
+        read_fields = lambda: fields.evaluate_all('els => els.map(e => e.valueAsNumber)')
+        for kind, keys in [('filter', ['meta','google','tt']),
+                           ('source', ['ig','wa','fb','search','yt','display','tt'])]:
+            breakdown = []
+            for key in keys:
+                button = panel.locator(f'[data-{kind}="{key}"]')
+                button.click()
+                assert button.get_attribute('aria-pressed') == 'true'
+                row = counts()
+                assert row == sorted(row, reverse=True) and row[-1] > 0
+                breakdown.append(row)
+            assert list(map(sum, zip(*breakdown))) == total
+        panel.locator('[data-filter=all]').click()
+        assert counts() == total
+        panel.locator('[data-source=wa]').press('Enter')
+        assert counts() == [2400,720,216,36] and still != image()
+        assert read_fields() == [3000,150,30,18,6]
+        panel.locator('.flow-apply').click()
+        assert page.url.endswith('#simulador')
+        assert read_fields() == [43200,2400,720,216,36]
+        assert 'WhatsApp' in page.inner_text('#flow-origin')
+        assert page.inner_text('#m3') in ('1,5%', '1.5%')
+        fields.nth(4).fill('0')
+        assert page.locator('#flow-origin').is_hidden() and page.inner_text('#m3') == '0%'
+        page.click('#reset')
+        assert read_fields() == [3000,150,30,18,6]
+        assert not errors, errors
+        page.close()
+    print('OK: multichannel funnel, 7 paths, keyboard, reduced motion, attribution, calculator and reset')
+
+
 def check_portfolio_menu(browser):
     for width in (320, 390, 780, 781, 910, 1024, 1280, 1920):
         page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
@@ -502,6 +559,7 @@ with sync_playwright() as engine:
         assert page.locator('[data-key=aws]').get_attribute('aria-pressed') == 'true'
         page.close()
     print('OK: Portrait, education, credentials and links to AWS cases')
+    check_funnel(browser)
     check_portfolio_menu(browser)
     responsive_scene(browser)
     page = browser.new_page()

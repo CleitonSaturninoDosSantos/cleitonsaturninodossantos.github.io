@@ -9,6 +9,14 @@ Um anúncio pode trazer muitos contatos sem gerar uma visita. Fiz esta página p
 
 Publiquei as versões em português e inglês no GitHub Pages. Usei HTML e CSS para a apresentação. No [JavaScript do simulador](../assets/consultoria.js), calculo as etapas no navegador e atualizo o gráfico a cada alteração. Na seção da Inplanta, explico como integrei o formulário nativo do Meta Ads e o Tally a uma única carteira de contatos.
 
+## Como comparar os canais de aquisição
+
+No [funil multicanal](https://cleitonsaturninodossantos.github.io/marketing/#funil), criei uma simulação com 12 mil contatos. Selecione uma plataforma ou um ícone para comparar o volume de leads, a qualificação, as visitas realizadas e as vendas. Calculo a conversão dividindo as vendas pelos contatos da seleção.
+
+Separei as entradas do Meta Ads em Instagram, Facebook e anúncios que levam ao WhatsApp. Quem veio por um desses anúncios de mensagem entra apenas em WhatsApp. No Google Ads, separei Search, YouTube e Display. O TikTok Ads completa as sete origens. Os [valores do exemplo](funil.js) são fictícios e cada pessoa entra em uma única origem. A densidade das partículas ilustra o volume relativo.
+
+Ao clicar em **Usar estes dados no simulador**, você leva a verba e as quatro contagens para a calculadora. As edições ficam no navegador e preservam o exemplo original do painel. O controle de animação do menu também pausa o fluxo. Testo os totais por canal e plataforma, a navegação pelo teclado, o movimento reduzido e a transferência dos valores em [check.py](../check.py).
+
 ## Como interpreto os dados do mercado
 
 Na seção [Mercado](https://cleitonsaturninodossantos.github.io/marketing/#mercado), mostro a taxa de vendas da simulação ao lado da faixa que 41,4% das imobiliárias relataram no Benchmark Imobiliário Brasil 2026. Divido as vendas pelo total de contatos. Com zero contatos ou dados inválidos, uso um traço. Identifico os valores iniciais como exemplo.
