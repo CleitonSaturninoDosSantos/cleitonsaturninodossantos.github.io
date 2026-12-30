@@ -8,9 +8,12 @@
     search:  [58000, 2000, 640, 224, 44],
     yt:      [14400,  900, 135,  27,  3],
     display: [ 6000,  500,  75,  15,  1],
-    tt:      [16800, 1400, 210,  42,  6]
+    tt:      [16800, 1400, 210,  42,  6],
+    // Only direct and organic enquiries. Paid clicks stay with their ad channel.
+    site:    [    0, 1000, 300,  90, 14]
   }
-  const platforms = {all:Object.keys(scenarios), meta:['ig','wa','fb'], google:['search','yt','display'], tt:['tt']}
+  const platforms = {all:Object.keys(scenarios), meta:['ig','wa','fb'], google:['search','yt','display'], tt:['tt'], site:['site']}
+  const totalLeads = Object.values(scenarios).reduce((sum, row) => sum + row[1], 0)
   const panel = document.getElementById('funil')
   const en = document.documentElement.lang === 'en'
   const locale = en ? 'en-US' : 'pt-BR'
@@ -36,6 +39,7 @@
     panel.querySelectorAll('dd').forEach((node,i) => {node.textContent = number.format(values[i+1])})
     const selected = groups.find(b => b.dataset.filter === key) || sources.find(b => b.dataset.source === key)
     label.textContent = key === 'all' ? (en ? 'All channels' : 'Todos os canais')
+      : key === 'site' ? (en ? 'Website · Direct and organic' : 'Site · Direto e orgânico')
       : key === 'wa' ? 'Meta → WhatsApp' : selected.textContent.trim()
     rate.textContent = percent.format(values[4] / values[1]) + (en ? ' lead to sale' : ' de conversão')
     draw()
@@ -54,7 +58,7 @@
   fields.forEach(input => input.addEventListener('input', clearOrigin))
   document.getElementById('reset').addEventListener('click', clearOrigin)
 
-  // The SVG stays sharp while a single transparent layer animates all seven paths.
+  // The SVG stays sharp while a single transparent layer animates all paths.
   const canvas = panel.querySelector('canvas')
   const ctx = canvas.getContext('2d')
   const streams = sources.map((button,i) => {
@@ -62,7 +66,7 @@
     const size = Math.round(scenarios[key][1] / 38)
     return {
       key, color:button.style.getPropertyValue('--tone'),
-      start:540 * (i+.5) / sources.length, end:182 + (i-3)*33,
+      start:540 * (i+.5) / sources.length, end:182 + 228 * ((i+.5) / sources.length - .5),
       particles:Array.from({length:size}, (_,j) => ({
         offset:j/size, speed:.27+Math.random()*.21, radius:.75+Math.random()*1.55,
         width:Math.random()*34-17, depth:Math.random()*20-10
@@ -99,7 +103,7 @@
       })
     })
     // A narrowing helix carries progressively fewer lights through each stage.
-    const density = Math.sqrt(values[1]/12000)
+    const density = Math.sqrt(values[1]/totalLeads)
     for (let i=0; i<160*density; i++) {
       const t = (i*.618034 + clock*(.11 + (i%7)*.01)) % 1
       if (i % 10 > 9 - t*8) continue

@@ -305,7 +305,7 @@ def check_funnel(browser):
         def counts():
             return [int(n.replace(',', '').replace('.', '')) for n in panel.locator('dd').all_text_contents()]
         total = counts()
-        assert total == [12000, 2740, 764, 126], total
+        assert total == [13000, 3040, 854, 140], total
         canvas = panel.locator('canvas')
         image = lambda: canvas.evaluate('el => el.toDataURL()')
         still = image()
@@ -313,8 +313,8 @@ def check_funnel(browser):
         assert len(still) > 5000 and still == image()
         fields = page.locator('#simulador input')
         read_fields = lambda: fields.evaluate_all('els => els.map(e => e.valueAsNumber)')
-        for kind, keys in [('filter', ['meta','google','tt']),
-                           ('source', ['ig','wa','fb','search','yt','display','tt'])]:
+        for kind, keys in [('filter', ['meta','google','tt','site']),
+                           ('source', ['ig','wa','fb','search','yt','display','tt','site'])]:
             breakdown = []
             for key in keys:
                 button = panel.locator(f'[data-{kind}="{key}"]')
@@ -324,6 +324,17 @@ def check_funnel(browser):
                 assert row == sorted(row, reverse=True) and row[-1] > 0
                 breakdown.append(row)
             assert list(map(sum, zip(*breakdown))) == total
+        assert counts() == [1000, 300, 90, 14]
+        assert panel.locator('[data-filter=site]').get_attribute('aria-pressed') == 'true'
+        assert panel.locator('[data-source]:not([data-muted])').count() == 1
+        assert panel.locator('[data-source=site]').evaluate('b => b.offsetWidth >= 24')
+        assert read_fields() == [3000,150,30,18,6]
+        panel.locator('.flow-apply').click()
+        assert read_fields() == [0,1000,300,90,14]
+        assert ('Website' if '/en/' in path else 'Site') in page.inner_text('#flow-origin')
+        assert page.inner_text('#m3') in ('1,4%', '1.4%')
+        assert '0,00' in page.inner_text('#m0') or '0.00' in page.inner_text('#m0')
+        page.click('#reset')
         panel.locator('[data-filter=all]').click()
         assert counts() == total
         panel.locator('[data-source=wa]').press('Enter')
@@ -340,7 +351,7 @@ def check_funnel(browser):
         assert read_fields() == [3000,150,30,18,6]
         assert not errors, errors
         page.close()
-    print('OK: multichannel funnel, 7 paths, keyboard, reduced motion, attribution, calculator and reset')
+    print('OK: multichannel funnel, 8 paths, keyboard, reduced motion, attribution, calculator and reset')
 
 
 def check_portfolio_menu(browser):
