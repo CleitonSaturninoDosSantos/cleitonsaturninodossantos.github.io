@@ -137,7 +137,7 @@ def render(service, lang, sources):
  </section>
  <section class="wrap story">
   <div>
-   <small>{say("Minha experiência","My experience")}</small>
+   <small>{say("Solução aplicada","Client project")}</small>
    <h2>{service["client"]}</h2>
   </div>
   <div>

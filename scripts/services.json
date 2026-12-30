@@ -31,7 +31,7 @@
         ]
       ],
       "price": "O número de empreendimentos, os canais e a frequência das revisões definem o escopo. Para começar, traga a meta e um resumo das visitas do último mês.",
-      "proof": "Na Riva, documentei o processo comercial e preparei painéis para as decisões da liderança."
+      "proof": "Para a Riva, analisei como a equipe registrava as negociações no CRM. Organizei as etapas e criei painéis no Looker Studio para os gestores identificarem quais atendimentos precisavam de atenção."
     },
     "en": {
       "headline": "Which listings need your next campaign?",
@@ -61,7 +61,7 @@
         ]
       ],
       "price": "The number of developments, channels and review schedule determine the scope. Bring your sales target and a summary of last month’s viewings.",
-      "proof": "At Riva I documented the sales process and built dashboards to help managers make decisions."
+      "proof": "I reviewed how Riva’s team logged deals in the CRM. I organized the sales stages and built Looker Studio dashboards so managers could see which enquiries needed attention."
     }
   },
   {
@@ -97,7 +97,7 @@
         ]
       ],
       "price": "A proposta considera canais, quantidade de campanhas, criação das peças e rastreamento. Traga o imóvel prioritário e a verba disponível.",
-      "proof": "Na Inplanta, reuni os contatos vindos de duas rotas de captação do Meta Ads em uma única carteira."
+      "proof": "Ao rastrear os cadastros das campanhas da Inplanta, identifiquei dois caminhos a partir do Meta Ads. Integrei o formulário nativo e o Tally para que a equipe recebesse os contatos no mesmo CRM."
     },
     "en": {
       "headline": "What does each viewing cost you?",
@@ -128,7 +128,7 @@
         ]
       ],
       "price": "The quote depends on channels, campaign count, creative and tracking. Start with your priority listing and available budget.",
-      "proof": "For Inplanta I brought two Meta Ads lead sources together in a single contact list."
+      "proof": "I traced Inplanta’s Meta Ads enquiries to two different forms. I connected the native form and Tally so the team could manage both sources in one CRM."
     }
   },
   {
@@ -165,7 +165,7 @@
         ]
       ],
       "price": "O volume a migrar, o número de usuários e as integrações definem o trabalho. Se precisar de licenças ou disparos pagos, separo esses custos na proposta.",
-      "proof": "Na Inplanta, usei o e-mail para conferir se o contato já existia antes de criar outro registro."
+      "proof": "A Inplanta precisava reunir dois formulários sem duplicar contatos. Mapeei os campos e configurei uma busca por e-mail no Airtable. Quando o contato já existe, o fluxo atualiza a ficha."
     },
     "en": {
       "headline": "Who’s calling the buyer back?",
@@ -197,7 +197,7 @@
         ]
       ],
       "price": "The volume of data to migrate, user count and integrations define the work. I quote licences and paid messaging separately when needed.",
-      "proof": "At Inplanta I used email to check for a matching contact before adding a record."
+      "proof": "Inplanta needed one contact list for two forms. I mapped the fields and set up an email lookup in Airtable. When the workflow finds an existing contact, it updates that record."
     }
   },
   {
@@ -235,7 +235,7 @@
         ]
       ],
       "price": "A proposta considera o canal, o volume de conversas, a base de imóveis e as integrações com agenda e CRM. Identifico os custos de uso da IA e das mensagens separadamente.",
-      "proof": "Na Riva, treinei a equipe no uso do CRM. Essa experiência orienta como defino quem assume a conversa e registra o próximo passo."
+      "proof": "Para a Riva, revisei como os corretores registravam cada negociação. Documentei as etapas no CRM e treinei a equipe para que todos usassem os mesmos critérios ao registrar o avanço de uma venda."
     },
     "en": {
       "headline": "AI handles the enquiry. You lead the viewing.",
@@ -268,7 +268,7 @@
         ]
       ],
       "price": "The channel, conversation volume, property database, calendar and CRM integrations determine the scope. AI and messaging usage costs are listed separately.",
-      "proof": "At Riva I trained the team to use the CRM. That experience guides how I define who takes over a conversation and logs the next step."
+      "proof": "I reviewed how Riva’s agents recorded each deal. I documented the stages in the CRM and trained the team to use the same criteria when updating a deal."
     }
   },
   {
@@ -303,7 +303,7 @@
         ]
       ],
       "price": "Quantidade de páginas, busca de imóveis, formulários e integrações orientam a proposta. Traga o material do imóvel e o destino atual dos contatos.",
-      "proof": "Na Inplanta, conectei o formulário do Tally à mesma carteira que recebe os cadastros dos anúncios."
+      "proof": "Analisei o caminho de quem saía do anúncio da Inplanta para preencher o Tally. Integrei o formulário ao CRM para que o corretor recebesse as preferências que o comprador já tinha informado."
     },
     "en": {
       "headline": "From a property ad to a viewing request.",
@@ -333,7 +333,7 @@
         ]
       ],
       "price": "The page count, property search, forms and integrations shape the quote. Bring your listing materials and tell me where enquiries go today.",
-      "proof": "For Inplanta I connected the Tally form to the same contact list that receives leads from ads."
+      "proof": "I traced the path from Inplanta’s ads to its Tally form. I connected the form to the CRM so agents could see the preferences buyers had already shared."
     }
   },
   {
@@ -368,7 +368,7 @@
         ]
       ],
       "price": "A quantidade de conceitos, os formatos, as adaptações e a produção audiovisual definem o orçamento. Comece pelo imóvel que você quer destacar.",
-      "proof": "Para Hugo Dias, adaptei os textos de anúncios em Contagem aos pedidos por formulário e às conversas no WhatsApp."
+      "proof": "Para Hugo Dias, revisei o que acontecia depois do clique nos anúncios de apartamentos em Contagem. Adaptei a chamada de cada peça ao destino do comprador, com instruções para preencher o formulário ou iniciar uma conversa no WhatsApp."
     },
     "en": {
       "headline": "Which detail makes a buyer stop scrolling?",
@@ -398,7 +398,7 @@
         ]
       ],
       "price": "The number of concepts, formats, adaptations and video requirements determine the quote. Start with the listing you want to feature.",
-      "proof": "For Hugo Dias I adapted copy for apartments in Contagem to lead forms and WhatsApp conversations."
+      "proof": "I reviewed what happened after buyers clicked Hugo Dias’s apartment ads in Contagem. I wrote separate calls to action for the enquiry form and the WhatsApp conversation."
     }
   }
 ]

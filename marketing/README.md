@@ -38,7 +38,7 @@ Os textos dos guias estão em [services.json](../scripts/services.json). Reaprov
 
 ## Clientes e cases
 
-Na seção [Clientes e cases](https://cleitonsaturninodossantos.github.io/marketing/#clientes) descrevo meu trabalho na Inplanta, na Riva e com Hugo Dias. Registro o que executei e separo esses relatos dos indicadores de mercado. A lista identifica clientes atendidos. Não atribuo citações a essas marcas.
+Na seção [Clientes e cases](https://cleitonsaturninodossantos.github.io/marketing/#clientes) mostro como identifiquei o problema de cada cliente e o que entreguei. Para a Inplanta, integrei dois fluxos de captação. Para a Riva, padronizei os registros no CRM e criei painéis. Para Hugo Dias, adaptei as chamadas dos anúncios ao destino de cada clique. Mantenho os indicadores de mercado em uma seção própria. A lista identifica clientes atendidos. Não atribuo citações a essas marcas.
 
 As assinaturas visuais foram consultadas em 30/12/2026. Uso os arquivos de [Riva](https://www.scribd.com/document/837619651/Riva-Incorporadora-Horizontal), [Direcional](https://www.linkedin.com/posts/direcional-engenharia_nasce-uma-nova-marca-direcional-activity-6768655521986727936-6dmV), [VIC](https://vicengenharia.vagas.solides.com.br/), [My Broker](https://www.mybroker.com.br/) e [MRV](https://seeklogo.com/free-vector-logos/mrv). O emblema da [Inplanta](https://www.inplantaimoveis.com.br/) vem do site da imobiliária, sem enviar o endereço da página de origem. Se a imagem não carregar, mantenho as iniciais. Os demais monogramas são identificadores tipográficos do próprio site.
 

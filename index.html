@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-portfolio><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
 <meta name="theme-color" content="#031d19">
-<meta name="description" content="Cleiton Saturnino • Suporte técnico, infraestrutura AWS e automação. Experimente 15 cenários em cinco projetos.">
+<meta name="description" content="Presto serviços de suporte em AWS e automação comercial. Conheça meu processo de diagnóstico e teste 15 cenários em cinco projetos.">
 <link rel="canonical" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="en" href="https://cleitonsaturninodossantos.github.io/?lang=en">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Cleiton Saturnino dos Santos">
 <meta property="og:title" content="Cleiton Saturnino · Cloud Support">
-<meta property="og:description" content="Suporte técnico, infraestrutura AWS e automação. Conheça cinco projetos e quinze cenários interativos.">
+<meta property="og:description" content="Veja como investigo falhas em aplicações na AWS e resolvo problemas de atendimento com automação e CRM.">
 <meta property="og:url" content="https://cleitonsaturninodossantos.github.io/">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,8 +22,8 @@
   "@type": "Person",
   "name": "Cleiton Saturnino dos Santos",
   "url": "https://cleitonsaturninodossantos.github.io/",
-  "jobTitle": "Suporte técnico e infraestrutura AWS",
-  "description": "Suporte técnico, infraestrutura AWS e automação de processos.",
+  "jobTitle": "Prestador de serviços de suporte técnico e automação comercial",
+  "description": "Diagnóstico e correção de falhas em aplicações na AWS e automação de processos comerciais.",
   "sameAs": [
     "https://github.com/CleitonSaturninoDosSantos",
     "https://www.linkedin.com/in/cleitonsaturnino/"
@@ -139,7 +139,7 @@
   <div class="identity">
    <p class="disciplines"><span class="gantry" aria-hidden="true"><span class="signals"><i></i><i></i><i></i><i></i><i></i></span></span><span>Cloud AWS</span><i>/</i><span id="support">Suporte</span><i>/</i><span id="automation">Automação</span></p>
    <h1><span>Cleiton</span> <span>Saturnino<b>.</b></span></h1>
-   <p class="lead" id="openingLine">Investigo falhas em aplicações na AWS e automatizo rotinas comerciais. Teste minhas soluções em 15 cenários interativos.</p>
+   <p class="lead" id="openingLine">Presto serviços de suporte em AWS e automação comercial. Investigo a causa de cada falha, aplico a correção e testo o resultado.</p>
   </div>
   <div class="actions">
    <a class="btn primary" href="#cases" id="jump"><span id="jumpText">Explorar projetos</span><svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
@@ -183,7 +183,7 @@
 </div></article></section>
 
 <aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
-<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><p id="studies">Curso Análise e Desenvolvimento de Sistemas na UNINTER.</p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
 <figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
 <path d="M200 0V28M200 70V102H99V143 M200 102H301V143" class="base-line"/>
@@ -247,13 +247,13 @@ Object.assign(cases,{
   [
    "INPLANTA · Automação comercial imobiliária",
    "Como passar um contato ao corretor sem fazer o cliente repetir a conversa?",
-   "Na Inplanta Imóveis, todos os leads desse fluxo vêm do Meta Ads. Os formulários nativos alimentam o Google Sheets. Outros anúncios direcionam o interessado ao formulário do Tally.",
+   "A Inplanta precisava repassar ao corretor as preferências que o comprador já tinha informado. Ao analisar os anúncios do Meta Ads, vi que alguns usavam formulários nativos e outros levavam ao Tally.",
    "Verificaria se um pedido de atendimento humano interrompe as perguntas automáticas."
   ],
   [
    "INPLANTA AI SDR · Real estate automation",
    "How can an agent pick up a conversation without asking the same questions?",
-   "All leads in this Inplanta Imóveis workflow come from Meta Ads. Native forms feed Google Sheets. Other ads direct buyers to a Tally form.",
+   "Inplanta needed agents to receive the preferences buyers had already shared. I traced two paths from Meta Ads, one through native lead forms and another through Tally.",
    "I would verify that a request for a person pauses automated questions."
   ]
  ],
@@ -279,8 +279,8 @@ Object.assign(labs,{
    "Sales handoff"
   ],
   "note": [
-   "Configurei o Activepieces para receber novas linhas do Google Sheets e respostas do Tally por webhook. Centralizei os contatos no Airtable. O atendimento pelo WhatsApp está em desenvolvimento.",
-   "I configured Activepieces to process new Google Sheets rows and Tally webhook submissions in a shared Airtable CRM. The WhatsApp assistant is still in development."
+   "Integrei o Google Sheets e o Tally ao Activepieces. O fluxo confere o e-mail, cria ou atualiza o cadastro no Airtable e avisa a equipe. A qualificação pelo WhatsApp segue em desenvolvimento.",
+   "I connected Google Sheets and Tally to Activepieces. The workflow checks the email address, creates or updates the Airtable record and alerts the team. WhatsApp qualification is still in development."
   ],
   "prompt": [
    "Qual foi a resposta do comprador?",
@@ -382,21 +382,22 @@ function render(){
  document.querySelector('header nav').setAttribute('aria-label',en?'Main navigation':'Navegação principal');
  set('langLabel','EN','PT');
  set('support','Suporte','Support');
- set('openingLine','Investigo falhas em aplicações na AWS e automatizo rotinas comerciais. Teste minhas soluções em 15 cenários interativos.','I troubleshoot AWS applications and automate sales workflows. Try my solutions in 15 interactive scenarios.');
+ set('openingLine','Presto serviços de suporte em AWS e automação comercial. Investigo a causa de cada falha, aplico a correção e testo o resultado.','I provide AWS support and sales automation services. I identify the cause of each issue, fix it and test the result.');
  set('automation','Automação','Automation');
  set('talkLink','Contato','Contact');
  el('scroll').setAttribute('aria-label',en?'Projects':'Projetos');
  document.title=en?'Cleiton Saturnino · Cloud Support':'Cleiton Saturnino · Suporte Cloud';
- set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
+ set('bio','Se um contato não chega ao corretor, por exemplo, sigo o cadastro do anúncio até o CRM. Localizo a falha, ajusto a integração e faço um novo cadastro para conferir se a equipe recebeu o aviso.','If an enquiry never reaches the agent, for example, I trace it from the ad to the CRM. I fix the faulty connection and submit a test enquiry to check that the team receives the alert.');
+ set('studies','Curso Análise e Desenvolvimento de Sistemas na UNINTER.','I study Systems Analysis and Development at UNINTER.');
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
  set('servicesLink','Marketing','Marketing');set('business','Também no site','More from me');set('offerText','Marketing imobiliário, CRM e automação comercial','Real estate marketing, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
  el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');
- set('pitch','Trabalho com suporte técnico, infraestrutura AWS e automação de processos comerciais.','I work in IT support, AWS infrastructure and sales automation.');
+ set('pitch','Começo pelo diagnóstico. Converso com o cliente, examino os registros e reproduzo a falha antes de definir o que precisa mudar.','I start by talking to the client, examining the records and reproducing the issue. Then I decide which part of the process needs to change.');
  set('contactText','Falar comigo','Contact me');set('jumpText','Explorar projetos','Explore projects');
  set('aboutLabel','Sobre mim / Bahia, Brasil','About me / Bahia, Brazil');
- set('introTitle','Do suporte técnico à nuvem.','From IT support to cloud.');
+ set('introTitle','Como chego à solução.','How I solve problems.');
  set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
  document.querySelector('figure').classList.toggle('fail',failed);el('state').textContent='EC2 · AZ B '+(failed?'×':'✓');

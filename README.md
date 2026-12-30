@@ -5,7 +5,7 @@
 
 [Visite meu site](https://cleitonsaturninodossantos.github.io/) · [English site](https://cleitonsaturninodossantos.github.io/?lang=en) · [Meu perfil no GitHub](https://github.com/CleitonSaturninoDosSantos) · [Testes](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/actions/workflows/check.yml)
 
-Quando digo que trabalhei com suporte, uma pergunta que faz sentido é “o que você verifica primeiro quando uma aplicação para de responder?”. Quis que um recrutador pudesse ver como eu raciocino antes mesmo de conversarmos. Por isso publiquei no **GitHub Pages** cinco situações interativas, cada uma com três caminhos possíveis.
+Presto serviços de suporte em AWS e automação comercial. Quando um cliente relata uma falha, verifico em que ponto o processo parou, analiso os registros e testo a correção. Neste portfólio, mostro como tomo essas decisões em cinco projetos com três cenários interativos cada.
 
 Em [AWS](https://cleitonsaturninodossantos.github.io/#aws), por exemplo, dá para alternar entre um erro 404, uma conexão recusada e uma resposta 200. Em cada situação, explico o que consigo concluir e o que ainda preciso conferir.
 
