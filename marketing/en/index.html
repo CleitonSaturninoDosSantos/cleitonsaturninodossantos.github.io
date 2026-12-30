@@ -29,13 +29,14 @@
  .brand-side #motion::before {display:none}
  @media(max-width:430px){.tools .language .icon,.tools .consult-link span {display:none}}
 </style>
-<link rel="stylesheet" href="/assets/menu.css?v=12">
+<link rel="stylesheet" href="/assets/menu.css?v=13">
 <script defer src="/assets/menu.js?v=9"></script>
 <link rel="stylesheet" href="/marketing/consultores.css?v=14">
 <script src="../../assets/motion.js?v=12"></script>
 <script defer src="../../assets/atmosphere.js?v=12"></script>
 <link rel="stylesheet" href="/assets/azul.css?v=12">
 <link rel="stylesheet" href="/marketing/funil.css?v=3">
+<noscript><style>#simulador .fields,#simulador .calculator-instruction,#simulador #reset,#proposta label:has(#service),#proposta #message {display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -132,6 +133,7 @@
    <div class="results calculator-fields" role="group" aria-labelledby="inputs-title">
     <small id="inputs-title">Campaign figures</small>
     <p>Replace the sample data with one campaign. Count each buyer once per stage, even if they viewed more than one property.</p>
+    <noscript><p>This is a fixed illustrative example: R$ 3,000 in ads, 150 leads, 30 qualified, 18 viewings and 6 sales. Enable JavaScript to edit the numbers or select a WhatsApp message topic.</p></noscript>
     <p id="flow-origin" role="status" hidden></p>
     <div class="fields"><label>Ad spend (BRL)<input type="number" required min="0" max="999999999" step="0.01" inputmode="decimal" value="3000"></label>
      <label>Leads<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="150"></label>
@@ -181,15 +183,15 @@
   <div class="results calculator-report" aria-live="polite" aria-atomic="true">
    <div>
     <small id="reportLabel">Illustrative example</small>
-    <div class="bars" aria-hidden="true"><div><span>Leads</span><i><i></i></i><b id="n0"></b></div><div><span>Qualified leads</span><i><i></i></i><b id="n1"></b></div><div><span>Viewings</span><i><i></i></i><b id="n2"></b></div><div><span>Sales</span><i><i></i></i><b id="n3"></b></div></div>
-    <p id="reading"></p><p class="hint">These figures only include ad spend. Fees and software costs are excluded.</p>
+    <div class="bars" aria-hidden="true"><div><span>Leads</span><i><i style="transform:scaleX(1)"></i></i><b id="n0">150</b></div><div><span>Qualified leads</span><i><i style="transform:scaleX(0.2)"></i></i><b id="n1">30</b></div><div><span>Viewings</span><i><i style="transform:scaleX(0.12)"></i></i><b id="n2">18</b></div><div><span>Sales</span><i><i style="transform:scaleX(0.04)"></i></i><b id="n3">6</b></div></div>
+    <p id="reading">60% of qualified buyers attended a viewing.</p><p class="hint">These figures only include ad spend. Fees and software costs are excluded.</p>
    </div>
    <div>
-    <div class="metric"><span>Cost per lead</span><b id="m0">—</b></div>
-    <div class="metric"><span>Cost per qualified lead</span><b id="m1">—</b></div>
-    <div class="metric"><span>Cost per viewing</span><b id="m4">—</b></div>
-    <div class="metric"><span>Ad cost per sale</span><b id="m2">—</b></div>
-    <div class="metric"><span>Lead-to-sale rate</span><b id="m3">—</b></div>
+    <div class="metric"><span>Cost per lead</span><b id="m0">R$20.00</b></div>
+    <div class="metric"><span>Cost per qualified lead</span><b id="m1">R$100.00</b></div>
+    <div class="metric"><span>Cost per viewing</span><b id="m4">R$166.67</b></div>
+    <div class="metric"><span>Ad cost per sale</span><b id="m2">R$500.00</b></div>
+    <div class="metric"><span>Lead-to-sale rate</span><b id="m3">4%</b></div>
    </div>
   </div>
  </div>
@@ -210,10 +212,10 @@
    <h3>Lead-to-sale conversion</h3>
    <div class="market-values">
     <div><span>Survey range</span><b>1% to 3%</b></div>
-    <div id="market-scenario" hidden><span id="market-label"></span><b id="market-rate"></b></div>
+    <div id="market-scenario"><span id="market-label">Illustrative example</span><b id="market-rate">4%</b></div>
    </div>
    <div class="market-action">
-    <p id="market-counts">Sales divided by total leads.</p>
+    <p id="market-counts">6 sales from 150 leads.</p>
     <a href="#simulador">Open calculator <span aria-hidden="true">↑</span></a>
    </div>
   </div>

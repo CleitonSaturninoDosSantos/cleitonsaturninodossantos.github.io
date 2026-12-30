@@ -453,6 +453,42 @@ assert len(GUIDES) == 12
 check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    # A blocked script must not hide the evidence a recruiter came to read.
+    for width in (320, 1366):
+        page = browser.new_page(viewport={'width': width, 'height': 850},
+                                java_script_enabled=False, reduced_motion='reduce')
+        page.route('**/*', serve)
+        page.goto(ORIGIN + '/#kadmus')
+        assert 'Pedra Azul' in page.locator('#introTitle').inner_text()
+        assert len(page.locator('#pitch').inner_text()) > 100
+        assert len(page.locator('#bio').inner_text()) > 100
+        assert page.locator('#case-fallback').is_visible()
+        assert not page.locator('#case-interactive').is_visible()
+        assert not page.locator('#choices').is_visible()
+        assert not page.locator('#fault').is_visible()
+        assert page.locator('#navlinks').is_visible()
+        repos = ['aws-cloud-labs', 'aws-enrollment-platform', 'career-crm-automation',
+                 'inplanta-ai-sdr', 'kadmus-crm-saas']
+        links = page.locator('#case-fallback .project-index a')
+        assert links.count() == len(repos)
+        for i, repo in enumerate(repos):
+            assert links.nth(i).is_visible()
+            assert links.nth(i).get_attribute('href') == 'https://github.com/CleitonSaturninoDosSantos/' + repo
+        assert page.locator('#kadmus').is_visible()
+        assert page.locator('#about').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        for route, label in (('/marketing/', 'Exemplo ilustrativo'),
+                             ('/marketing/en/', 'Illustrative example')):
+            page.goto(ORIGIN + route)
+            assert page.locator('#navlinks').is_visible()
+            assert page.locator('#reportLabel').inner_text() == label
+            assert '166' in page.locator('#m4').inner_text()
+            assert page.locator('#m3').inner_text() == '4%'
+            assert not page.locator('#simulador input').first.is_visible()
+            assert page.locator('#whats').get_attribute('href').startswith('https://wa.me/')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.close()
+        print(f'OK: static portfolio and commercial fallback at {width}px')
     for width, theme in [(360, 'light'), (1366, 'dark')]:
         page = browser.new_page(viewport={'width': width, 'height': 850}, color_scheme=theme)
         errors = []
@@ -473,6 +509,8 @@ with sync_playwright() as engine:
         check_navigation(page)
         page.goto('https://portfolio.test/?lang=en#crm')
         assert 'opening' in page.inner_text('#question')
+        assert not page.locator('#case-fallback').is_visible()
+        assert page.locator('#case-interactive').is_visible()
         page.wait_for_selector('#repos a:text("public-demo")', timeout=3000)
         assert 'private-demo' not in page.inner_text('#repos')
         page.emulate_media(reduced_motion='no-preference')
