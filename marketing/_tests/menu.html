@@ -124,8 +124,14 @@ async function suite(){
           const market = $('#navlinks a[href$="#mercado"]')
           assert(market && market.pathname===home,'Destino dos dados de mercado')
           if(route===home){
-            assert(all('.brand-strip li,.client-grid li').length===11,'Lista de clientes')
-            assert(all('.brand-strip img').every(i=>i.alt && i.width>0),'Identidade das marcas')
+            const rows=all('.client-lane > ul:first-child')
+            assert(rows.length===2 && rows[0].children.length===7 && rows[1].children.length===4,'Empresas e profissionais')
+            const brands=all('.client-lane > ul:first-child a')
+            assert(new Set(brands.map(a=>a.href)).size===11 && brands.every(a=>a.origin==='https://www.instagram.com' &&
+              a.target==='_blank' && a.relList.contains('noopener') && a.getBoundingClientRect().height>=44),'Perfis no Instagram')
+            const logos=rows[0].querySelectorAll('.client-logo img')
+            assert(logos.length===5 && [...logos].every(i=>i.alt && i.width>0),'Identidade das empresas')
+            assert(all('.client-lane > ul:first-child .client-copy').length===6,'Categoria e cidade')
             assert(all('.story-links a').length===3 && all('.story-links a').every(a=>doc.getElementById(a.hash.slice(1))),'Links dos cases')
             assert($('#navlinks a[href="#clientes"]'),'Destino dos cases')
             assert(all('#mercado .market-stats article').length===4,'Indicadores de mercado')
