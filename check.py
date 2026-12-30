@@ -11,9 +11,16 @@ FILES = {
     '/': 'index.html',
     '/marketing/': 'marketing/index.html',
     '/marketing/en/': 'marketing/en/index.html',
+    '/marketing/solucoes/': 'marketing/solucoes/index.html',
+    '/marketing/en/solutions/': 'marketing/en/solutions/index.html',
+    '/marketing/_tests/menu.html': 'marketing/_tests/menu.html',
 }
 FILES.update({'/' + path.as_posix(): str(path)
               for path in Path('assets').rglob('*') if path.is_file()})
+
+
+FILES.update({'/' + path.as_posix(): str(path)
+              for path in Path('marketing').glob('*') if path.suffix in {'.js', '.css', '.svg'}})
 
 
 def serve(route):
@@ -106,9 +113,9 @@ def check_navigation(page):
     open_nav(page)
     page.locator('nav a[href="#simulador"]').click()
     assert page.url.endswith('#simulador') and not page.locator('.cs-passage').is_visible()
-    page.locator('nav a[href="/marketing/en/"]').click()
-    page.wait_for_url(ORIGIN + '/marketing/en/')
-    expect_passage(page, 'route')
+    page.locator('nav .language').click()
+    page.wait_for_url(ORIGIN + '/marketing/en/#simulador')
+    assert not page.locator('.cs-passage').is_visible()
     page.locator('nav a[aria-label="Portfolio"]').click()
     page.wait_for_url(ORIGIN + '/?lang=en')
     expect_passage(page, 'route')
@@ -336,4 +343,13 @@ with sync_playwright() as engine:
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
     responsive_scene(browser)
+    page = browser.new_page()
+    page.route('**/*', serve)
+    page.goto(ORIGIN + '/marketing/_tests/menu.html')
+    page.click('#start')
+    page.wait_for_function("!document.querySelector('#start').disabled", timeout=100000)
+    assert '· 0 grupos com falha' in page.inner_text('#status'), page.inner_text('#report')
+    assert page.locator('#report li').count() == 22
+    print(page.inner_text('#status'))
+    page.close()
     browser.close()
