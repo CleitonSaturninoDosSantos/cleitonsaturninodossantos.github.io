@@ -19,9 +19,28 @@ Separei a conversão de visitantes em leads, os agendamentos com IA, o caso da P
 
 Na [página de soluções](solucoes/index.html) e na [versão em inglês](en/solutions/index.html), mostro o que entrego em marketing, mídia paga, CRM, consultoria de vendas com IA, páginas e criativos. Cada seção tem um exemplo e um indicador. Os exemplos são ilustrativos. A qualificação pelo WhatsApp da Inplanta segue em desenvolvimento.
 
-No menu flutuante, o nome **Soluções** leva ao catálogo. O botão ao lado abre a lista com acesso direto a cada seção. No teclado, uso as setas para navegar e Escape para fechar a lista e voltar ao botão. No celular, outro Escape fecha o menu principal.
+Compartilho os estilos do [menu flutuante](../assets/menu.css) e a [interação da lista](../assets/menu.js) entre o portfólio, a página de marketing, o catálogo e cada solução. O nome **Soluções** leva ao catálogo. O botão ao lado abre a lista com acesso direto à página de cada serviço. No teclado, uso as setas para navegar e Escape para fechar a lista e voltar ao botão. No celular, outro Escape fecha o menu principal.
 
 Na [navegação](navegacao.js), identifico o serviço pela lista de assuntos permitidos. Ao trocar de idioma na proposta, mantenho o serviço correspondente. O texto de uma URL desconhecida fica fora da mensagem. O botão do WhatsApp continua sob o controle do visitante.
+
+### Páginas de cada serviço
+
+| Serviço | Português | English |
+|---|---|---|
+| Assessoria | [Marketing](solucoes/assessoria-de-marketing-digital/index.html) | [Marketing advisory](en/solutions/marketing-advisory/index.html) |
+| Anúncios | [Mídia paga](solucoes/midia-paga/index.html) | [Paid media](en/solutions/paid-media/index.html) |
+| Carteira | [CRM](solucoes/crm/index.html) | [CRM](en/solutions/crm/index.html) |
+| Atendimento | [Vendas com IA](solucoes/consultoria-de-vendas/index.html) | [Sales with AI](en/solutions/sales-consulting/index.html) |
+| Sites | [Páginas](solucoes/paginas/index.html) | [Pages](en/solutions/pages/index.html) |
+| Criação | [Criativos](solucoes/criativos/index.html) | [Ad creative](en/solutions/ad-creative/index.html) |
+
+Os textos dos guias estão em [services.json](../scripts/services.json). Reaproveito o cabeçalho, as entregas e os links de proposta dos dois catálogos. Ao mudar essas fontes, executo `python3 scripts/build_services.py` na raiz e versiono os arquivos gerados. Para conferir se as páginas publicáveis estão em dia, executo `python3 scripts/build_services.py --check`. O GitHub Pages serve os arquivos HTML diretamente. Os exemplos simulam situações de trabalho com dados fictícios.
+
+## Clientes e cases
+
+Na seção [Clientes e cases](https://cleitonsaturninodossantos.github.io/marketing/#clientes) descrevo meu trabalho na Inplanta, na Riva e com Hugo Dias. Registro o que executei e separo esses relatos dos indicadores de mercado. A lista identifica clientes atendidos. Não atribuo citações a essas marcas.
+
+As assinaturas visuais foram consultadas em 30/12/2026. Uso os arquivos de [Riva](https://www.scribd.com/document/837619651/Riva-Incorporadora-Horizontal), [Direcional](https://www.linkedin.com/posts/direcional-engenharia_nasce-uma-nova-marca-direcional-activity-6768655521986727936-6dmV), [VIC](https://vicengenharia.vagas.solides.com.br/), [My Broker](https://www.mybroker.com.br/) e [MRV](https://seeklogo.com/free-vector-logos/mrv). O emblema da [Inplanta](https://www.inplantaimoveis.com.br/) vem do site da imobiliária, sem enviar o endereço da página de origem. Se a imagem não carregar, mantenho as iniciais. Os demais monogramas são identificadores tipográficos do próprio site.
 
 ## Como faço a conta
 
@@ -45,7 +64,7 @@ Se eu mantiver a verba e reduzir as vendas para três, o custo de mídia por ven
 - Se eu informar 31 visitas para 30 interessados qualificados, bloqueio a leitura dos indicadores até corrigir a sequência.
 - Quando escolho um serviço, preparo o texto do WhatsApp sem incluir os valores digitados. O visitante decide se envia a mensagem.
 
-Para conferir o novo menu, inicio o servidor na raiz do projeto com `python -m http.server 8000 --bind 127.0.0.1`. Abro [os testes locais](http://127.0.0.1:8000/marketing/_tests/menu.html) e clico em **Executar testes**. Verifico as quatro páginas em dez larguras, os exemplos, as doze combinações de assunto e idioma e um endereço inválido. O teste não abre o WhatsApp. Os arquivos deste teste estão [no repositório](_tests/menu.html).
+Para conferir o novo menu, inicio o servidor na raiz do projeto com `python -m http.server 8000 --bind 127.0.0.1`. Abro [os testes locais](http://127.0.0.1:8000/marketing/_tests/menu.html) e clico em **Executar testes**. Verifico as quatro páginas de entrada em dez larguras, as doze páginas de serviço em três larguras, os exemplos, as doze combinações de assunto e idioma e um endereço inválido. O teste não abre o WhatsApp. Os arquivos deste teste estão [no repositório](_tests/menu.html).
 
 Para o simulador e a navegação já existente, repito os testes nas duas versões com [Playwright](../check.py). Para rodar o site localmente, sigo os [passos do portfólio](../README.md#como-testo-no-meu-computador).
 

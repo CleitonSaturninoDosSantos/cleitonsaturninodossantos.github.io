@@ -56,7 +56,7 @@ function checkMenu(w) {
   assert(doc.documentElement.scrollWidth <= context.innerWidth,'Rolagem horizontal')
   const separated = () => box('.brand').width > 0 && (!visible('#motion') || box('.brand').right <= box('#motion').left)
   assert(separated(),'Pausa sobre o monograma')
-  const skin = $('link[href*="/marketing/consultores.css"]').sheet
+  const skin = $('link[href*="/assets/menu.css"]').sheet
   skin.disabled = true
   const backupOK = separated()
   skin.disabled = false
@@ -124,6 +124,10 @@ async function suite(){
           const market = $('#navlinks a[href$="#mercado"]')
           assert(market && market.pathname===home,'Destino dos dados de mercado')
           if(route===home){
+            assert(all('.brand-strip li,.client-grid li').length===11,'Lista de clientes')
+            assert(all('.brand-strip img').every(i=>i.alt && i.width>0),'Identidade das marcas')
+            assert(all('.story-links a').length===3 && all('.story-links a').every(a=>doc.getElementById(a.hash.slice(1))),'Links dos cases')
+            assert($('#navlinks a[href="#clientes"]'),'Destino dos cases')
             assert(all('#mercado .market-stats article').length===4,'Indicadores de mercado')
             const sources=all('#mercado .market-source')
             assert(new Set(sources.map(a=>a.href)).size===6 &&
@@ -154,12 +158,26 @@ async function suite(){
         const ids=all('.chapters article').map(el=>el.id)
         const other=all('.directory a').map(a=>a.dataset.alternate)
         assert(ids.length===6 && new Set(ids).size===6,'Identificadores')
-        assert(all('#solutions-list a').slice(1).every((a,i)=>a.hash.slice(1)===ids[i]),'Ordem do submenu')
+        assert(all('#solutions-list a').slice(1).every((a,i)=>a.pathname===catalog+ids[i]+'/'),'Ordem do submenu')
+        assert(all('.read-guide').length===6 && all('.read-guide').every((a,i)=>a.href===all('#solutions-list a')[i+1].href),'Guias no catálogo')
         for (const block of all('details')){
           block.querySelector('summary').click()
           assert(block.open && block.querySelector('p').getBoundingClientRect().height>0,'Exemplo recolhido')
         }
         for(const [i,url] of links.entries()) {
+          for (const w of [320,781,1440]) {
+            await load(catalog+ids[i]+'/',w,850)
+            assert(doc.documentElement.lang===language && all('h1').length===1,'Título do serviço')
+            assert(doc.documentElement.scrollWidth<=w,'Largura do serviço')
+            assert(box('.pitch .back-link').top>=box('header').bottom,'Cabeçalho sobre o serviço')
+            assert($('.brief .btn').href===url && $('.consult-link').href===url && $('#duvidas .btn').href===url,'Proposta no serviço')
+            assert($('.tools .language').pathname.endsWith('/'+other[i]+'/'),'Tradução do serviço')
+            assert(all('.method ol li').length===3 && all('.related a').length===5,'Etapas e serviços relacionados')
+            assert(all('details').length===2 && !!$('.demo figcaption'),'Exemplo e dúvidas')
+            assert($('#solutions-list [aria-current="page"]').pathname===context.location.pathname,'Serviço ativo')
+            $('summary').click()
+            assert($('details').open && visible('details p'),'FAQ da solução')
+          }
           const target=new URL(url)
           assert(target.origin===location.origin && target.pathname===home && target.hash==='#proposta','Destino inesperado')
           assert(target.searchParams.get('solucao')===ids[i],'Assunto do botão')

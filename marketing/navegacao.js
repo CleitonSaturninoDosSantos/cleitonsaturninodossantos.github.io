@@ -1,81 +1,19 @@
-// This enhancement is exclusive to /marketing/. Without it the label still
-// links to the full directory and each service has a stable document anchor.
+// Preserve the selected service and section when switching languages.
 (() => {
   const root = document.documentElement
   const byId = id => document.getElementById(id)
-  const group = byId('solutions-nav')
-  const toggle = byId('solutions-toggle')
-  const menu = byId('solutions-list')
-  const menuItems = [...menu.querySelectorAll('a')]
-  const mobile = matchMedia('(max-width:780px)')
-  const pointer = matchMedia('(hover:hover) and (pointer:fine)')
   const lang = document.querySelector('nav .language')
   const alternate = new URL(lang.href)
-  let closeTimer
-  let hoverOpen = false
-
-  function show(open, fromHover = false) {
-    clearTimeout(closeTimer)
-    menu.hidden = !open
-    toggle.setAttribute('aria-expanded', String(open))
-    hoverOpen = open && fromHover
-  }
-  toggle.hidden = false
-  toggle.addEventListener('click', event => {
-    // The shared mobile navigator dismisses its panel on ordinary link clicks.
-    event.stopPropagation()
-    show(menu.hidden || hoverOpen)
-  })
-  group.addEventListener('pointerenter', event => {
-    if (pointer.matches && !mobile.matches && event.pointerType === 'mouse') {
-      clearTimeout(closeTimer)
-      if (menu.hidden) show(true, true)
-    }
-  })
-  group.addEventListener('pointerleave', () => {
-    if (!mobile.matches && !menu.contains(document.activeElement)) {
-      closeTimer = setTimeout(() => show(false), 200)
-    }
-  })
-  function closeOutside(event) {
-    if (!group.contains(event.target)) show(false)
-  }
-  document.addEventListener('pointerdown', closeOutside)
-  document.addEventListener('focusin', closeOutside)
-  document.addEventListener('click', event => {
-    if (event.target.closest('a') || !group.contains(event.target)) show(false)
-  })
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.hidden) {
-      event.preventDefault()
-      event.stopPropagation()
-      const inside = group.contains(document.activeElement)
-      show(false)
-      if (inside) toggle.focus({preventScroll:true})
-    }
-  }, true)
-  group.addEventListener('keydown', event => {
-    const index = menuItems.indexOf(event.target)
-    const key = event.key
-    if (event.altKey || event.ctrlKey || event.metaKey) return
-    if (key !== 'ArrowDown' && key !== 'ArrowUp' &&
-        !(index >= 0 && (key === 'Home' || key === 'End'))) return
-    event.preventDefault()
-    show(true)
-    let next = key === 'ArrowDown' ? index + 1 : index - 1
-    if (key === 'Home') next = 0
-    if (key === 'End' || (index === -1 && key === 'ArrowUp')) next = -1
-    menuItems[(next + menuItems.length) % menuItems.length].focus()
-  })
-  mobile.addEventListener('change', () => show(false))
-  window.addEventListener('pagehide', () => {
-    show(false)
-    root.removeAttribute('data-menu')
-    byId('menu').setAttribute('aria-expanded','false')
-  })
-
   const service = byId('service')
   if (service) {
+    // The brand is served by Inplanta. Keep the initials for offline visitors.
+    const seal = document.querySelector('.inplanta-symbol img')
+    if (seal) {
+      const reveal = () => { if (seal.naturalWidth) seal.classList.add('loaded') }
+      seal.addEventListener('load',reveal,{once:true})
+      if (seal.complete) reveal()
+    }
+
     // Use only an enumerated service slug. Neither the raw query string nor
     // the calculator fields are copied to a message or to the language link.
     const topic = new URLSearchParams(location.search).get('solucao')
@@ -87,7 +25,7 @@
     }
     function translateProposal() {
       const slug = service.dataset.alternateTopics.split(',')[service.selectedIndex]
-      const sections = ['#top','#servicos','#simulador','#mercado','#inplanta','#duvidas','#proposta']
+      const sections = ['#top','#servicos','#simulador','#mercado','#clientes','#inplanta','#riva','#hugo-dias','#duvidas','#proposta']
       alternate.search = ''
       alternate.hash = sections.includes(location.hash) ? location.hash : ''
       if (alternate.hash === '#proposta' && slug) alternate.searchParams.set('solucao',slug)

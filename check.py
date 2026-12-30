@@ -1,5 +1,7 @@
 """Offline browser checks. Set CHROMIUM to use a system browser."""
 import os
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse, urlsplit
 
@@ -21,6 +23,12 @@ FILES.update({'/' + path.as_posix(): str(path)
 
 FILES.update({'/' + path.as_posix(): str(path)
               for path in Path('marketing').glob('*') if path.suffix in {'.js', '.css', '.svg'}})
+
+
+GUIDES = {"/" + file.parent.as_posix() + "/": str(file)
+          for file in Path("marketing").glob("**/*/index.html")
+          if file.parent.parent.name in ("solucoes", "solutions")}
+FILES.update(GUIDES)
 
 
 def serve(route):
@@ -151,6 +159,7 @@ def check_navigation(page):
 def responsive_scene(browser):
     for width, height in [(320, 640), (390, 844), (768, 1024), (1024, 768), (1440, 900), (1920, 820)]:
         page = browser.new_page(viewport={'width': width, 'height': height})
+        page.route('https://cdn-img-src.imobibrasil.app.br/**', lambda route: route.abort())
         page.route(ORIGIN + '/**', serve)
         page.route('https://api.github.com/**', lambda route: route.fulfill(json=[]))
         if width == 320:
@@ -220,6 +229,44 @@ def responsive_scene(browser):
         page.close()
 
 
+def check_shared_menu(browser):
+    for width in (320, 390, 780, 781, 910, 1024, 1280, 1920):
+        page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
+        page.route('**/*', serve)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(ORIGIN + '/')
+        page.evaluate("document.fonts.ready")
+        for lang, route in [('pt-BR','/marketing/solucoes/'), ('en','/marketing/en/solutions/')]:
+            if lang == 'en':
+                page.locator('#lang').click()
+            open_nav(page)
+            assert page.locator('html').get_attribute('lang') == lang
+            assert page.locator('#solutions-title').get_attribute('href') == route
+            assert page.evaluate("""() => {
+                const groups = [...document.querySelector('nav').children].map(e=>e.getBoundingClientRect())
+                const bar = document.querySelector('header')
+                return getComputedStyle(bar).position === 'fixed' &&
+                    document.documentElement.scrollWidth <= innerWidth &&
+                    groups.every((b,i)=> b.left>=0 && b.right<=innerWidth+1 &&
+                        (innerWidth<=780 || !i || groups[i-1].right<=b.left+1))
+            }"""), (width, lang)
+            page.locator('#solutions-toggle').press('ArrowDown')
+            assert page.locator('#solutions-list a').count() == 7
+            assert all(item.get_attribute('href') in GUIDES
+                       for item in page.locator('#solutions-list a').all()[1:])
+            page.keyboard.press('Escape')
+            assert not page.locator('#solutions-list').is_visible()
+            if width <= 780:
+                page.keyboard.press('Escape')
+                assert not page.locator('#navlinks').is_visible()
+        assert not errors, errors
+        page.close()
+    print("Portfolio menu, languages and 12 routes OK")
+
+
+subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
+assert len(GUIDES) == 12
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     for width, theme in [(360, 'light'), (1366, 'dark')]:
@@ -228,6 +275,7 @@ with sync_playwright() as engine:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('https://api.github.com/**', lambda route: route.fulfill(json=[
             {'name': 'public-demo'}, {'name': 'private-demo', 'private': True}]))
+        page.route('https://cdn-img-src.imobibrasil.app.br/**', lambda route: route.abort())
         page.route(ORIGIN + '/**', serve)
         page.goto(ORIGIN + '/')
         page.locator('.cs-opening').wait_for(state='visible', timeout=5000)
@@ -342,6 +390,7 @@ with sync_playwright() as engine:
             assert not errors, errors
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
+    check_shared_menu(browser)
     responsive_scene(browser)
     page = browser.new_page()
     page.route('**/*', serve)
