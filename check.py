@@ -31,6 +31,52 @@ GUIDES = {"/" + file.parent.as_posix() + "/": str(file)
 FILES.update(GUIDES)
 
 
+def check_references():
+    """Check links in the same static files used by browser tests."""
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+    from xml.etree import ElementTree
+
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids, self.urls, self.projects = set(), [], set()
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if 'id' in attrs:
+                assert attrs['id'] not in self.ids, attrs['id']
+                self.ids.add(attrs['id'])
+            if 'data-key' in attrs:
+                self.projects.add(attrs['data-key'])
+            if tag == 'img':
+                assert 'alt' in attrs, attrs.get('src')
+            if tag in ('a', 'link', 'img', 'script'):
+                self.urls.extend(attrs[k] for k in ('src', 'href') if attrs.get(k))
+
+    origin = 'https://cleitonsaturninodossantos.github.io'
+    pages = {}
+    for loc in ElementTree.parse('sitemap.xml').findall('./{*}url/{*}loc'):
+        assert loc.text.startswith(origin + '/'), loc.text
+        path = urlsplit(loc.text).path
+        assert path not in pages, path
+        pages[path] = Page()
+        pages[path].feed(Path(FILES[path]).read_text(encoding='utf-8'))
+    assert set(pages) == {p for p in FILES if p.endswith('/')}, 'Check sitemap coverage'
+    count = 0
+    for path, page in pages.items():
+        for url in page.urls:
+            target = urlsplit(urljoin(origin + path, url))
+            if target.netloc != urlsplit(origin).netloc:
+                continue
+            assert target.path in FILES and Path(FILES[target.path]).is_file(), (path, url)
+            if target.fragment and target.path in pages:
+                dest = pages[target.path]
+                assert target.fragment in dest.ids | dest.projects, (path, url)
+            count += 1
+    print(f'OK: {count} local references across {len(pages)} pages')
+
+
 def serve(route):
     path = FILES.get(urlsplit(route.request.url).path)
     if path:
@@ -268,24 +314,9 @@ def check_portfolio_menu(browser):
 
 subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
 assert len(GUIDES) == 12
+check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    # Visual review on the development branch, using the local site only.
-    import base64
-    for name,width,height,path in [('wide',1920,820,'/#home'),('mini',320,640,'/?lang=en#home'),('phone',390,844,'/#home'),('tablet',768,1024,'/#home'),('story',1400,920,'/#about'),('solutions',1150,780,'/marketing/solucoes/')]:
-        page = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>450 else 1)
-        page.route('**/*', serve)
-        page.goto(ORIGIN+path)
-        page.evaluate('document.fonts.ready')
-        if name=='mini':
-            page.set_viewport_size(dict(width=320,height=890))
-        if name=='school':
-            page.locator('#formacao').evaluate('e=>e.scrollIntoView()')
-            page.evaluate("Promise.all(Array.from(document.querySelectorAll('.proof img'),e=>e.decode()))")
-        data=base64.b64encode(page.screenshot(type='jpeg',quality=78)).decode()
-        for j in range(0,len(data),4000):
-            print('Frame-'+name+' '+data[j:j+4000],flush=True)
-        page.close()
     for width, theme in [(360, 'light'), (1366, 'dark')]:
         page = browser.new_page(viewport={'width': width, 'height': 850}, color_scheme=theme)
         errors = []
@@ -420,7 +451,7 @@ with sync_playwright() as engine:
         assert page.evaluate('''() => {
             const rect = s => document.querySelector(s).getBoundingClientRect()
             const show = rect('#hero .cert'), down = rect('#scroll')
-            return show.right <= down.left && show.bottom <= rect('#hero').bottom
+            return show.right + 4 <= down.left && show.bottom <= rect('#hero').bottom
         }'''), width
         assert 'UNINTER' in page.inner_text('.degree')
         assert page.locator('.files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'

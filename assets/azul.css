@@ -140,3 +140,17 @@ html[data-passage=route]:not([data-still]) .cs-passage,html[data-passage=intro]:
  .proof>img {height:170px}
 }
 @media(forced-colors:active){#hero h1 span + span,#top h1 em,.consult-hero h1 span {color:CanvasText}}
+
+/* Keep both hit areas disjoint even when the education label wraps. */
+#hero .hero-base {gap:12px}
+#hero .cert {min-width:0;min-height:48px}
+#hero .cert > span {min-width:0;overflow-wrap:anywhere}
+#about h2 {text-wrap:balance}
+@media(max-width:1000px) {
+ #hero #scroll {position:static;margin-left:auto;transform:none;flex:0 0 48px}
+ #hero .cert {max-width:calc(100% - 60px)}
+}
+@media(max-width:355px){
+ #hero .cert img {width:31px}
+ #hero .cert {font-size:.69rem}
+}
