@@ -296,8 +296,8 @@ def check_client_lanes(browser):
         for handle in handles:
             link = page.locator(f'.client-lane > ul:first-child a[href="https://www.instagram.com/{handle}/"]')
             assert link.locator('.client-copy > span').count() == 2
-        photos = ['bruno-paiva', 'hugo-dias', 'adenilson-azevedo', 'cristiane-oliveira']
-        for handle, slug in zip(handles[2:], photos):
+        photos = ['imobiliaria-sales', 'bruno-paiva', 'hugo-dias', 'adenilson-azevedo', 'cristiane-oliveira']
+        for handle, slug in zip(handles[1:], photos):
             avatars = page.locator(f'.client-lane a[href="https://www.instagram.com/{handle}/"] .client-photo img')
             assert avatars.count() == 2
             assert avatars.evaluate_all("""(images, slug) => images.every(img =>
@@ -317,13 +317,15 @@ def check_client_lanes(browser):
         assert lanes.evaluate_all("uls=>uls.every(u=>getComputedStyle(u).animationName==='none')")
         assert page.locator('.client-lane ul[aria-hidden]:visible').count() == 0
         page.route('**/assets/clientes/hugo-dias.png', lambda request: request.abort())
+        page.route('**/assets/clientes/imobiliaria-sales.png', lambda request: request.abort())
         page.reload()
-        fallback = page.locator('.client-lane ul:first-child .client-photo').nth(1)
-        assert fallback.text_content() == 'HD'
-        assert fallback.locator('img').evaluate("el => !el.naturalWidth && getComputedStyle(el).opacity === '0'")
+        for handle, initials in [('hugodiasls', 'HD'), ('imobiliaria_sales', 'IS')]:
+            fallback = page.locator(f'.client-lane ul:first-child a[href="https://www.instagram.com/{handle}/"] .client-photo')
+            assert fallback.text_content() == initials
+            assert fallback.locator('img').evaluate("el => !el.naturalWidth && getComputedStyle(el).opacity === '0'")
         assert page.locator('.client-lane ul:first-child .client-photo img.loaded').count() == 3
         page.close()
-    print('OK: professional photos, initials fallback, Instagram links, locations, ticker and reduced motion')
+    print('OK: Sales and professional photos, initials fallback, Instagram links, locations, ticker and reduced motion')
 
 
 def check_funnel(browser):
