@@ -46,8 +46,7 @@
 <link rel="stylesheet" href="assets/site.css?v=5">
 <link rel="stylesheet" href="assets/motion.css?v=5">
 <link rel="stylesheet" href="/assets/menu.css?v=9">
-<script defer src="/assets/menu.js?v=9"></script>
-<script src="assets/motion.js?v=5"></script>
+<script src="assets/motion.js?v=10"></script>
 <script defer src="assets/atmosphere.js?v=5"></script>
 </head>
 <body id="home">
@@ -82,19 +81,6 @@
   <div id="navlinks"><a href="#home" id="homeLink" aria-current="location">Início</a>
    <a href="#cases" id="projectsLink">Projetos</a>
    <a id="servicesLink" href="/marketing/">Marketing</a>
-   <div id="solutions-nav">
-    <a id="solutions-title" href="/marketing/solucoes/">Soluções</a>
-    <button id="solutions-toggle" type="button" aria-expanded="false" aria-controls="solutions-list" aria-label="Menu de soluções" hidden></button>
-    <div id="solutions-list" hidden>
-      <a href="/marketing/solucoes/" data-pt="|Todas as soluções" data-en="|All solutions"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#all"/></svg><span>Todas as soluções</span></a>
-      <a href="/marketing/solucoes/assessoria-de-marketing-digital/" data-pt="assessoria-de-marketing-digital|Marketing" data-en="marketing-advisory|Marketing"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#strategy"/></svg><span>Marketing</span></a>
-      <a href="/marketing/solucoes/midia-paga/" data-pt="midia-paga|Mídia paga" data-en="paid-media|Paid media"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#media"/></svg><span>Mídia paga</span></a>
-      <a href="/marketing/solucoes/crm/" data-pt="crm|CRM" data-en="crm|CRM"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#crm"/></svg><span>CRM</span></a>
-      <a href="/marketing/solucoes/consultoria-de-vendas/" data-pt="consultoria-de-vendas|Vendas com IA" data-en="sales-consulting|Sales with AI"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#sales"/></svg><span>Vendas com IA</span></a>
-      <a href="/marketing/solucoes/paginas/" data-pt="paginas|Páginas" data-en="pages|Pages"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#web"/></svg><span>Páginas</span></a>
-      <a href="/marketing/solucoes/criativos/" data-pt="criativos|Criativos" data-en="ad-creative|Ad creative"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#creative"/></svg><span>Criativos</span></a>
-    </div>
-   </div>
    <a href="#about" id="aboutLink">Sobre</a>
    <a href="#contatos" id="talkLink">Contato</a></div>
   <div class="tools">
@@ -393,6 +379,7 @@ function render(){
  motionLabel()
  document.documentElement.lang=en?'en':'pt-BR';
  const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
+ document.querySelector('header nav').setAttribute('aria-label',en?'Main navigation':'Navegação principal');
  set('langLabel','EN','PT');
  set('support','Suporte','Support');
  set('openingLine','Investigo falhas em aplicações na AWS e automatizo rotinas comerciais. Teste minhas soluções em 15 cenários interativos.','I troubleshoot AWS applications and automate sales workflows. Try my solutions in 15 interactive scenarios.');

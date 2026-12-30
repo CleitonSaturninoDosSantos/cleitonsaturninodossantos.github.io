@@ -138,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (root.hasAttribute('data-menu') && !e.target.closest('nav')) toggleMenu(false)
   })
   mobile.addEventListener('change', () => toggleMenu(false))
+  window.addEventListener('pagehide', () => toggleMenu(false))
 
   function updateMotion() {
     const en = root.lang === 'en'

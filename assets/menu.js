@@ -1,5 +1,4 @@
 (() => {
-  const root = document.documentElement
   const byId = id => document.getElementById(id)
   const group = byId('solutions-nav')
   const toggle = byId('solutions-toggle')
@@ -66,31 +65,5 @@
   // An open list must not survive closing the parent menu or changing language.
   byId('menu').addEventListener('click', () => show(false))
   mobile.addEventListener('change', () => show(false))
-  window.addEventListener('pagehide', () => {
-    show(false)
-    root.removeAttribute('data-menu')
-    byId('menu').setAttribute('aria-expanded','false')
-  })
-
-
-  // The portfolio switches languages in place. The other pages are static.
-  if (root.hasAttribute('data-portfolio')) {
-    const title = byId('solutions-title')
-    function translateMenu() {
-      const en = root.lang === 'en'
-      const path = en ? '/marketing/en/solutions/' : '/marketing/solucoes/'
-      title.href = path
-      title.textContent = en ? 'Solutions' : 'Soluções'
-      toggle.setAttribute('aria-label',en ? 'Solutions menu' : 'Menu de soluções')
-      group.closest('nav').setAttribute('aria-label',en ? 'Main navigation' : 'Navegação principal')
-      for (const a of menuItems) {
-        const [slug, label] = (en ? a.dataset.en : a.dataset.pt).split('|')
-        a.href = path + (slug ? slug + '/' : '')
-        a.querySelector('span').textContent = label
-      }
-      show(false)
-    }
-    translateMenu()
-    new MutationObserver(translateMenu).observe(root,{attributes:true,attributeFilter:['lang']})
-  }
+  window.addEventListener('pagehide', () => show(false))
 })()

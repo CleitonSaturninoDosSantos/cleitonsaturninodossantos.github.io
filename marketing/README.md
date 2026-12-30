@@ -19,7 +19,7 @@ Separei a conversão de visitantes em leads, os agendamentos com IA, o caso da P
 
 Na [página de soluções](solucoes/index.html) e na [versão em inglês](en/solutions/index.html), mostro o que entrego em marketing, mídia paga, CRM, consultoria de vendas com IA, páginas e criativos. Cada seção tem um exemplo e um indicador. Os exemplos são ilustrativos. A qualificação pelo WhatsApp da Inplanta segue em desenvolvimento.
 
-Compartilho os estilos do [menu flutuante](../assets/menu.css) e a [interação da lista](../assets/menu.js) entre o portfólio, a página de marketing, o catálogo e cada solução. O nome **Soluções** leva ao catálogo. O botão ao lado abre a lista com acesso direto à página de cada serviço. No teclado, uso as setas para navegar e Escape para fechar a lista e voltar ao botão. No celular, outro Escape fecha o menu principal.
+O portfólio e as páginas comerciais usam o mesmo [menu flutuante](../assets/menu.css). No portfólio, o link **Marketing** leva ao site imobiliário. **Soluções** e sua [lista de serviços](../assets/menu.js) aparecem apenas nas páginas comerciais. O nome **Soluções** leva ao catálogo. O botão ao lado abre a lista com acesso direto à página de cada serviço. No teclado, uso as setas para navegar e Escape para fechar a lista e voltar ao botão. No celular, outro Escape fecha o menu principal.
 
 Na [navegação](navegacao.js), identifico o serviço pela lista de assuntos permitidos. Ao trocar de idioma na proposta, mantenho o serviço correspondente. O texto de uma URL desconhecida fica fora da mensagem. O botão do WhatsApp continua sob o controle do visitante.
 

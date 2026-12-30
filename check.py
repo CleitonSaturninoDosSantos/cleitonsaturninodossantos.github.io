@@ -229,7 +229,7 @@ def responsive_scene(browser):
         page.close()
 
 
-def check_shared_menu(browser):
+def check_portfolio_menu(browser):
     for width in (320, 390, 780, 781, 910, 1024, 1280, 1920):
         page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
         page.route('**/*', serve)
@@ -237,12 +237,17 @@ def check_shared_menu(browser):
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(ORIGIN + '/')
         page.evaluate("document.fonts.ready")
-        for lang, route in [('pt-BR','/marketing/solucoes/'), ('en','/marketing/en/solutions/')]:
+        for lang, route in [('pt-BR', '/marketing/'), ('en', '/marketing/en/')]:
             if lang == 'en':
                 page.locator('#lang').click()
             open_nav(page)
             assert page.locator('html').get_attribute('lang') == lang
-            assert page.locator('#solutions-title').get_attribute('href') == route
+            nav = page.locator('header nav')
+            assert nav.get_attribute('aria-label') == ('Main navigation' if lang == 'en' else 'Navegação principal')
+            assert nav.locator('#servicesLink').get_attribute('href') == route
+            assert nav.locator('#servicesLink').is_visible()
+            assert not nav.locator('[id^="solutions-"], a[href*="/solucoes/"], a[href*="/solutions/"]').count()
+            assert not nav.get_by_text('Solutions' if lang == 'en' else 'Soluções', exact=True).count()
             assert page.evaluate("""() => {
                 const groups = [...document.querySelector('nav').children].map(e=>e.getBoundingClientRect())
                 const bar = document.querySelector('header')
@@ -251,18 +256,12 @@ def check_shared_menu(browser):
                     groups.every((b,i)=> b.left>=0 && b.right<=innerWidth+1 &&
                         (innerWidth<=780 || !i || groups[i-1].right<=b.left+1))
             }"""), (width, lang)
-            page.locator('#solutions-toggle').press('ArrowDown')
-            assert page.locator('#solutions-list a').count() == 7
-            assert all(item.get_attribute('href') in GUIDES
-                       for item in page.locator('#solutions-list a').all()[1:])
-            page.keyboard.press('Escape')
-            assert not page.locator('#solutions-list').is_visible()
             if width <= 780:
                 page.keyboard.press('Escape')
                 assert not page.locator('#navlinks').is_visible()
         assert not errors, errors
         page.close()
-    print("Portfolio menu, languages and 12 routes OK")
+    print("Portfolio menu: Marketing only, no solutions dropdown in either language OK")
 
 
 subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
@@ -390,7 +389,7 @@ with sync_playwright() as engine:
             assert not errors, errors
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
-    check_shared_menu(browser)
+    check_portfolio_menu(browser)
     responsive_scene(browser)
     page = browser.new_page()
     page.route('**/*', serve)
