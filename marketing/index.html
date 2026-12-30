@@ -29,7 +29,7 @@
  .brand-side #motion::before {display:none}
  @media(max-width:430px){.tools .language .icon,.tools .consult-link span {display:none}}
 </style>
-<link rel="stylesheet" href="/marketing/consultores.css?v=6">
+<link rel="stylesheet" href="/marketing/consultores.css?v=8">
 <script src="../assets/motion.js?v=5"></script>
 <script defer src="../assets/atmosphere.js?v=5"></script>
 </head>
@@ -71,6 +71,7 @@
     </div>
    </div>
    <a href="#simulador">Simulador</a>
+   <a href="#mercado">Mercado</a>
    <a href="#inplanta">Caso real</a>
    <a href="#duvidas">Dúvidas</a>
   </div>
@@ -127,7 +128,10 @@
 <label>Qualificados<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="30"></label>
 <label>Visitas realizadas<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="18"></label>
 <label>Vendas<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="6"></label></div>
-   <button type="button" id="reset" class="reset">Restaurar exemplo</button>
+   <div class="calc-options">
+    <button type="button" id="reset" class="reset">Restaurar exemplo</button>
+    <a href="#mercado">Ver dados do mercado <span aria-hidden="true">↓</span></a>
+   </div>
    <p class="hint">Os números ficam neste navegador e não entram na mensagem do WhatsApp.</p>
   </div>
   <div class="results" aria-live="polite" aria-atomic="true">
@@ -141,6 +145,58 @@
    <p id="reading"></p><p class="hint">Para comparar campanhas, considero só a mídia. Honorários e ferramentas ficam fora da conta.</p>
   </div>
  </div>
+</section>
+
+<section class="wrap" id="mercado" aria-labelledby="market-title">
+ <div class="split market-intro">
+  <div>
+   <small>Mercado imobiliário · Brasil</small>
+   <h2 id="market-title">De cada 100 leads, quantos compram?</h2>
+   <p class="lead">Em uma pesquisa com 484 imobiliárias, <strong>41,4% das empresas</strong> relataram fechar de uma a três vendas a cada 100 leads.</p>
+   <div class="market-links">
+    <a class="market-source" href="https://www.universalsoftware.com.br/benchmark-imobiliario-2026" target="_blank" rel="noopener noreferrer">Benchmark Imobiliário Brasil 2026<span aria-hidden="true">↗</span></a>
+    <a class="market-source" href="https://imobireport.com.br/newsletter-do-imobi/85-das-imobiliarias-brasileiras-atuam-simultaneamente-em-vendas-e-locacao/" target="_blank" rel="noopener noreferrer">Resultados no Imobi Report<span aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+  <div class="market-compare">
+   <h3>Conversão de leads em vendas</h3>
+   <div class="market-values">
+    <div><span>Faixa da pesquisa</span><b>1% a 3%</b></div>
+    <div id="market-scenario" hidden><span id="market-label"></span><b id="market-rate"></b></div>
+   </div>
+   <div class="market-action">
+    <p id="market-counts">Vendas divididas pelo total de contatos.</p>
+    <a href="#simulador">Abrir simulador <span aria-hidden="true">↑</span></a>
+   </div>
+  </div>
+ </div>
+ <div class="market-stats">
+  <article>
+   <h3>Captação de leads</h3>
+   <b aria-hidden="true">7,9%</b>
+   <p>Em 2025, as páginas de captura do setor imobiliário que usavam RD Marketing converteram, em média, 7,9% dos visitantes em leads.</p>
+   <a class="market-source" href="https://www.rdstation.com/pesquisas/panoramas-rd-station/edicao-2026/marketing/canais-operacao/" target="_blank" rel="noopener noreferrer">RD Station · 2026<span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+   <h3>Visitas agendadas</h3>
+   <b aria-hidden="true">28%</b>
+   <p>Segundo o QuintoAndar, em média 28% dos leads atendidos com o Domi, seu assistente de IA, agendaram uma visita.</p>
+   <a class="market-source" href="https://podcasts.apple.com/br/podcast/mi-casa-248-ia-do-quintoandar-28-dos-leads-viram-visita/id1591244995?i=1000806854837" target="_blank" rel="noopener noreferrer">Mi Casa #248 · 2026<span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+   <h3>Caso Prolar Imóveis</h3>
+   <b aria-hidden="true">+60%</b>
+   <p>A Prolar Imóveis relatou um aumento de 60% na taxa de agendamento de visitas após adotar a IA Lais no primeiro atendimento.</p>
+   <a class="market-source" href="https://imobireport.com.br/inovacao/imobiliarias-que-utilizam-ia-no-pre-atendimento-experimentam-conversao-ate-60-maior/" target="_blank" rel="noopener noreferrer">Imobi Report · 2024<span aria-hidden="true">↗</span></a>
+  </article>
+  <article>
+   <h3>Vendas no marketplace</h3>
+   <b aria-hidden="true">+70%</b>
+   <p>As parceiras do Marketplace QuintoAndar fecharam 70% mais vendas no 3º trimestre de 2026 do que no mesmo período de 2025.</p>
+   <a class="market-source" href="https://www.quintoandar.com.br/newsroom/domi-a-ia-do-quintoandar-para-imobiliarias-atinge-a-marca-de-1-milhao-de-anuncios-contratados/" target="_blank" rel="noopener noreferrer">QuintoAndar · 2026<span aria-hidden="true">↗</span></a>
+  </article>
+ </div>
+ <p class="hint">Cada fonte acompanha uma operação e um período diferentes. Os dados são de terceiros e não garantem ganhos com IA. No simulador, conte apenas as visitas realizadas.</p>
 </section>
 <section class="wrap split case" id="inplanta"><div><small>Inplanta Imóveis · Belo Horizonte</small>
 <h2>Dois formulários, uma só carteira.</h2>
@@ -176,6 +232,6 @@
  </div></div>
 </section>
 </main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/">Portfólio</a><a href="/marketing/solucoes/">Soluções</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
-<script src="../assets/consultoria.js?v=5" defer></script>
-<script defer src="/marketing/navegacao.js?v=7"></script>
+<script src="../assets/consultoria.js?v=8" defer></script>
+<script defer src="/marketing/navegacao.js?v=8"></script>
 </body></html>

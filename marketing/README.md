@@ -9,6 +9,12 @@ Um anúncio pode trazer muitos contatos sem gerar uma visita. Fiz esta página p
 
 Publiquei as versões em português e inglês no GitHub Pages. Usei HTML e CSS para a apresentação. No [JavaScript do simulador](../assets/consultoria.js), calculo as etapas no navegador e atualizo o gráfico a cada alteração. Na seção da Inplanta, explico como integrei o formulário nativo do Meta Ads e o Tally a uma única carteira de contatos.
 
+## Como interpreto os dados do mercado
+
+Na seção [Mercado](https://cleitonsaturninodossantos.github.io/marketing/#mercado), mostro a taxa de vendas da simulação ao lado da faixa que 41,4% das imobiliárias relataram no Benchmark Imobiliário Brasil 2026. Divido as vendas pelo total de contatos. Com zero contatos ou dados inválidos, uso um traço. Identifico os valores iniciais como exemplo.
+
+Separei a conversão de visitantes em leads, os agendamentos com IA, o caso da Prolar e o crescimento anual de vendas das parceiras do Marketplace QuintoAndar. Cada indicador traz o link da fonte e o ano de publicação. Uma visita agendada pode ser cancelada. No simulador, conto só as realizadas.
+
 ## Como organizo as soluções
 
 Na [página de soluções](solucoes/index.html) e na [versão em inglês](en/solutions/index.html), mostro o que entrego em marketing, mídia paga, CRM, consultoria de vendas com IA, páginas e criativos. Cada seção tem um exemplo e um indicador. Os exemplos são ilustrativos. A qualificação pelo WhatsApp da Inplanta segue em desenvolvimento.

@@ -87,7 +87,7 @@
     }
     function translateProposal() {
       const slug = service.dataset.alternateTopics.split(',')[service.selectedIndex]
-      const sections = ['#top','#servicos','#simulador','#inplanta','#duvidas','#proposta']
+      const sections = ['#top','#servicos','#simulador','#mercado','#inplanta','#duvidas','#proposta']
       alternate.search = ''
       alternate.hash = sections.includes(location.hash) ? location.hash : ''
       if (alternate.hash === '#proposta' && slug) alternate.searchParams.set('solucao',slug)

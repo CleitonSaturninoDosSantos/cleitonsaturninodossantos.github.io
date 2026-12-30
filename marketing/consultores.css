@@ -81,6 +81,9 @@ header :focus-visible {outline-offset:1px}
   .consult-link span {display:none}
   .tools .consult-link {text-transform:capitalize}
 }
+@media (min-width:781px) and (max-width:860px) {
+  #navlinks>a,#navlinks #solutions-title {padding-inline:6px}
+}
 @media (max-width:780px) {
   :root {--float-top:max(12px,env(safe-area-inset-top));scroll-padding-top:88px}
   .scrolled header {--float-top:max(12px,env(safe-area-inset-top))}
@@ -131,4 +134,79 @@ header :focus-visible {outline-offset:1px}
   html:not([data-still]) #solutions-list:not([hidden]) {animation:cs-rise .22s var(--ease)}
   html:not([data-still]) header {transition:top .28s var(--ease)}
   html:not([data-still]) .directory a {transition:background-color .22s,color .22s,border-color .22s}
+}
+
+/* Keep the public survey and the calculator's example visibly distinct. */
+.calc-options,.market-links,.market-action {
+  display:flex;align-items:center;flex-wrap:wrap;gap:0 1.4rem
+}
+.calc-options .reset {margin:0}
+.calc-options a,.market-action a,.market-source {
+  display:inline-flex;align-items:center;gap:.45em;min-height:44px;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
+  text-decoration-color:#a8cfbe80;font-weight:700
+}
+.calc-options a,.market-action a,.market-source span {color:var(--accent)}
+.calc-options a:hover,#mercado a:hover {color:white;text-decoration-color:var(--accent)}
+#mercado {border-bottom:1px solid var(--hair)}
+.market-intro {align-items:center}
+.market-intro .lead {margin-bottom:.45em;max-width:56ch}
+.market-intro strong {color:var(--cloud)}
+.market-source {font-size:.92rem;color:var(--ice);line-height:1.45}
+.market-compare {
+  background:linear-gradient(115deg,#0a3b32e6,#041f1cc9);
+  border:1px solid #80cfb64d;border-radius:18px;padding:clamp(20px,2.5vw,42px)
+}
+.market-compare h3 {font-size:clamp(1.3rem,1.7vw,1.875rem);letter-spacing:-.03em}
+.market-values {
+  display:grid;grid-template-columns:1.1fr 1fr;
+  padding-block:clamp(22px,2.45vw,42px);line-height:1.2
+}
+.market-values>div {display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.market-values>div[hidden] {display:none}
+.market-values span {color:var(--ice);font-size:.96rem}
+.market-values b {
+  font-size:clamp(2.5rem,4vw,4.35rem);letter-spacing:-.065em;
+  line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#market-scenario {border-left:1px solid var(--hair);padding-left:clamp(15px,2vw,36px)}
+#market-rate {color:var(--accent)}
+.market-action {justify-content:space-between;border-top:1px solid var(--hair);padding-top:12px}
+.market-action p {overflow-wrap:anywhere}
+.market-stats {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.8vw,54px);
+  margin-top:clamp(36px,4.2vw,78px)
+}
+.market-stats article {
+  display:flex;flex-direction:column;align-items:flex-start;
+  border-top:1px solid var(--hair);padding-top:1.3rem
+}
+.market-stats h3 {font-size:clamp(1.05rem,1.4vw,1.48rem);letter-spacing:-.025em;line-height:1.3}
+.market-stats b {
+  color:var(--accent);font-size:clamp(2.7rem,3.9vw,4.4rem);
+  line-height:1.1;letter-spacing:-.06em;margin:.24em 0
+}
+.market-stats p {margin-bottom:.6rem}
+.market-stats a {margin-top:auto}
+#mercado .hint {max-width:100ch;margin-top:1.65rem}
+@media (max-width:1100px) {
+  .market-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:930px) {
+  .market-values b {font-size:clamp(2.4rem,7.4vw,4rem)}
+}
+@media (max-width:590px) {
+  .market-stats {grid-template-columns:minmax(0,1fr)}
+  .market-stats article {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    gap:.6rem .85rem;align-items:center;padding-top:1rem
+  }
+  .market-stats h3 {font-size:1.2rem}
+  .market-stats b {font-size:clamp(2rem,9vw,2.8rem);margin:0}
+  .market-stats p,.market-stats a {grid-column:1/-1;margin:0;justify-self:start}
+  .market-values b {font-size:clamp(1.6rem,8.4vw,2.85rem)}
+  .market-values span {font-size:.875rem}
+  .market-compare {padding:21px 17px}
+  .market-action p {width:100%;font-size:.95rem}
+  .market-action a {margin-bottom:-8px}
 }
