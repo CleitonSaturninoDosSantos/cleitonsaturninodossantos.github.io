@@ -44,6 +44,7 @@ def expect_passage(page, mode):
     page.wait_for_function("window.passage !== undefined", timeout=5000)
     sample = page.evaluate("window.passage")
     assert sample['mode'] == mode, sample
+    assert sample['duration'] == 2400, sample
     assert sample['width'] > 100 and sample['shape'] > 300, sample
     assert sample['halves'] == 2 and sample['line'] == '2px', sample
     assert sample['clicks'] == 'none', sample
@@ -105,6 +106,7 @@ def check_navigation(page):
         const screen = event.target
         window.passage = {
             mode: document.documentElement.dataset.passage,
+            duration: event.target.getAnimations().find(a=>a.animationName==='cs-reveal').effect.getTiming().duration,
             width: screen.querySelector('svg').getBoundingClientRect().width,
             shape: screen.querySelector('use').getBBox().width,
             halves: screen.querySelectorAll('use').length,
@@ -268,6 +270,20 @@ subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=T
 assert len(GUIDES) == 12
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    # Visual review on the development branch, using the local site only.
+    import base64
+    for name,width,height,path in [('home',1440,870,'/#home'),('phone',390,844,'/#home'),('school',1330,890,'/#formacao'),('sales',1200,790,'/marketing/'),('guide',1100,760,'/marketing/solucoes/crm/')]:
+        page = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>450 else 1)
+        page.route('**/*', serve)
+        page.goto(ORIGIN+path)
+        page.evaluate('document.fonts.ready')
+        if name=='school':
+            page.locator('#formacao').evaluate('e=>e.scrollIntoView()')
+            page.evaluate("Promise.all(Array.from(document.querySelectorAll('.proof img'),e=>e.decode()))")
+        data=base64.b64encode(page.screenshot(type='jpeg',quality=78)).decode()
+        for j in range(0,len(data),4000):
+            print('Frame-'+name+' '+data[j:j+4000],flush=True)
+        page.close()
     for width, theme in [(360, 'light'), (1366, 'dark')]:
         page = browser.new_page(viewport={'width': width, 'height': 850}, color_scheme=theme)
         errors = []
@@ -389,6 +405,27 @@ with sync_playwright() as engine:
             assert not errors, errors
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
+    for width in (320, 390, 768, 1024, 1440):
+        page = browser.new_page(viewport={'width':width, 'height':850}, reduced_motion='reduce')
+        page.route('**/*', serve)
+        page.goto(ORIGIN + '/#formacao')
+        page.evaluate('document.fonts.ready')
+        assert page.locator('.portrait img').evaluate('e=>e.naturalWidth>1000')
+        for img in page.locator('.proof img').all():
+            img.scroll_into_view_if_needed()
+            img.evaluate('img=>img.decode()')
+        assert page.locator('.proof img').count() == 3
+        assert 'UNINTER' in page.inner_text('.degree')
+        assert page.locator('.files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+        page.click('#goTcc')
+        assert page.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
+        page.click('#lang')
+        assert 'undergraduate' in page.inner_text('.degree')
+        page.click('#goLab')
+        assert page.locator('[data-key=aws]').get_attribute('aria-pressed') == 'true'
+        page.close()
+    print('OK: Portrait, education, credentials and links to AWS cases')
     check_portfolio_menu(browser)
     responsive_scene(browser)
     page = browser.new_page()

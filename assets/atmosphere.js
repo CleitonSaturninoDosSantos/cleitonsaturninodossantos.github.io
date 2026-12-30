@@ -68,10 +68,10 @@
       float vapor=smoothstep(.24,.79,billow*.72+veil*.47-.085);
       float coverage=mix(.082+.105*edge+.035*focus,.077*left+bank*(.09+.53*edge)+.04*focus,hero);
       float opacity=coverage*vapor;
-      vec3 tint=mix(vec3(.02,.35,.26),vec3(.29,.91,.63),veil+bank*.18);
+      vec3 tint=mix(vec3(.12,.4,.54),vec3(.66,.90,.98),veil+bank*.18);
       float sparks=specks(p,t,16.)*.50+specks(p+4.,t*.58,24.)*.25;
       sparks *= (.25+.75*edge)*smoothstep(.035,.34,uv.y)*(1.-smoothstep(.75,.96,uv.y));
-      gl_FragColor=vec4(tint*opacity+vec3(.87,1.,.47)*sparks,opacity+sparks);
+      gl_FragColor=vec4(tint*opacity+vec3(.86,.99,1.)*sparks,opacity+sparks);
     }`
 
   function prepare() {
@@ -164,7 +164,7 @@
         ctx.drawImage(sprite,-.5,-.5,1,1)
         ctx.restore()
       }
-      ctx.fillStyle='#e5ff96'
+      ctx.fillStyle='#96e7f8'
       for (const [u,v,z] of droplets) {
         const dx=(u+t*(.01+z*.018))%1
         const dy=(v+t*(.022+z*.02))%1

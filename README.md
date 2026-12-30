@@ -9,6 +9,8 @@ Presto serviços de suporte em AWS e automação comercial. Quando um cliente re
 
 Em [AWS](https://cleitonsaturninodossantos.github.io/#aws), por exemplo, dá para alternar entre um erro 404, uma conexão recusada e uma resposta 200. Em cada situação, explico o que consigo concluir e o que ainda preciso conferir.
 
+Na seção [Formação](https://cleitonsaturninodossantos.github.io/#formacao), explico o que apliquei nos projetos e compartilho meu [certificado de 300 horas](assets/escola-da-nuvem.pdf). Também conto [como cheguei à tecnologia](https://cleitonsaturninodossantos.github.io/#about).
+
 ## O que trouxe para o site
 
 | Projeto | O que fiz | O que mostro na simulação |
@@ -24,7 +26,7 @@ Usei dados fictícios nos 15 cenários. Tudo acontece no navegador, sem acessar 
 ## Como construí a experiência
 
 - **Interface.** Usei HTML, CSS e JavaScript. Organizei os cenários por links diretos e mantive a escolha do visitante ao alternar entre português e inglês.
-- **Identidade.** Usei lâminas verdes e uma linha de luz para sugerir fluxo e precisão. Animei minhas iniciais em SVG e alinhei a trajetória da luz à curva da imagem. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
+- **Identidade.** Combinei meu retrato com névoa azul, tipografia pontilhada e cinco luzes de partida. Minhas iniciais em SVG chegam ao centro da tela e avançam em direção ao visitante. A apresentação dura 3,1 s e a passagem entre páginas dura 2,4 s. Teclado, toque e rolagem interrompem a animação. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
 - **Leitura.** Em [motion.js](assets/motion.js), mantive a pausa durante a navegação na mesma aba quando o armazenamento de sessão está disponível. Dei prioridade à preferência de movimento reduzido do sistema. Hospedei as fontes e as imagens junto com o site.
 - **GitHub.** Consultei a API pública apenas em HTTPS. Mantive o link para o perfil disponível mesmo quando a consulta falha.
 

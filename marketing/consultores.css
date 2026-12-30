@@ -12,7 +12,7 @@
 .calc-options a,.market-action a,.market-source {
   display:inline-flex;align-items:center;gap:.45em;min-height:44px;
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;
-  text-decoration-color:#a8cfbe80;font-weight:700
+  text-decoration-color:#a9c6ce80;font-weight:700
 }
 .calc-options a,.market-action a,.market-source span {color:var(--accent)}
 .calc-options a:hover,#mercado a:hover {color:white;text-decoration-color:var(--accent)}
@@ -22,8 +22,8 @@
 .market-intro strong {color:var(--cloud)}
 .market-source {font-size:.92rem;color:var(--ice);line-height:1.45}
 .market-compare {
-  background:linear-gradient(115deg,#0a3b32e6,#041f1cc9);
-  border:1px solid #80cfb64d;border-radius:18px;padding:clamp(20px,2.5vw,42px)
+  background:linear-gradient(115deg,#0b2b3ae6,#05161ec9);
+  border:1px solid #81bcce4d;border-radius:18px;padding:clamp(20px,2.5vw,42px)
 }
 .market-compare h3 {font-size:clamp(1.3rem,1.7vw,1.875rem);letter-spacing:-.03em}
 .market-values {
@@ -101,14 +101,14 @@
 .client-grid li {display:flex;align-items:center;gap:clamp(12px,1.25vw,24px);padding:22px 0;border-bottom:1px solid var(--hair)}
 .client-grid li div {display:grid;gap:3px;line-height:1.32}
 .client-grid strong {font-size:clamp(1.04rem,1.4vw,1.42rem);letter-spacing:-.025em}
-.client-grid li div span {font-size:clamp(.9rem,1.05vw,1.05rem);color:#b1cec5}
+.client-grid li div span {font-size:clamp(.9rem,1.05vw,1.05rem);color:#b1c8ce}
 .initials {
   width:clamp(48px,4.7vw,64px);aspect-ratio:1;position:relative;flex:none;overflow:hidden;
-  display:grid;place-items:center;background:linear-gradient(140deg,#114f43,#06231e 85%);
-  border:1px solid #89d2bd66;border-radius:50%;color:#e5f9ef;
+  display:grid;place-items:center;background:linear-gradient(140deg,#123b4e,#061923 85%);
+  border:1px solid #8ac1d166;border-radius:50%;color:#e5f5f9;
   font-weight:700;font-size:clamp(1.05rem,1.4vw,1.45rem);letter-spacing:-.07em;
 }
-.inplanta-symbol {background:#050907;border-color:#c9a46b;color:#eccd94}
+.inplanta-symbol {background:#050809;border-color:#c9a46b;color:#eccd94}
 .inplanta-symbol img {position:absolute;inset:0;width:100%;height:auto;opacity:0}
 .inplanta-symbol img.loaded {opacity:1}
 .story-links {display:flex;flex-wrap:wrap;gap:10px 30px;padding:22px 0}

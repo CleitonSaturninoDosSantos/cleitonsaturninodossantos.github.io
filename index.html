@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-portfolio><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
-<meta name="theme-color" content="#031d19">
+<meta name="theme-color" content="#04141c">
 <meta name="description" content="Presto serviços de suporte em AWS e automação comercial. Conheça meu processo de diagnóstico e teste 15 cenários em cinco projetos.">
 <link rel="canonical" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://cleitonsaturninodossantos.github.io/">
@@ -38,18 +38,20 @@
   ]
 }
 </script>
-<meta property="og:image" content="https://cleitonsaturninodossantos.github.io/assets/circuito.webp?v=5">
-<meta property="og:image:alt" content="Lâminas verdes em movimento sob um feixe de luz.">
+<meta property="og:image" content="https://cleitonsaturninodossantos.github.io/assets/cleiton.webp">
+<meta property="og:image:alt" content="Retrato de Cleiton Saturnino.">
 <link rel="icon" type="image/svg+xml" href="assets/cs.svg">
 <link rel="preload" href="assets/fonts/space-700.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/circuito.webp?v=5" as="image">
-<link rel="stylesheet" href="assets/site.css?v=5">
-<link rel="stylesheet" href="assets/motion.css?v=5">
-<link rel="stylesheet" href="/assets/menu.css?v=9">
-<script src="assets/motion.js?v=10"></script>
-<script defer src="assets/atmosphere.js?v=5"></script>
+<link rel="preload" href="assets/cleiton.webp" as="image">
+<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/motion.css?v=12">
+<link rel="stylesheet" href="/assets/menu.css?v=12">
+<script src="assets/motion.js?v=12"></script>
+<script defer src="assets/atmosphere.js?v=12"></script>
+<link rel="stylesheet" href="/assets/azul.css?v=12">
 </head>
 <body id="home">
+<a class="skip" href="#conteudo" id="jumpMain">Ir ao conteúdo</a>
 <div class="cs-opening" hidden aria-hidden="true">
   <div class="cs-stage">
     <svg viewBox="0 0 424 222" focusable="false">
@@ -63,6 +65,7 @@
   </div>
 </div>
 <div class="cs-passage" hidden aria-hidden="true">
+ <div class="horizon"></div>
   <svg viewBox="0 0 424 222" focusable="false">
     <use href="#cs-shape"/><use href="#cs-shape"/>
   </svg>
@@ -79,13 +82,14 @@
 </button>
   </div>
   <div id="navlinks"><a href="#home" id="homeLink" aria-current="location">Início</a>
+   <a href="#formacao" id="studyLink">Formação</a>
    <a href="#cases" id="projectsLink">Projetos</a>
    <a id="servicesLink" href="/marketing/">Marketing</a>
    <a href="#about" id="aboutLink">Sobre</a>
    <a href="#contatos" id="talkLink">Contato</a></div>
   <div class="tools">
    <a href="https://github.com/CleitonSaturninoDosSantos" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M12 .8A11.4 11.4 0 0 0 8.4 23c.57.1.8-.25.8-.55v-2.2c-3.2.7-3.88-1.35-3.88-1.35-.51-1.3-1.26-1.65-1.26-1.65-1.03-.72.08-.7.08-.7 1.15.09 1.76 1.18 1.76 1.18 1 1.74 2.65 1.24 3.3.94.1-.74.4-1.24.73-1.53-2.54-.3-5.21-1.28-5.21-5.65 0-1.25.45-2.27 1.17-3.06-.12-.3-.51-1.47.12-3.03 0 0 .98-.31 3.15 1.17 1.82-.5 3.86-.5 5.7 0 2.17-1.48 3.14-1.17 3.14-1.17.64 1.56.24 2.73.13 3.03.73.8 1.16 1.81 1.16 3.06 0 4.38-2.68 5.35-5.23 5.64.4.36.78 1.06.78 2.14v3.2c0 .31.2.67.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg></a>
-   <a href="https://www.linkedin.com/in/cleitonsaturnino/" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect fill="currentColor" stroke="none" x="1" y="1" width="22" height="22" rx="2.6"/><path stroke="#003731" stroke-width="3" d="M6.2 10.5v7.9m0-12v.12M11 10.5v7.9m0-4.9c0-5.2 7-5.4 7 .1v4.8"/></svg></a>
+   <a href="https://www.linkedin.com/in/cleitonsaturnino/" aria-label="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect fill="currentColor" stroke="none" x="1" y="1" width="22" height="22" rx="2.6"/><path stroke="#08222f" stroke-width="3" d="M6.2 10.5v7.9m0-12v.12M11 10.5v7.9m0-4.9c0-5.2 7-5.4 7 .1v4.8"/></svg></a>
    <button class="language" id="lang" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"  class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.25" ry="9.5"/><path d="M2.5 12h19"/></svg><span id="langLabel">EN</span></button>
    <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i><i></i></button>
   </div>
@@ -93,14 +97,15 @@
  <div class="progress" aria-hidden="true"></div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <div class="hero" id="hero">
+ <div class="portrait"><img src="assets/cleiton.webp" width="1254" height="1254" fetchpriority="high" alt="Cleiton Saturnino dos Santos"></div>
  <div class="world" aria-hidden="true">
-  <img src="assets/circuito.webp?v=5" alt="" width="1672" height="941" fetchpriority="high">
+  <img src="assets/circuito.webp?v=5" alt="" width="1672" height="941">
   <svg class="lumen" viewBox="0 0 1672 941" fill="none" aria-hidden="true">
-  <path class="pulse s0" d="M421 944C486 820 592 712 807 604C991 511 1031 406 1161 260C1326 73 1495 87 1630 277" pathLength="1000" stroke="#ffffd1" stroke-width="4" stroke-linecap="round" stroke-dasharray="51 949" opacity="0"/>
-  <path class="pulse s1" d="M146 943C351 727 530 648 820 579C1170 489 1143 105 1421 59" pathLength="1000" stroke="#b7e5be" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="96 904" opacity="0"/>
-  <path class="pulse s2" d="M1013 577C1161 746 1377 668 1700 414" pathLength="1000" stroke="#eeffab" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="96 904" opacity="0"/>
+  <path class="pulse s0" d="M421 944C486 820 592 712 807 604C991 511 1031 406 1161 260C1326 73 1495 87 1630 277" pathLength="1000" stroke="#96e7f8" stroke-width="4" stroke-linecap="round" stroke-dasharray="51 949" opacity="0"/>
+  <path class="pulse s1" d="M146 943C351 727 530 648 820 579C1170 489 1143 105 1421 59" pathLength="1000" stroke="#b8dbe4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="96 904" opacity="0"/>
+  <path class="pulse s2" d="M1013 577C1161 746 1377 668 1700 414" pathLength="1000" stroke="#96e7f8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="96 904" opacity="0"/>
   </svg>
   <svg class="mark" viewBox="0 0 424 222" aria-hidden="true" fill="currentColor">
 <defs>
@@ -110,7 +115,7 @@
 </g>
 <clipPath id="letter-window" clipPathUnits="userSpaceOnUse"><path transform="translate(45 12) skewX(-12)" d="M184 0H70Q0 0 0 72V126Q0 198 70 198H154L182 150H77Q54 150 54 124V74Q54 48 77 48H156Z M365 0H246Q184 0 184 60Q184 103 232 116L290 130Q305 133 305 141Q305 151 290 151H199L171 198H293Q360 198 360 137Q360 93 312 81L252 67Q239 64 239 56Q239 47 252 47H337Z"/></clipPath>
 <linearGradient id="alloy" x2="0" y2="1">
- <stop stop-color="#fff"/><stop offset=".48" stop-color="#e6fff5"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#bcf4dd"/>
+ <stop stop-color="#fff"/><stop offset=".48" stop-color="#eaf8fb"/><stop offset=".66" stop-color="#fff"/><stop offset="1" stop-color="#bde9f3"/>
 </linearGradient>
 
 </defs>
@@ -120,14 +125,14 @@
  <g class="kinetic" clip-path="url(#letter-window)">
   <g transform="translate(45 12) skewX(-12)" fill="none" stroke-linecap="round" class="laps">
    <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#456a76" stroke-width="1.4" opacity=".26"/>
-   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#3e8866" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
-   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#3e8866" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#b8f2dc" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144px;--half:-1056px;--end:-2256px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#67dac4" stroke-width="12" stroke-dasharray="107 493" style="--origin:107px;--half:-1093px;--end:-2293px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#005044" stroke-width="7" stroke-dasharray="73 527" style="--origin:73px;--half:-1127px;--end:-2327px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#dbff2a" stroke-width="5" stroke-dasharray="38 562" style="--origin:38px;--half:-1162px;--end:-2362px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#005044" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
-   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#b8ff12" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#3f7387" stroke-width="1.2" opacity=".32" transform="translate(0 -9)"/>
+   <path pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#3f7387" stroke-width="1.2" opacity=".32" transform="translate(0 9)"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#b9e6f1" opacity=".36" stroke-width="32" stroke-dasharray="144 456" style="--origin:144px;--half:-1056px;--end:-2256px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#69bed8" stroke-width="12" stroke-dasharray="107 493" style="--origin:107px;--half:-1093px;--end:-2293px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#0b3245" stroke-width="7" stroke-dasharray="73 527" style="--origin:73px;--half:-1127px;--end:-2327px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#96e7f8" stroke-width="5" stroke-dasharray="38 562" style="--origin:38px;--half:-1162px;--end:-2362px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#0b3245" stroke-width="14" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
+   <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#96e7f8" stroke-width="9" stroke-dasharray="0.1 599.9" style="--origin:0px;--half:-1200px;--end:-2400px"/>
    <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#268897" stroke-width="2" stroke-dasharray="42 558" transform="translate(0 -9)" style="--origin:75px;--half:-1125px;--end:-2325px"/>
    <path class="runner" pathLength="1200" d="M185 24H73Q27 24 27 73V125Q27 174 76 174H293Q332 174 332 140Q332 115 301 108L244 94Q211 87 211 59Q211 24 249 24H375" stroke="#268897" stroke-width="2" stroke-dasharray="32 568" transform="translate(0 9)" style="--origin:94px;--half:-1106px;--end:-2306px"/>
   </g>
@@ -146,25 +151,46 @@
    <a class="btn quiet" href="#contatos" id="contact"><span id="contactText">Falar comigo</span></a>
   </div>
  </div>
- <div class="wrap hero-base"><div class="cert">
-  <svg viewBox="0 0 48 52" width="40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-   <path d="m24 2 21 12v24L24 50 3 38V14z"/>
-   <path stroke-linecap="round" stroke-linejoin="round" d="M15 24c-6 0-7 9 1 9h16c6 0 7-9 1-10 1-9-14-11-15-2a5 5 0 0 0-3 3Z"/>
-   <path d="m21 26 2 2 5-5"/>
-  </svg>
-  <span><b>AWS Certified</b>Cloud Practitioner</span>
- </div>
+ <div class="wrap hero-base"><a href="#formacao" class="cert"><img src="assets/aws-certified-cloud-practitioner.webp" width="58" height="58" alt=""><img src="assets/aws-re-start-graduate.webp" width="58" height="58" alt=""><span><b>Cloud Practitioner · re/Start</b><span id="seeStudies">Conheça minha formação ↓</span></span></a>
   <a href="#cases" id="scroll" aria-label="Projetos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
  </div>
 </div>
 <div class="ribbon"><div><span>AWS</span><span>Linux</span><span>CloudWatch</span><span>Python</span><span>JavaScript</span><span>Airtable</span><span>Activepieces</span><span>GitHub Actions</span></div><div aria-hidden="true"><span>AWS</span><span>Linux</span><span>CloudWatch</span><span>Python</span><span>JavaScript</span><span>Airtable</span><span>Activepieces</span><span>GitHub Actions</span></div></div>
+<section id="formacao" class="wrap" aria-labelledby="formationTitle">
+ <div class="studies-head"><small><span id="academy">Formação e certificações</span></small>
+ <h2 id="formationTitle">O que aprendi na prática</h2></div>
+ <div class="proofs">
+ <div class="proof">
+  <img width="600" height="600" loading="lazy" src="assets/aws-certified-cloud-practitioner.webp" alt="AWS Certified Cloud Practitioner">
+  <small>AWS Certified</small><h3>Cloud Practitioner</h3>
+  <p id="ccpText">Aprendi a explicar as escolhas por trás de uma aplicação na nuvem. Para o portal de matrículas, por exemplo, consigo mostrar por que aumentar a capacidade nos dias de campanha e reduzi-la depois, e quais custos acompanhar.</p>
+  <a href="#kadmus" data-project="kadmus"><span id="goTcc">Ver o projeto de matrículas</span> ↗</a>
+ </div>
+ <div class="proof">
+  <img width="600" height="600" loading="lazy" src="assets/aws-re-start-graduate.webp" alt="AWS re/Start Graduate">
+  <small>AWS re/Start</small><h3>Graduate</h3>
+  <p id="restartText">Nos laboratórios, configurei redes e servidores Linux na AWS. Quando uma aplicação deixa de responder, sei conferir a rota, a porta e os registros do servidor para descobrir onde a conexão parou.</p>
+  <a href="#aws" data-project="aws"><span id="goLab">Simular uma falha</span> ↗</a>
+ </div>
+ <div class="proof document">
+  <a class="preview" href="assets/escola-da-nuvem.pdf" target="_blank" rel="noopener"><img src="assets/certificado.jpg" width="1000" height="708" alt="Escola da Nuvem · AWS re/Start, IA e No Code · PDF" loading="lazy"></a>
+  <small>Escola da Nuvem · 300 h · 14/12/2026</small>
+  <h3 id="schoolTitle">AWS re/Start, IA e No Code</h3>
+  <p id="schoolText">Aprendi a transformar uma rotina em etapas que consigo testar. No meu CRM de Carreira, uso IA para comparar uma vaga com meu perfil e verifico se a candidatura já existe antes de criar outro registro.</p>
+  <div class="files"><a href="assets/escola-da-nuvem.pdf" target="_blank" rel="noopener"><span id="readCert">Abrir certificado</span> ↗</a>
+  <a href="https://cursos.escoladanuvem.org/credential-validation" target="_blank" rel="noopener"><span id="verify">Validar</span> ↗</a></div>
+  <code>95PCLPSEDWZVI</code>
+ </div></div>
+ <div class="degree"><div><small>UNINTER</small><h3 id="degreeTitle">Análise e Desenvolvimento de Sistemas</h3></div>
+ <p id="degreeText">Estou cursando a graduação. Nas aulas de programação, banco de dados e modelagem, aprendo a passar de uma necessidade do usuário para uma regra que posso implementar e testar. Um exemplo é decidir quando dois cadastros representam a mesma pessoa.</p></div>
+</section>
 <section class="wrap" id="cases">
  <div class="section-head">
   <svg viewBox="0 0 310 130" class="lap-map" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
  <defs><path id="circuit" pathLength="100" d="M2 74H56L76 49L95 98L119 9L149 116L171 59L185 79H219L254 25L272 73H309"/></defs>
- <use href="#circuit" stroke="#548d80" stroke-width="1.8"/>
- <use href="#circuit" class="path-light" stroke="#d8f740" stroke-width="3" stroke-dasharray="21 79"/>
- <use href="#circuit" class="path-dot" stroke="#e9ff9a" stroke-width="7" stroke-dasharray=".1 99.9"/>
+ <use href="#circuit" stroke="#557d8c" stroke-width="1.8"/>
+ <use href="#circuit" class="path-light" stroke="#96e7f8" stroke-width="3" stroke-dasharray="21 79"/>
+ <use href="#circuit" class="path-dot" stroke="#96e7f8" stroke-width="7" stroke-dasharray=".1 99.9"/>
  </svg>
   <small id="summary"></small><h2 id="heading">Projetos em ação</h2></div>
  <div id="choices">
@@ -183,7 +209,7 @@
 </div></article></section>
 
 <aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
-<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><p id="studies">Curso Análise e Desenvolvimento de Sistemas na UNINTER.</p><a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><p id="studies"></p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
 <figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
 <path d="M200 0V28M200 70V102H99V143 M200 102H301V143" class="base-line"/>
@@ -380,6 +406,26 @@ function render(){
  document.documentElement.lang=en?'en':'pt-BR';
  const set=(id,pt,eng)=>el(id).textContent=en?eng:pt;
  document.querySelector('header nav').setAttribute('aria-label',en?'Main navigation':'Navegação principal');
+ set("academy","Formação e certificações","Education and credentials");
+ set("formationTitle","O que aprendi na prática","What I learned by doing");
+ set("ccpText","Aprendi a explicar as escolhas por trás de uma aplicação na nuvem. Para o portal de matrículas, por exemplo, consigo mostrar por que aumentar a capacidade nos dias de campanha e reduzi-la depois, e quais custos acompanhar.","I learned to explain the trade-offs behind a cloud application. For our enrollment portal, I can explain why capacity should grow during a campaign, when to scale it back and which costs to track.");
+ set("goTcc","Ver o projeto de matrículas","Explore the enrollment project");
+ set("restartText","Nos laboratórios, configurei redes e servidores Linux na AWS. Quando uma aplicação deixa de responder, sei conferir a rota, a porta e os registros do servidor para descobrir onde a conexão parou.","In the labs I set up networks and Linux servers on AWS. When an application stops responding, I can check the route, port and server logs to locate the break in the connection.");
+ set("goLab","Simular uma falha","Simulate a failure");
+ set("schoolTitle","AWS re/Start, IA e No Code","AWS re/Start, AI and No Code");
+ set("schoolText","Aprendi a transformar uma rotina em etapas que consigo testar. No meu CRM de Carreira, uso IA para comparar uma vaga com meu perfil e verifico se a candidatura já existe antes de criar outro registro.","I learned to break a routine into testable steps. In my career CRM, I use AI to compare openings with my profile and check for an existing application before creating another record.");
+ set("readCert","Abrir certificado","View certificate");
+ set("verify","Validar","Verify");
+ set("degreeTitle","Análise e Desenvolvimento de Sistemas","Systems Analysis and Development");
+ set("degreeText","Estou cursando a graduação. Nas aulas de programação, banco de dados e modelagem, aprendo a passar de uma necessidade do usuário para uma regra que posso implementar e testar. Um exemplo é decidir quando dois cadastros representam a mesma pessoa.","My undergraduate degree is in progress. Programming, database and modeling classes teach me to turn user needs into rules I can implement and test. One example is deciding when two records belong to the same person.");
+ set("post","Minha história no Instagram","My story on Instagram");
+ set("jumpMain","Ir ao conteúdo","Skip to content");
+ set("studyLink","Formação","Education");
+ set("seeStudies","Conheça minha formação ↓","Explore my education ↓");
+ set("pitch","Em Pedra Azul, Minas Gerais, vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.","In Pedra Azul, Minas Gerais, I sold goods at the street market. I worked in a snack bar, a video rental store and a bar. Later I became a real estate agent and started a marketing business. The curiosity I brought to each job led me to technology.");
+ set("bio","Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.","As an agent I wanted to know why a viewing request sometimes failed to reach the team. Now I trace those steps through the systems involved. At INPLANTA, I connected two lead sources to one database and set up alerts for agents.");
+ set("studies","Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.","Today I provide support and automation services while studying at UNINTER. I want to deepen my experience in AWS operations and eventually work as a sales engineer, helping clients choose solutions that fit their business.");
+ set("introTitle","De Pedra Azul à nuvem","From Pedra Azul to the cloud");
  set('langLabel','EN','PT');
  set('support','Suporte','Support');
  set('openingLine','Presto serviços de suporte em AWS e automação comercial. Investigo a causa de cada falha, aplico a correção e testo o resultado.','I provide AWS support and sales automation services. I identify the cause of each issue, fix it and test the result.');
@@ -387,17 +433,13 @@ function render(){
  set('talkLink','Contato','Contact');
  el('scroll').setAttribute('aria-label',en?'Projects':'Projetos');
  document.title=en?'Cleiton Saturnino · Cloud Support':'Cleiton Saturnino · Suporte Cloud';
- set('bio','Se um contato não chega ao corretor, por exemplo, sigo o cadastro do anúncio até o CRM. Localizo a falha, ajusto a integração e faço um novo cadastro para conferir se a equipe recebeu o aviso.','If an enquiry never reaches the agent, for example, I trace it from the ad to the CRM. I fix the faulty connection and submit a test enquiry to check that the team receives the alert.');
- set('studies','Curso Análise e Desenvolvimento de Sistemas na UNINTER.','I study Systems Analysis and Development at UNINTER.');
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
  set('servicesLink','Marketing','Marketing');set('business','Também no site','More from me');set('offerText','Marketing imobiliário, CRM e automação comercial','Real estate marketing, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
  el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');
- set('pitch','Começo pelo diagnóstico. Converso com o cliente, examino os registros e reproduzo a falha antes de definir o que precisa mudar.','I start by talking to the client, examining the records and reproducing the issue. Then I decide which part of the process needs to change.');
  set('contactText','Falar comigo','Contact me');set('jumpText','Explorar projetos','Explore projects');
  set('aboutLabel','Sobre mim / Bahia, Brasil','About me / Bahia, Brazil');
- set('introTitle','Como chego à solução.','How I solve problems.');
  set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
  document.querySelector('figure').classList.toggle('fail',failed);el('state').textContent='EC2 · AZ B '+(failed?'×':'✓');
@@ -416,6 +458,17 @@ function render(){
 el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
 el('fault').onclick=()=>{failed=!failed;render()};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
+for(const id of ['goLab','goTcc']){
+ const link=el(id).parentElement;
+ if(link)link.onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  history.pushState(null,'',link.hash);
+  render();
+  el('choices').querySelector('[data-key="'+link.dataset.project+'"]').focus({preventScroll:true});
+  el('cases').scrollIntoView();
+ }
+}
 window.onpopstate=()=>{
  en=new URL(location.href).searchParams.get('lang')==='en';
  render();

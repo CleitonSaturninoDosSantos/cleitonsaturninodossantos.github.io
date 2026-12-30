@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     effects.add(a)
     a.onfinish = a.oncancel = () => effects.delete(a)
   }
-  const rise = [{opacity:.35,transform:'translateY(22px)'},{opacity:1,transform:'none'}]
+  const rise = [{opacity:.35,transform:'perspective(950px) translate3d(0,44px,-60px) rotateX(4deg)'},{opacity:1,transform:'none'}]
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       let delay = 0
@@ -198,11 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
         reveal.unobserve(item.target)
         // Do not delay the destination of a direct project or section URL.
         if (item.boundingClientRect.top < 100) continue
-        animate(item.target, rise, 620, Math.min(delay,165))
-        delay += 55
+        animate(item.target, rise, 1080, Math.min(delay,295))
+        delay += 90
       }
     }, {rootMargin:'0px 0px -4% 0px'})
-    document.querySelectorAll('.section-head,#choices,#cases article>div,.offer .wrap,.grid>*,#code>*,.channels a,.services article,section .split>*,.case>*,.faq>*,#proposta .wrap>div,footer h2').forEach(item=>reveal.observe(item))
+    document.querySelectorAll('.studies-head,.proof,.degree,.method>*,.story>*,.deliverables .wrap>*,.demo,.solution-card,.section-head,#choices,#cases article>div,.offer .wrap,.grid>*,#code>*,.channels a,.services article,section .split>*,.case>*,.faq>*,#proposta .wrap>div,footer h2').forEach(item=>reveal.observe(item))
     // Offscreen loops do not need compositor or paint work.
     const loop = new IntersectionObserver(items => {
       items.forEach(item=>item.target.classList.toggle('offscreen',!item.isIntersecting))
@@ -213,14 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const sweep = [{transform:'translateX(14px)',opacity:.48},{transform:'none',opacity:1}]
   document.addEventListener('click', e => {
     if (e.target.closest('[data-key]')) {
-      document.querySelectorAll('#cases article>div').forEach((node,i)=>animate(node,sweep,420,i*45))
+      document.querySelectorAll('#cases article>div').forEach((node,i)=>animate(node,sweep,810,i*95))
     } else if (e.target.closest('#switches')) {
-      animate(document.getElementById('trace'),sweep,310)
-      animate(document.getElementById('reason'),rise,380)
+      animate(document.getElementById('trace'),sweep,580)
+      animate(document.getElementById('reason'),rise,650)
     } else if (e.target.closest('#fault')) {
       animate(document.getElementById('caption'),rise,340)
     } else if (e.target.closest('#lang')) {
-      animate(document.querySelector('.disciplines'),rise,380)
+      animate(document.querySelector('.disciplines'),rise,650)
     }
     if (e.target.closest('[data-offer]')) animate(document.getElementById('message'),sweep,430)
   })

@@ -1,7 +1,7 @@
 /* The photo is an existing real estate illustration, kept at its native ratio. */
 .consult-hero {
   min-height:clamp(565px,77svh,900px);
-  background:#021b16;
+  background:#041219;
   border-bottom:1px solid var(--hair);
 }
 .consult-hero::before {display:none}
@@ -15,8 +15,8 @@
   mask-image:none;
 }
 .consult-hero::after {
-  background:linear-gradient(90deg,#00171103 19%,#00171130 39%,#001c18c4 54%,#011b18bd 86%),
-             linear-gradient(0deg,#021b16b8,transparent 24%,transparent 74%,#001a16a3);
+  background:linear-gradient(90deg,#030e1403 19%,#030e1430 39%,#041118c4 54%,#041118bd 86%),
+             linear-gradient(0deg,#041219b8,transparent 24%,transparent 74%,#041016a3);
 }
 .consult-hero .front {
   display:flex;justify-content:flex-end;
@@ -38,17 +38,17 @@
 }
 .directory {position:sticky;top:115px;display:grid;min-width:0}
 .directory h2,.measure h3 {
-  font-size:.875rem;line-height:1.45;text-transform:uppercase;letter-spacing:.105em;color:#bcdbd2;
+  font-size:.875rem;line-height:1.45;text-transform:uppercase;letter-spacing:.105em;color:#bcd4db;
 }
 .directory h2 {margin:5px 0 24px}
 .directory a {
   padding:15px 14px;display:flex;min-height:56px;gap:18px;align-items:center;
   border-left:2px solid var(--hair);font-size:clamp(1rem,1.3vw,1.27rem);
-  line-height:1.3;letter-spacing:-.02em;color:#c3ded6;font-weight:700;
+  line-height:1.3;letter-spacing:-.02em;color:#c3d8de;font-weight:700;
 }
 .directory .sol-icon {width:24px;height:24px}
 .directory a:is(:hover,:focus-visible,[aria-current]) {
-  color:var(--accent);border-color:currentColor;background:linear-gradient(90deg,#bcfa4414,transparent);
+  color:var(--accent);border-color:currentColor;background:linear-gradient(90deg,#96e7f814,transparent);
 }
 .chapters {min-width:0}
 .chapters article {padding-block:clamp(60px,6vw,96px);border-bottom:1px solid var(--hair)}
@@ -59,9 +59,9 @@
 .chapters article:focus-visible h2 {position:relative}
 .chapters article:focus-visible h2::before {content:"";position:absolute;left:-14px;inset-block:.09em;width:3px;background:var(--accent)}
 .chapters h2 {font-size:clamp(2.1rem,3.7vw,4rem);letter-spacing:-.055em;line-height:1.06}
-.chapters .intro {margin-block:1.4em;color:#dbefe8;line-height:1.55;font-size:clamp(1.06rem,1.39vw,1.37rem)}
+.chapters .intro {margin-block:1.4em;color:#dbebef;line-height:1.55;font-size:clamp(1.06rem,1.39vw,1.37rem)}
 .chapters ul {list-style:none;padding:0;margin:1.4rem 0 1.8rem}
-.chapters li {color:#cee6df;font-size:clamp(1rem,1.16vw,1.2rem);display:flex;gap:1em;align-items:flex-start;margin-top:.8em;text-wrap:pretty}
+.chapters li {color:#cee1e6;font-size:clamp(1rem,1.16vw,1.2rem);display:flex;gap:1em;align-items:flex-start;margin-top:.8em;text-wrap:pretty}
 .chapters li::before {content:"";flex:none;width:.68em;height:.34em;translate:0 .48em;rotate:-45deg;border:solid var(--accent);border-width:0 0 2px 2px}
 .measure {border-left:2px solid var(--accent);padding-left:1.2rem;margin:2rem 0}
 .measure h3 {color:var(--accent);margin-bottom:.5em}
@@ -72,7 +72,7 @@
 .chapters details p {margin:0 0 1.4rem}
 .chapters .btn {max-width:100%}
 .invitation {
-  background:linear-gradient(90deg,#021916fa 2%,#021916dc 43%,#00191280),url(/assets/residencial.webp) 65% 61%/cover;
+  background:linear-gradient(90deg,#041117fa 2%,#041117dc 43%,#040f1580),url(/assets/residencial.webp) 65% 61%/cover;
   border-top:1px solid var(--hair)
 }
 .invitation .wrap {display:flex;align-items:center;justify-content:space-between;gap:36px}
@@ -87,12 +87,12 @@
   .consult-hero .actions .btn {font-size:.94rem;padding-inline:13px}
 }
 @media(max-width:780px) {
-  .consult-hero {min-height:0;background:#021e19}
+  .consult-hero {min-height:0;background:#04141c}
   .consult-hero .front {padding-block:115px clamp(240px,66vw,410px);width:calc(100% - var(--edge)*2)}
   .consult-hero .front>div {width:100%}
   .consult-hero .world {inset:auto 0 0;height:clamp(285px,83vw,525px);transform:scale(1.03)}
   .consult-hero .world img {object-position:11% 55%;mask-image:linear-gradient(transparent,#000 30% 93%,#0009)}
-  .consult-hero::after {background:linear-gradient(0deg,#02171296,transparent 12%)}
+  .consult-hero::after {background:linear-gradient(0deg,#040f1596,transparent 12%)}
   .consult-hero h1 {font-size:clamp(2.42rem,11.1vw,5.1rem)}
   .consult-hero:lang(en) h1 {font-size:clamp(2.12rem,9.65vw,4.6rem)}
   .consult-hero .disciplines {font-size:.81rem;margin-bottom:17px}
@@ -107,7 +107,7 @@
   .chapters article:not(:first-child) {scroll-margin-top:-40px}
   .chapters h2 {font-size:clamp(2rem,8vw,3rem)}
   .chapters .intro {font-size:1.08rem}
-  .invitation {background-image:linear-gradient(90deg,#021916f5,#021916a6),url(/assets/residencial.webp)}
+  .invitation {background-image:linear-gradient(90deg,#041117f5,#041117a6),url(/assets/residencial.webp)}
   .invitation .wrap {flex-direction:column;align-items:flex-start;gap:25px}
 }
 @media(max-width:450px) {
