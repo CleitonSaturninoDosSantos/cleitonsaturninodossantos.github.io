@@ -31,6 +31,52 @@ GUIDES = {"/" + file.parent.as_posix() + "/": str(file)
 FILES.update(GUIDES)
 
 
+def check_references():
+    """Check links in the same static files used by browser tests."""
+    from html.parser import HTMLParser
+    from urllib.parse import urljoin
+    from xml.etree import ElementTree
+
+    class Page(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.ids, self.urls, self.projects = set(), [], set()
+
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            if 'id' in attrs:
+                assert attrs['id'] not in self.ids, attrs['id']
+                self.ids.add(attrs['id'])
+            if 'data-key' in attrs:
+                self.projects.add(attrs['data-key'])
+            if tag == 'img':
+                assert 'alt' in attrs, attrs.get('src')
+            if tag in ('a', 'link', 'img', 'script'):
+                self.urls.extend(attrs[k] for k in ('src', 'href') if attrs.get(k))
+
+    origin = 'https://cleitonsaturninodossantos.github.io'
+    pages = {}
+    for loc in ElementTree.parse('sitemap.xml').findall('./{*}url/{*}loc'):
+        assert loc.text.startswith(origin + '/'), loc.text
+        path = urlsplit(loc.text).path
+        assert path not in pages, path
+        pages[path] = Page()
+        pages[path].feed(Path(FILES[path]).read_text(encoding='utf-8'))
+    assert set(pages) == {p for p in FILES if p.endswith('/')}, 'Check sitemap coverage'
+    count = 0
+    for path, page in pages.items():
+        for url in page.urls:
+            target = urlsplit(urljoin(origin + path, url))
+            if target.netloc != urlsplit(origin).netloc:
+                continue
+            assert target.path in FILES and Path(FILES[target.path]).is_file(), (path, url)
+            if target.fragment and target.path in pages:
+                dest = pages[target.path]
+                assert target.fragment in dest.ids | dest.projects, (path, url)
+            count += 1
+    print(f'OK: {count} local references across {len(pages)} pages')
+
+
 def serve(route):
     path = FILES.get(urlsplit(route.request.url).path)
     if path:
@@ -44,6 +90,7 @@ def expect_passage(page, mode):
     page.wait_for_function("window.passage !== undefined", timeout=5000)
     sample = page.evaluate("window.passage")
     assert sample['mode'] == mode, sample
+    assert sample['duration'] == 2400, sample
     assert sample['width'] > 100 and sample['shape'] > 300, sample
     assert sample['halves'] == 2 and sample['line'] == '2px', sample
     assert sample['clicks'] == 'none', sample
@@ -105,6 +152,7 @@ def check_navigation(page):
         const screen = event.target
         window.passage = {
             mode: document.documentElement.dataset.passage,
+            duration: event.target.getAnimations().find(a=>a.animationName==='cs-reveal').effect.getTiming().duration,
             width: screen.querySelector('svg').getBoundingClientRect().width,
             shape: screen.querySelector('use').getBBox().width,
             halves: screen.querySelectorAll('use').length,
@@ -266,6 +314,7 @@ def check_portfolio_menu(browser):
 
 subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
 assert len(GUIDES) == 12
+check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     for width, theme in [(360, 'light'), (1366, 'dark')]:
@@ -389,6 +438,32 @@ with sync_playwright() as engine:
             assert not errors, errors
         print(width, theme, 'OK: CS transitions, languages, controls, cases and calculator')
         page.close()
+    for width in (320, 390, 768, 1024, 1440):
+        page = browser.new_page(viewport={'width':width, 'height':850}, reduced_motion='reduce')
+        page.route('**/*', serve)
+        page.goto(ORIGIN + '/#formacao')
+        page.evaluate('document.fonts.ready')
+        assert page.locator('.portrait img').evaluate('e=>e.naturalWidth>1000')
+        for img in page.locator('.proof img').all():
+            img.scroll_into_view_if_needed()
+            img.evaluate('img=>img.decode()')
+        assert page.locator('.proof img').count() == 3
+        assert page.evaluate('''() => {
+            const rect = s => document.querySelector(s).getBoundingClientRect()
+            const show = rect('#hero .cert'), down = rect('#scroll')
+            return show.right + 4 <= down.left && show.bottom <= rect('#hero').bottom
+        }'''), width
+        assert 'UNINTER' in page.inner_text('.degree')
+        assert page.locator('.files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+        page.click('#goTcc')
+        assert page.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
+        page.click('#lang')
+        assert 'undergraduate' in page.inner_text('.degree')
+        page.click('#goLab')
+        assert page.locator('[data-key=aws]').get_attribute('aria-pressed') == 'true'
+        page.close()
+    print('OK: Portrait, education, credentials and links to AWS cases')
     check_portfolio_menu(browser)
     responsive_scene(browser)
     page = browser.new_page()

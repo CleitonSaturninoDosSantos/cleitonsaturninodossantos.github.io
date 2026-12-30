@@ -15,7 +15,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Visual assets and rendering
 
-[The common stylesheet](../assets/site.css) handles navigation, responsive composition and a dark jade palette with lime accents. [Space Grotesk](../assets/fonts/OFL.txt) is bundled locally. The portfolio uses an [abstract folded surface](../assets/circuito.webp). The consulting pages use a [residential exterior](../assets/residencial.webp) and a [viewing scene](../assets/visita.webp). All three images are original generated illustrations, independent of the featured client. SVG light paths follow the image contours. Text, controls and the monogram remain separate.
+[The common stylesheet](../assets/site.css) handles navigation, responsive composition and a dark blue palette with ice blue highlights and red signal lights. [The final layer](../assets/azul.css) adds portrait framing and type treatments. [Space Grotesk](../assets/fonts/OFL.txt) is bundled locally. The [portrait](../assets/cleiton.webp) and [credentials](../assets/escola-da-nuvem.pdf) were supplied by Cleiton. The portfolio also uses an [abstract folded surface](../assets/circuito.webp). The consulting pages use a [residential exterior](../assets/residencial.webp) and a [viewing scene](../assets/visita.webp). The three illustrations are original generated illustrations, independent of the featured client. SVG light paths follow the image contours. Text, controls and the monogram remain separate.
 
 [The atmosphere renderer](../assets/atmosphere.js) draws a transparent layer at a capped resolution. The image, type and controls stay at browser resolution.
 
@@ -26,16 +26,16 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Page transitions
 
-[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 1.85 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles inside the arc of the folded surface. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The entry sequence can be skipped with Escape.
+[Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 3.1 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles next to the portrait. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The entry sequence can be skipped with Escape.
 
-Navigation between the portfolio and either marketing page uses a shorter, 820 ms dark screen. The line is a decorative animation, independent of download time.
+Navigation between the portfolio, marketing pages and service guides uses a 2.4 s monogram animation. The line is a decorative animation, independent of download time.
 
 [Motion behavior](../assets/motion.js) uses the browser's page reveal event to blend the outgoing page into the incoming one. When that API is unavailable, the incoming page can still play the animation for same-origin referrals. The links remain ordinary anchors. No click interception, network request for the logo, navigation timer or scroll lock is needed.
 
 - A fragment link goes straight to its destination, including direct project URLs. Back and forward navigation skip the intro.
 - Keyboard, pointer, wheel and touch input dismiss the screen. It is hidden from assistive technology.
 - The pause button on every page applies to the tab via session storage when available. System reduced motion takes precedence.
-- To verify manually, open the home page, follow **Serviços**, choose **EN** and use the CS mark to return. Repeat after pausing and with reduced motion. Open a project link directly and verify the selected case.
+- To verify manually, open the home page, follow **Marketing**, choose **EN** and use the CS mark to return. Repeat after pausing and with reduced motion. Open a project link directly and verify the selected case.
 
 ## Quality gates
 

@@ -82,8 +82,8 @@ def render(service, lang, sources):
     head = head.replace(f'href="{home}#duvidas"', 'href="#duvidas"')
     head = head.replace('<link rel="preload" href="/assets/visita.webp" as="image">', '')
     head = head.replace('<body>', '<body class="service-view">')
-    head = head.replace('<script defer src="/assets/atmosphere.js?v=5"></script>',
-                        '<link rel="stylesheet" href="/marketing/servico.css?v=9">')
+    head = head.replace('<script defer src="/assets/atmosphere.js?v=12"></script>',
+                        '<link rel="stylesheet" href="/marketing/servico.css?v=12">')
     head = head.replace('<div class="weather" aria-hidden="true"><div class="drift"></div><canvas></canvas></div>', '')
     lines = "\n".join(f'   <li>{escape(s)}</li>' for s in copy["steps"])
     questions = "\n".join(f'   <details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
