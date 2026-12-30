@@ -272,11 +272,13 @@ with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     # Visual review on the development branch, using the local site only.
     import base64
-    for name,width,height,path in [('home',1440,870,'/#home'),('phone',390,844,'/#home'),('school',1330,890,'/#formacao'),('sales',1200,790,'/marketing/'),('guide',1100,760,'/marketing/solucoes/crm/')]:
+    for name,width,height,path in [('wide',1920,820,'/#home'),('mini',320,640,'/?lang=en#home'),('phone',390,844,'/#home'),('tablet',768,1024,'/#home'),('story',1400,920,'/#about'),('solutions',1150,780,'/marketing/solucoes/')]:
         page = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>450 else 1)
         page.route('**/*', serve)
         page.goto(ORIGIN+path)
         page.evaluate('document.fonts.ready')
+        if name=='mini':
+            page.set_viewport_size(dict(width=320,height=890))
         if name=='school':
             page.locator('#formacao').evaluate('e=>e.scrollIntoView()')
             page.evaluate("Promise.all(Array.from(document.querySelectorAll('.proof img'),e=>e.decode()))")
@@ -415,6 +417,11 @@ with sync_playwright() as engine:
             img.scroll_into_view_if_needed()
             img.evaluate('img=>img.decode()')
         assert page.locator('.proof img').count() == 3
+        assert page.evaluate('''() => {
+            const rect = s => document.querySelector(s).getBoundingClientRect()
+            const show = rect('#hero .cert'), down = rect('#scroll')
+            return show.right <= down.left && show.bottom <= rect('#hero').bottom
+        }'''), width
         assert 'UNINTER' in page.inner_text('.degree')
         assert page.locator('.files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
