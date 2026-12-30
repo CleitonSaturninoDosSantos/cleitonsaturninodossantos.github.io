@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 335" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="glass">
+   <stop stop-color="#c1f6ff" stop-opacity=".9"/><stop offset=".06" stop-color="#5bccff" stop-opacity=".48"/>
+   <stop offset=".25" stop-color="#179bd8" stop-opacity=".14"/><stop offset=".52" stop-color="#0f456e" stop-opacity=".25"/>
+   <stop offset=".76" stop-color="#169dd9" stop-opacity=".33"/><stop offset=".94" stop-color="#75deff" stop-opacity=".57"/>
+   <stop offset="1" stop-color="#eafeff"/>
+  </linearGradient>
+  <radialGradient id="rim">
+   <stop stop-color="#071e35"/><stop offset=".77" stop-color="#0a496b"/>
+   <stop offset=".98" stop-color="#3aa6c9"/><stop offset="1" stop-color="#9af8ff"/>
+  </radialGradient>
+  <radialGradient id="sale">
+   <stop stop-color="#097b7d"/><stop offset=".6" stop-color="#1be4d6" stop-opacity=".64"/><stop offset="1" stop-color="#6bffe9" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle r="1" cx="7" cy="7" fill="#b2fcff" opacity=".17"/></pattern>
+ </defs>
+ <path fill="url(#grid)" d="M0 12h365v310H0z"/>
+ <g transform="translate(182)" stroke="#8ee8ff">
+  <ellipse cy="100" rx="169" ry="35" stroke-dasharray="1 5" opacity=".7"/>
+  <ellipse cy="100" rx="161" ry="32" stroke-dasharray="42 124 48 26" opacity=".6"/>
+  <path fill="url(#glass)" d="M-150 100Q-130 130-111 155A111 20 0 0 0 111 155Q130 130 150 100Z"/>
+  <ellipse cy="100" rx="150" ry="27" fill="url(#rim)" stroke="#d2fbff" stroke-width="1.8"/>
+  <ellipse cy="100" rx="133" ry="22" stroke-dasharray="2 4"/>
+  <path fill="url(#glass)" d="M-109 168Q-89 198-75 222A75 15 0 0 0 75 222Q89 198 109 168Z"/>
+  <ellipse cy="168" rx="109" ry="20" fill="url(#rim)" stroke-width="1.7"/>
+  <ellipse cy="168" rx="98" ry="16" stroke-dasharray="2 4"/>
+  <path fill="url(#glass)" d="M-73 234Q-46 267-41 283A41 9 0 0 0 41 283Q46 267 73 234Z"/>
+  <ellipse cy="234" rx="73" ry="15" fill="url(#rim)" stroke-width="1.7"/>
+  <ellipse cy="234" rx="64" ry="11" stroke-dasharray="2 4"/>
+  <ellipse cy="322" rx="64" ry="13" fill="url(#sale)" stroke="none"/>
+  <path fill="url(#glass)" stroke="#89ffdf" d="M-39 295Q-20 309-16 321A16 5 0 0 0 16 321Q20 309 39 295Z"/>
+  <ellipse cy="295" rx="39" ry="9" fill="url(#sale)" stroke="#b2fff6" stroke-width="2"/>
+  <g stroke-opacity=".55">
+   <path d="M149 100h48M108 168h89M72 234h125M39 295h158"/>
+  </g>
+  <g fill="#defaff" stroke="none">
+   <circle cx="149" cy="100" r="3"/><circle cx="108" cy="168" r="3"/>
+   <circle cx="72" cy="234" r="3"/><circle cx="39" cy="295" r="3" fill="#87ffe9"/>
+  </g>
+ </g>
+</svg>

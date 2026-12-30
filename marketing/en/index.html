@@ -35,6 +35,7 @@
 <script src="../../assets/motion.js?v=12"></script>
 <script defer src="../../assets/atmosphere.js?v=12"></script>
 <link rel="stylesheet" href="/assets/azul.css?v=12">
+<link rel="stylesheet" href="/marketing/funil.css?v=1">
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -99,7 +100,39 @@
   <h1>You got the lead.<em>Will they buy?</em></h1>
   <p class="lead">I trace the path from ad to viewing to find where you lose buyers. Then I adjust the campaign, the CRM or the follow-up.</p>
   <div class="actions"><a href="#simulador" class="btn primary">Try the calculator<svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a><a href="#proposta" class="btn quiet">Get a proposal</a></div>
- </div></div>
+ </div>
+ <div id="funil" role="group" aria-label="Multichannel funnel" hidden>
+  <div class="flow-title"><strong>Multichannel funnel</strong><span>Simulation</span></div>
+  <div class="flow-filters" role="group" aria-label="Filter by platform">
+    <button type="button" data-filter="all">All</button>
+    <button type="button" data-filter="meta">Meta Ads</button>
+    <button type="button" data-filter="google">Google Ads</button>
+    <button type="button" data-filter="tt">TikTok Ads</button>
+  </div>
+  <div class="flow-sources" role="group" aria-label="Filter by entry channel">
+    <button type="button" data-source="ig" style="--tone:#ff94ca" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span>Instagram</span></button>
+    <button type="button" data-source="wa" style="--tone:#75ffc1" title="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a9.3 9.3 0 1 1 3.2 3L3 21Z"/><path stroke="none" fill="currentColor" d="M8 6.8Q5 9 9.5 14t7.5 2l.4-2-3-1.5-1.5 1.3q-2.2-1-3.1-3.3l1-1.2L9.6 6.7Z"/></svg><span>WhatsApp</span></button>
+    <button type="button" data-source="fb" style="--tone:#76b3ff" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M10 22v-9H7v-4h3V7q0-5 5-5h3v4h-2q-2 0-2 2v1h4l-.6 4H14v9Z"/></svg><span>Facebook</span></button>
+    <button type="button" data-source="search" style="--tone:#99e4ff" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span></button>
+    <button type="button" data-source="yt" style="--tone:#ff8b85" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path fill="currentColor" stroke="none" d="M10 8.5v7l6-3.5Z"/></svg><span>YouTube</span></button>
+    <button type="button" data-source="display" style="--tone:#ffdb88" title="Display"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8M3 15l5-5 4 4 3-3 6 5"/><circle cx="16" cy="8" r=".6"/></svg><span>Display</span></button>
+    <button type="button" data-source="tt" style="--tone:#6cfff6" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M13 2h3.4q.6 4 5 4.6V10Q18 10 16.4 8.4v7.2a6.5 6.5 0 1 1-7.3-6.5v3.6a3 3 0 1 0 3.9 2.9Z"/></svg><span>TikTok</span></button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+   <div class="flow-art">
+    <canvas aria-hidden="true"></canvas>
+    <dl>
+     <div><dt>Leads</dt><dd></dd></div>
+     <div><dt>Qualified</dt><dd></dd></div>
+     <div><dt>Viewings</dt><dd></dd></div>
+     <div><dt>Sales</dt><dd></dd></div>
+    </dl>
+   </div>
+   <div class="flow-summary"><span></span><b></b></div>
+  </div>
+  <a href="#simulador" class="flow-apply">Use these figures in the calculator <span aria-hidden="true">↓</span></a>
+ </div>
+ </div>
  <div class="wrap hero-base"><a class="byline" href="/?lang=en"><b>Cleiton Saturnino</b><span>Real estate marketing</span></a>
  <a href="#servicos" id="scroll" aria-label="Services"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
 </div>
@@ -127,6 +160,7 @@
   <div><small>Property funnel calculator</small>
    <h2>What does a viewing cost?</h2>
    <p class="lead">Replace the sample data with one campaign. Count each buyer once per stage, even if they viewed more than one property.</p>
+   <p id="flow-origin" hidden></p>
    <div class="fields"><label>Ad spend (BRL)<input type="number" required min="0" max="999999999" step="0.01" inputmode="decimal" value="3000"></label>
 <label>Leads<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="150"></label>
 <label>Qualified leads<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="30"></label>
@@ -283,4 +317,5 @@
 </main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/?lang=en">Portfolio</a><a href="/marketing/en/solutions/">Solutions</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
 <script src="../../assets/consultoria.js?v=8" defer></script>
 <script defer src="/marketing/navegacao.js?v=9"></script>
+<script defer src="/marketing/funil.js?v=1"></script>
 </body></html>
