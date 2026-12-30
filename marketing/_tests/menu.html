@@ -121,6 +121,22 @@ async function suite(){
           assert(doc.fonts.check('700 40px Space'),'Fonte')
           checkMenu(w)
           assert($('#solutions-title').pathname===catalog,'Destino principal')
+          const market = $('#navlinks a[href$="#mercado"]')
+          assert(market && market.pathname===home,'Destino dos dados de mercado')
+          if(route===home){
+            assert(all('#mercado .market-stats article').length===4,'Indicadores de mercado')
+            const sources=all('#mercado .market-source')
+            assert(new Set(sources.map(a=>a.href)).size===6 &&
+              sources.every(a=>a.protocol==='https:' && a.relList.contains('noopener')),'Fontes do mercado')
+            assert(visible('#market-rate') && $('#market-rate').textContent==='4%','Exemplo do simulador')
+            assert(box('.market-values b').right <= box('#market-scenario').left,'Faixa sobre a simulação')
+            $('.calc-options a').click()
+            await tick()
+            assert($('.language').hash==='#mercado','Tradução da seção Mercado')
+            assert(box('#market-title').top>=box('header').bottom && box('#market-title').bottom<h,
+              'Título do mercado fora da área visível')
+            assert($('#mercado .market-action a').hash==='#simulador','Volta ao simulador')
+          }
           if(route===catalog){
             assert(all('.chapters article').length===6,'Seis soluções')
             assert(all('.directory a').every(a=>doc.getElementById(a.hash.slice(1))),'Índice')

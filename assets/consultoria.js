@@ -27,6 +27,16 @@
         : denominator ? money.format(budget / denominator) : null
       id('m'+i).textContent = valid && result ? result : '—'
     })
+    // Only the lead-to-sale rate has the same denominator as the survey range.
+    // Keep the example distinct from visitor input and the fixed external data.
+    id('market-scenario').hidden = false
+    id('market-label').textContent = label.textContent
+    id('market-rate').textContent = id('m3').textContent
+    id('market-counts').textContent = !valid
+      ? say('Revise os dados da simulação.', 'Check the calculator inputs.')
+      : !leads ? say('Informe o total de contatos.', 'Enter your total leads.')
+      : say(`${count.format(sales)} ${sales === 1 ? 'venda' : 'vendas'} em ${count.format(leads)} ${leads === 1 ? 'contato' : 'contatos'}`,
+            `${count.format(sales)} ${sales === 1 ? 'sale' : 'sales'} from ${count.format(leads)} ${leads === 1 ? 'lead' : 'leads'}`)
     values.forEach((n,i) => {
       id('n'+i).textContent = valid ? count.format(n) : '—'
       bars[i].style.transform = `scaleX(${valid && leads ? n / leads : 0})`
