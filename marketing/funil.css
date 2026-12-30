@@ -20,13 +20,13 @@
 .flow-title span {color:var(--ice)}
 .flow-summary {display:flex;align-items:center;justify-content:space-between;gap:6px}
 .flow-filters,.flow-sources {display:grid;text-align:center}
-.flow-filters {grid-template-columns:.8fr 1fr 1.16fr 1fr;background:#05141c;border:1px solid #84d0e58c;border-radius:9px;padding:4px}
+.flow-filters {grid-template-columns:.8fr 1fr 1.16fr 1.04fr .82fr;background:#05141c;border:1px solid #84d0e58c;border-radius:9px;padding:4px}
 .flow-filters button {border-radius:6px;font-size:clamp(.74rem,2.9cqw,.935rem);font-weight:bold;min-height:44px;line-height:1.18}
 .flow-filters button:hover {background:#ffffff1f}
 .flow-filters button[aria-pressed=true] {background:var(--accent);color:var(--night)}
-.flow-sources {margin-top:16px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.flow-sources {margin-top:16px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .flow-sources button {position:relative;min-height:42px;display:grid;place-items:center;gap:4px}
-.flow-sources svg {width:clamp(30px,7.8cqw,41px);padding:6px;color:var(--tone);background:#061825;
+.flow-sources svg {width:clamp(26px,10.5cqw,41px);padding:6px;color:var(--tone);background:#061825;
   border-radius:50%;border:1px solid currentColor;box-shadow:0 0 15px color-mix(in srgb,currentColor 24%,transparent)}
 .flow-sources button[data-muted] svg {color:#88a4b1;box-shadow:none}
 .flow-sources button:is(:hover,:focus-visible,[aria-pressed=true]) svg {background:var(--tone);color:#04121b;transform:scale(1.1)}
@@ -51,6 +51,7 @@
 @container (max-width:310px) {
   .flow-title span {letter-spacing:.04em}
   .flow-filters button {font-size:.69rem}
+  .flow-sources svg {padding:4px}
   .flow-art dt {font-size:.69rem}
   .flow-summary {font-size:.75rem}
 }
