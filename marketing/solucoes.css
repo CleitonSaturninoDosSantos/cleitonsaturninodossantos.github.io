@@ -120,3 +120,7 @@
   .consult-hero .actions .btn {flex:1 1 100%;font-size:1rem}
   .chapters .btn {padding-inline:15px;font-size:.98rem}
 }
+
+.service-links {display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.cases-link {border-top:1px solid var(--hair);padding-block:24px 42px;position:relative;z-index:2}
+.read-guide {border-bottom:1px solid currentColor}

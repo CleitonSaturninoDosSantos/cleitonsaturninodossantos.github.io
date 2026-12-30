@@ -1,0 +1,404 @@
+[
+  {
+    "id": "strategy",
+    "case": "riva",
+    "client": "Riva Incorporadora",
+    "pt": {
+      "headline": "Quais imóveis merecem a próxima campanha?",
+      "lead": "Cruzo a meta de vendas com o histórico de cada empreendimento para definir onde anunciar, quanto investir e o que a equipe precisa acompanhar.",
+      "situation": "Quando chegam contatos de vários anúncios, o custo do cadastro conta só uma parte da história. Uma campanha pode trazer mais pedidos de informação e outra gerar as visitas que avançam para proposta.",
+      "steps": [
+        "Definimos a meta de vendas, o estoque disponível e a capacidade de atendimento da equipe.",
+        "Ligo cada campanha às visitas, às propostas e aos contratos registrados no CRM.",
+        "Na revisão, escolhemos um ajuste, quem vai executá-lo e qual indicador vai mostrar se funcionou."
+      ],
+      "demo": [
+        "Meta de vendas",
+        "2 contratos",
+        "10 propostas",
+        "25 visitas",
+        "100 contatos",
+        "Com as taxas do exemplo, a meta pede 25 visitas. Há espaço na agenda?"
+      ],
+      "questions": [
+        [
+          "Como a meta vira um plano de campanha?",
+          "Parto dos contratos desejados e refaço o caminho até os contatos usando seu histórico de conversão. Sem histórico, começo com hipóteses identificadas e reviso a estimativa com os primeiros dados."
+        ],
+        [
+          "Já tenho uma equipe de marketing. Como trabalhamos juntos?",
+          "Na primeira conversa definimos quem cuida da criação, dos anúncios e dos retornos. Organizo o acompanhamento para que marketing e vendas usem os mesmos critérios."
+        ]
+      ],
+      "price": "O número de empreendimentos, os canais e a frequência das revisões definem o escopo. Para começar, traga a meta e um resumo das visitas do último mês.",
+      "proof": "Na Riva, documentei o processo comercial e preparei painéis para as decisões da liderança."
+    },
+    "en": {
+      "headline": "Which listings need your next campaign?",
+      "lead": "I compare your sales target with each development’s history to plan where to advertise, how much to spend and what the team should track.",
+      "situation": "When enquiries come from several ads, cost per lead tells only part of the story. One campaign may bring in more contacts while another generates viewings that lead to offers.",
+      "steps": [
+        "We review the sales target, available homes and the team’s capacity to handle enquiries.",
+        "I connect each campaign with the viewings, offers and contracts recorded in the CRM.",
+        "At each review, we choose one change, assign an owner and agree how to measure it."
+      ],
+      "demo": [
+        "Sales target",
+        "2 contracts",
+        "10 offers",
+        "25 viewings",
+        "100 leads",
+        "These example rates call for 25 viewings. Does the team have that many slots?"
+      ],
+      "questions": [
+        [
+          "How do we turn a goal into a campaign plan?",
+          "I work back from the contracts you need, using your conversion history. If no records exist, I identify assumptions and update them as real figures come in."
+        ],
+        [
+          "Can you work with my existing marketing team?",
+          "We agree who manages creative, ads and follow-ups. I align reporting so marketing and sales measure the same stages."
+        ]
+      ],
+      "price": "The number of developments, channels and review schedule determine the scope. Bring your sales target and a summary of last month’s viewings.",
+      "proof": "At Riva I documented the sales process and built dashboards to help managers make decisions."
+    }
+  },
+  {
+    "id": "media",
+    "case": "inplanta",
+    "client": "Inplanta Imóveis BH",
+    "pt": {
+      "headline": "Quanto você paga por uma visita ao imóvel?",
+      "lead": "Gerencio anúncios no Meta Ads e no Google Ads e acompanho cada campanha até a visita realizada. Assim você decide onde investir a próxima parcela da verba.",
+      "situation": "Um anúncio gera cadastros baratos, mas o corretor passa o dia respondendo a pessoas que procuram outro bairro. Para decidir o que ajustar, precisamos ver quais contatos chegaram a conhecer o imóvel.",
+      "steps": [
+        "Escolho o canal, a região e a oferta com base no imóvel e no perfil de compra.",
+        "Configuro a campanha e identifico a origem do contato no formulário e no CRM.",
+        "Comparo o custo por visita e as propostas no mesmo período antes de sugerir uma mudança de verba."
+      ],
+      "demo": [
+        "Mesmo investimento",
+        "R$ 1.200 por anúncio",
+        "Anúncio A",
+        "Anúncio B",
+        "6 visitas · R$ 200 por visita",
+        "8 visitas · R$ 150 por visita",
+        "B trouxe duas visitas a mais. O próximo passo é conferir as propostas."
+      ],
+      "questions": [
+        [
+          "Quem paga os anúncios?",
+          "Você paga a mídia diretamente à plataforma na sua conta. A gestão é orçada separadamente e qualquer aumento de verba depende da sua decisão."
+        ],
+        [
+          "Como descubro se o anúncio gerou venda?",
+          "Identifico a campanha no cadastro e acompanho o que a equipe registra no CRM. Se a origem ou o fechamento estiverem ausentes, sinalizo a lacuna antes de atribuir a venda."
+        ]
+      ],
+      "price": "A proposta considera canais, quantidade de campanhas, criação das peças e rastreamento. Traga o imóvel prioritário e a verba disponível.",
+      "proof": "Na Inplanta, reuni os contatos vindos de duas rotas de captação do Meta Ads em uma única carteira."
+    },
+    "en": {
+      "headline": "What does each viewing cost you?",
+      "lead": "I manage Meta and Google ads and track campaigns through attended viewings, so you can decide where to spend the next part of your budget.",
+      "situation": "An ad can generate inexpensive leads while your team spends all day talking to people who want a different area. To decide what to change, we need to see which buyers came to view the property.",
+      "steps": [
+        "I select the channel, location and offer based on the property and buyers’ needs.",
+        "I set up the campaign and record the source of each enquiry in the form and CRM.",
+        "I compare cost per attended viewing and offers over the same period before recommending any budget change."
+      ],
+      "demo": [
+        "Equal spend",
+        "R$1,200 per ad",
+        "Ad A",
+        "Ad B",
+        "6 viewings · R$200 each",
+        "8 viewings · R$150 each",
+        "B brought two more viewings. The next step is to compare offers."
+      ],
+      "questions": [
+        [
+          "Who pays for the ads?",
+          "You pay the advertising platform directly in your own account. Management is quoted separately, and you decide on any budget increase."
+        ],
+        [
+          "How will I know if an ad led to a sale?",
+          "I capture the campaign at registration and track progress through your CRM. If the source or closing record is missing, I flag the gap before attributing a sale."
+        ]
+      ],
+      "price": "The quote depends on channels, campaign count, creative and tracking. Start with your priority listing and available budget.",
+      "proof": "For Inplanta I brought two Meta Ads lead sources together in a single contact list."
+    }
+  },
+  {
+    "id": "crm",
+    "case": "inplanta",
+    "client": "Inplanta Imóveis BH",
+    "pt": {
+      "headline": "Quem ficou de ligar para o comprador?",
+      "lead": "Reúno os contatos dos anúncios, do site e do WhatsApp no CRM. Cada negociação fica com um responsável, um histórico e uma data de retorno.",
+      "situation": "O comprador pede a planta pelo site e volta pelo WhatsApp. Se as conversas ficam separadas, dois corretores podem repetir a abordagem ou deixar o cliente esperando.",
+      "steps": [
+        "Mapeio por onde os contatos chegam e quais campos identificam cada negociação.",
+        "Configuro as etapas, as regras de distribuição e os avisos de retorno, com testes para evitar duplicidade.",
+        "Oriento a equipe no uso da carteira e reviso os contatos parados ou sem responsável."
+      ],
+      "demo": [
+        "Ficha do comprador",
+        "Apartamento · 2 quartos",
+        "Origem",
+        "Formulário do site",
+        "Etapa",
+        "Visita realizada",
+        "Próxima ação",
+        "Enviar a planta às 16h"
+      ],
+      "questions": [
+        [
+          "Consigo começar com uma planilha?",
+          "Sim. Primeiro organizo os campos, as etapas e os responsáveis. Avaliamos a migração quando o volume de contatos ou as permissões da equipe exigirem uma ferramenta própria."
+        ],
+        [
+          "O que acontece quando o mesmo comprador pede outro imóvel?",
+          "Mantenho o histórico da pessoa e registro o novo interesse. A regra de identificação é testada antes de reunir cadastros para evitar misturar compradores diferentes."
+        ]
+      ],
+      "price": "O volume a migrar, o número de usuários e as integrações definem o trabalho. Se precisar de licenças ou disparos pagos, separo esses custos na proposta.",
+      "proof": "Na Inplanta, usei o e-mail para conferir se o contato já existia antes de criar outro registro."
+    },
+    "en": {
+      "headline": "Who’s calling the buyer back?",
+      "lead": "I bring enquiries from ads, your site and WhatsApp into the CRM. Each deal has an owner, a contact history and a follow-up date.",
+      "situation": "A buyer asks for a floor plan on the website and then follows up on WhatsApp. Separate conversations can leave two agents making the same call or a buyer waiting for a reply.",
+      "steps": [
+        "I map each source and the fields that identify a buyer and a deal.",
+        "I set up stages, assignments and reminders, then test for duplicate records.",
+        "I walk the team through the CRM and review stalled or unassigned enquiries."
+      ],
+      "demo": [
+        "Buyer record",
+        "Two-bedroom apartment",
+        "Source",
+        "Website form",
+        "Stage",
+        "Viewing completed",
+        "Next action",
+        "Send floor plan at 4 pm"
+      ],
+      "questions": [
+        [
+          "Can I start with a spreadsheet?",
+          "Yes. I first organize the fields, stages and responsibilities. We consider a dedicated tool when volume or team permissions call for one."
+        ],
+        [
+          "What if a buyer asks about another listing?",
+          "I keep the contact history and log the new interest. I test matching rules before merging records to avoid combining different buyers."
+        ]
+      ],
+      "price": "The volume of data to migrate, user count and integrations define the work. I quote licences and paid messaging separately when needed.",
+      "proof": "At Inplanta I used email to check for a matching contact before adding a record."
+    }
+  },
+  {
+    "id": "sales",
+    "case": "riva",
+    "client": "Riva Incorporadora",
+    "pt": {
+      "headline": "A IA recebe o contato. Você conduz a visita.",
+      "lead": "Desenho o atendimento pelo WhatsApp para a IA entender o que o comprador procura, consultar informações aprovadas e encaminhar a conversa ao corretor.",
+      "situation": "Você está em uma visita e recebe perguntas sobre um anúncio. O atendimento inicial pode registrar a região, o tipo de imóvel e o melhor horário para falar, sem deixar a decisão comercial por conta da IA.",
+      "steps": [
+        "Reviso conversas com a equipe e organizo perguntas de qualificação e critérios de passagem para o corretor.",
+        "Defino as fontes de consulta, os limites da IA e os campos que devem chegar ao CRM.",
+        "Testo perguntas incompletas, dados desatualizados e pedidos para falar com uma pessoa. A equipe valida o fluxo antes da ativação."
+      ],
+      "demo": [
+        "WhatsApp",
+        "Comprador",
+        "Tem dois quartos no Castelo?",
+        "Assistente de IA",
+        "Posso pedir ao corretor que confirme as opções. Qual horário é melhor para você?",
+        "Comprador",
+        "Hoje, depois das 17h.",
+        "Para o corretor",
+        "Castelo · 2 quartos · retorno após 17h"
+      ],
+      "questions": [
+        [
+          "A IA pode confirmar preços e disponibilidade?",
+          "Só com uma fonte atualizada e uma regra aprovada para isso. Se faltar informação, o fluxo encaminha a dúvida ao corretor para confirmação."
+        ],
+        [
+          "O comprador pode pedir atendimento humano?",
+          "Sim. Prevejo uma saída para a equipe durante a conversa e preparo um resumo para que o comprador não precise repetir tudo. O horário de resposta depende da escala do time."
+        ]
+      ],
+      "price": "A proposta considera o canal, o volume de conversas, a base de imóveis e as integrações com agenda e CRM. Identifico os custos de uso da IA e das mensagens separadamente.",
+      "proof": "Na Riva, treinei a equipe no uso do CRM. Essa experiência orienta como defino quem assume a conversa e registra o próximo passo."
+    },
+    "en": {
+      "headline": "AI handles the enquiry. You lead the viewing.",
+      "lead": "I design WhatsApp conversations that capture what the buyer needs, consult approved information and hand the enquiry to an agent.",
+      "situation": "While you’re showing a home, someone asks about an ad. An assistant can collect location, property type and the best time to talk while the agent remains responsible for the sales decision.",
+      "steps": [
+        "I review conversations with your team and define qualification questions and handover rules.",
+        "I agree on sources of information, AI limits and fields to pass to the CRM.",
+        "I test incomplete requests, outdated information and requests for a person. Your team reviews the flow before it goes live."
+      ],
+      "demo": [
+        "WhatsApp",
+        "Buyer",
+        "Do you have a two-bedroom home in Castelo?",
+        "AI assistant",
+        "I can ask an agent to check. When would be a good time to contact you?",
+        "Buyer",
+        "Today after 5 pm.",
+        "For the agent",
+        "Castelo · 2 bedrooms · call after 5 pm"
+      ],
+      "questions": [
+        [
+          "Can AI confirm prices and availability?",
+          "Only with an up-to-date source and an approved rule. If information is missing, the assistant asks an agent to confirm."
+        ],
+        [
+          "Can the buyer ask for a person?",
+          "Yes. I include an option to reach the team and prepare a summary so the buyer can pick up where they left off. Response times depend on staffing."
+        ]
+      ],
+      "price": "The channel, conversation volume, property database, calendar and CRM integrations determine the scope. AI and messaging usage costs are listed separately.",
+      "proof": "At Riva I trained the team to use the CRM. That experience guides how I define who takes over a conversation and logs the next step."
+    }
+  },
+  {
+    "id": "web",
+    "case": "inplanta",
+    "client": "Inplanta Imóveis BH",
+    "pt": {
+      "headline": "Do anúncio ao pedido de visita.",
+      "lead": "Crio sites e páginas de campanha que mostram o imóvel no celular e enviam o pedido de contato ao CRM com a planta e o anúncio de origem.",
+      "situation": "A pessoa toca em um anúncio de dois quartos e chega a um catálogo genérico. Uma página dedicada pode abrir na planta escolhida e dar uma resposta rápida sobre bairro, metragem e próximos passos.",
+      "steps": [
+        "Escolho com você o objetivo da página e organizo fotos, plantas e informações aprovadas.",
+        "Desenho a leitura no celular e conecto o formulário ou WhatsApp ao atendimento.",
+        "Faço um cadastro de teste, confiro a origem no destino e acompanho quais acessos viram pedidos de visita."
+      ],
+      "demo": [
+        "Prévia da página",
+        "Apartamento no Castelo",
+        "2 quartos · varanda",
+        "Ver planta",
+        "Solicitar visita",
+        "O pedido segue com a identificação do imóvel."
+      ],
+      "questions": [
+        [
+          "Preciso de um site ou de uma landing page?",
+          "Para anunciar um empreendimento com uma ação principal, uma página dedicada costuma bastar. Para explorar uma carteira de imóveis, vale avaliar um site com busca e filtros."
+        ],
+        [
+          "Posso manter meu domínio e meu CRM?",
+          "Primeiro verifico a hospedagem e as opções de integração da ferramenta. Definimos o que manter e como testar o cadastro antes de publicar."
+        ]
+      ],
+      "price": "Quantidade de páginas, busca de imóveis, formulários e integrações orientam a proposta. Traga o material do imóvel e o destino atual dos contatos.",
+      "proof": "Na Inplanta, conectei o formulário do Tally à mesma carteira que recebe os cadastros dos anúncios."
+    },
+    "en": {
+      "headline": "From a property ad to a viewing request.",
+      "lead": "I build websites and campaign pages that show the listing on mobile and send the chosen floor plan and ad source to the CRM.",
+      "situation": "A buyer taps an ad for a two-bedroom home and lands on a generic catalogue. A dedicated page can show that exact floor plan, location, size and next step.",
+      "steps": [
+        "We choose the page goal and gather approved photos, floor plans and property details.",
+        "I design the mobile layout and connect the form or WhatsApp link to your sales process.",
+        "I submit a test enquiry, verify the source at the destination and track which visits become viewing requests."
+      ],
+      "demo": [
+        "Page preview",
+        "Apartment in Castelo",
+        "2 bedrooms · balcony",
+        "View floor plan",
+        "Request a viewing",
+        "The enquiry includes the property ID."
+      ],
+      "questions": [
+        [
+          "Do I need a website or a landing page?",
+          "For one development and one main action, a campaign page is usually enough. For a portfolio of properties, a site with search and filters may be more useful."
+        ],
+        [
+          "Can I keep my domain and CRM?",
+          "I check hosting and integration options first. We agree what to keep and how to test the enquiry before launch."
+        ]
+      ],
+      "price": "The page count, property search, forms and integrations shape the quote. Bring your listing materials and tell me where enquiries go today.",
+      "proof": "For Inplanta I connected the Tally form to the same contact list that receives leads from ads."
+    }
+  },
+  {
+    "id": "creative",
+    "case": "hugo-dias",
+    "client": "Hugo Dias",
+    "pt": {
+      "headline": "Qual detalhe faz o comprador parar?",
+      "lead": "Transformo os diferenciais do imóvel em anúncios, carrosséis e roteiros de vídeo. Cada versão tem uma ideia para testar e uma ação para o comprador.",
+      "situation": "Uma varanda pode chamar a atenção de quem trabalha em casa. O acesso ao bairro pode pesar mais para quem cruza a cidade todos os dias. Testar os dois argumentos ajuda a entender o que traz compradores para a visita.",
+      "steps": [
+        "Seleciono com você os diferenciais que as fotos, o projeto e o material comercial comprovam.",
+        "Escrevo chamadas e roteiros e preparo variações para feed, stories e vídeos curtos.",
+        "Identifico cada peça na campanha e comparo pedidos de informação, contatos qualificados e visitas."
+      ],
+      "demo": [
+        "Teste de anúncios",
+        "A",
+        "A varanda como extensão da sala.",
+        "B",
+        "Como é morar no Castelo?",
+        "Mesmo imóvel, dois motivos para conhecer."
+      ],
+      "questions": [
+        [
+          "Preciso ter fotos profissionais?",
+          "Antes de produzir, reviso o material liberado para uso e indico quais cenas ou ângulos faltam. Se for necessária uma nova captação, combinamos isso no escopo."
+        ],
+        [
+          "Como saber qual peça funciona melhor?",
+          "Mudo um argumento por vez e comparo anúncios com o mesmo objetivo, público e período. Se houver poucas visitas, trato o resultado como um sinal para o próximo teste."
+        ]
+      ],
+      "price": "A quantidade de conceitos, os formatos, as adaptações e a produção audiovisual definem o orçamento. Comece pelo imóvel que você quer destacar.",
+      "proof": "Para Hugo Dias, adaptei os textos de anúncios em Contagem aos pedidos por formulário e às conversas no WhatsApp."
+    },
+    "en": {
+      "headline": "Which detail makes a buyer stop scrolling?",
+      "lead": "I turn a property’s selling points into ads, carousels and video scripts. Each version tests one idea and gives the buyer a clear next step.",
+      "situation": "A balcony may catch the eye of someone working from home. The commute may matter more to someone crossing town every day. Testing both helps reveal what leads to a viewing.",
+      "steps": [
+        "We select features supported by the photos, plans and approved listing materials.",
+        "I write headlines and scripts and prepare variations for feeds, stories and short videos.",
+        "I tag each ad and compare enquiries, qualified leads and attended viewings."
+      ],
+      "demo": [
+        "Ad test",
+        "A",
+        "A balcony that extends the living room.",
+        "B",
+        "What’s it like to live in Castelo?",
+        "One home, two reasons to view it."
+      ],
+      "questions": [
+        [
+          "Do I need professional photos?",
+          "I review materials cleared for use and identify missing angles or scenes. If a new shoot is needed, we agree on the scope."
+        ],
+        [
+          "How do we know which version works better?",
+          "I change one argument at a time and compare ads with the same goal, audience and time period. With very few viewings, I treat the outcome as a clue for the next test."
+        ]
+      ],
+      "price": "The number of concepts, formats, adaptations and video requirements determine the quote. Start with the listing you want to feature.",
+      "proof": "For Hugo Dias I adapted copy for apartments in Contagem to lead forms and WhatsApp conversations."
+    }
+  }
+]

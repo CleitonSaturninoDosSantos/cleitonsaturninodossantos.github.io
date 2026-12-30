@@ -45,6 +45,8 @@
 <link rel="preload" href="assets/circuito.webp?v=5" as="image">
 <link rel="stylesheet" href="assets/site.css?v=5">
 <link rel="stylesheet" href="assets/motion.css?v=5">
+<link rel="stylesheet" href="/assets/menu.css?v=9">
+<script defer src="/assets/menu.js?v=9"></script>
 <script src="assets/motion.js?v=5"></script>
 <script defer src="assets/atmosphere.js?v=5"></script>
 </head>
@@ -68,11 +70,31 @@
 </div>
 <div class="weather" aria-hidden="true"><div class="drift"></div><canvas></canvas></div>
 <header>
- <nav>
-  <a class="brand" href="#home" aria-label="Cleiton Saturnino"><svg viewBox="0 0 424 222" aria-hidden="true" fill="currentColor"><use href="#cs-shape"/></svg></a>
+ <nav aria-label="Navegação principal">
+  <div class="brand-side">
+   <a class="brand" href="#home" aria-label="Cleiton Saturnino"><svg viewBox="0 0 424 222" aria-hidden="true" fill="currentColor"><use href="#cs-shape"/></svg></a>
+   <button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação">
+ <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+  <path class="pause" d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/><path class="play" d="M5 3l12 7-12 7z"/>
+ </svg>
+</button>
+  </div>
   <div id="navlinks"><a href="#home" id="homeLink" aria-current="location">Início</a>
    <a href="#cases" id="projectsLink">Projetos</a>
-   <a id="servicesLink" href="/marketing/">Serviços</a>
+   <a id="servicesLink" href="/marketing/">Marketing</a>
+   <div id="solutions-nav">
+    <a id="solutions-title" href="/marketing/solucoes/">Soluções</a>
+    <button id="solutions-toggle" type="button" aria-expanded="false" aria-controls="solutions-list" aria-label="Menu de soluções" hidden></button>
+    <div id="solutions-list" hidden>
+      <a href="/marketing/solucoes/" data-pt="|Todas as soluções" data-en="|All solutions"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#all"/></svg><span>Todas as soluções</span></a>
+      <a href="/marketing/solucoes/assessoria-de-marketing-digital/" data-pt="assessoria-de-marketing-digital|Marketing" data-en="marketing-advisory|Marketing"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#strategy"/></svg><span>Marketing</span></a>
+      <a href="/marketing/solucoes/midia-paga/" data-pt="midia-paga|Mídia paga" data-en="paid-media|Paid media"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#media"/></svg><span>Mídia paga</span></a>
+      <a href="/marketing/solucoes/crm/" data-pt="crm|CRM" data-en="crm|CRM"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#crm"/></svg><span>CRM</span></a>
+      <a href="/marketing/solucoes/consultoria-de-vendas/" data-pt="consultoria-de-vendas|Vendas com IA" data-en="sales-consulting|Sales with AI"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#sales"/></svg><span>Vendas com IA</span></a>
+      <a href="/marketing/solucoes/paginas/" data-pt="paginas|Páginas" data-en="pages|Pages"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#web"/></svg><span>Páginas</span></a>
+      <a href="/marketing/solucoes/criativos/" data-pt="criativos|Criativos" data-en="ad-creative|Ad creative"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#creative"/></svg><span>Criativos</span></a>
+    </div>
+   </div>
    <a href="#about" id="aboutLink">Sobre</a>
    <a href="#contatos" id="talkLink">Contato</a></div>
   <div class="tools">
@@ -84,11 +106,7 @@
  </nav>
  <div class="progress" aria-hidden="true"></div>
 </header>
-<button id="motion" type="button" aria-label="Pausar animação" title="Pausar animação">
- <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
-  <path class="pause" d="M5 3h3.4v14H5zm6.6 0H15v14h-3.4z"/><path class="play" d="M5 3l12 7-12 7z"/>
- </svg>
-</button>
+
 <main>
 <div class="hero" id="hero">
  <div class="world" aria-hidden="true">
@@ -384,7 +402,7 @@ function render(){
  document.title=en?'Cleiton Saturnino · Cloud Support':'Cleiton Saturnino · Suporte Cloud';
  set('bio','Comecei no suporte N1, investigando chamados. Hoje estudo Análise e Desenvolvimento de Sistemas na UNINTER e exploro como manter aplicações disponíveis quando a demanda aumenta.','I started in IT support, troubleshooting user issues. I study Systems Analysis and Development at UNINTER and explore how applications stay available under load.');
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
- set('servicesLink','Serviços','Services');set('business','Também no site','More from me');set('offerText','Marketing imobiliário, CRM e automação comercial','Real estate marketing, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
+ set('servicesLink','Marketing','Marketing');set('business','Também no site','More from me');set('offerText','Marketing imobiliário, CRM e automação comercial','Real estate marketing, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
  el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');

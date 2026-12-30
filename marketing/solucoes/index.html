@@ -28,8 +28,10 @@
  .brand-side #motion::before {display:none}
  @media(max-width:430px){.tools .language .icon,.tools .consult-link span {display:none}}
 </style>
-<link rel="stylesheet" href="/marketing/consultores.css?v=8">
-<link rel="stylesheet" href="/marketing/solucoes.css?v=6">
+<link rel="stylesheet" href="/assets/menu.css?v=9">
+<script defer src="/assets/menu.js?v=9"></script>
+<link rel="stylesheet" href="/marketing/consultores.css?v=9">
+<link rel="stylesheet" href="/marketing/solucoes.css?v=9">
 <script src="/assets/motion.js?v=5"></script>
 <script defer src="/assets/atmosphere.js?v=5"></script>
 </head>
@@ -62,17 +64,17 @@
     <button id="solutions-toggle" type="button" aria-expanded="false" aria-controls="solutions-list" aria-label="Menu de soluções" hidden></button>
     <div id="solutions-list" hidden>
       <a href="/marketing/solucoes/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#all"/></svg>Todas as soluções</a>
-      <a href="/marketing/solucoes/#assessoria-de-marketing-digital"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#strategy"/></svg>Marketing</a>
-      <a href="/marketing/solucoes/#midia-paga"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#media"/></svg>Mídia paga</a>
-      <a href="/marketing/solucoes/#crm"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#crm"/></svg>CRM</a>
-      <a href="/marketing/solucoes/#consultoria-de-vendas"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#sales"/></svg>Vendas com IA</a>
-      <a href="/marketing/solucoes/#paginas"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#web"/></svg>Páginas</a>
-      <a href="/marketing/solucoes/#criativos"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#creative"/></svg>Criativos</a>
+      <a href="/marketing/solucoes/assessoria-de-marketing-digital/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#strategy"/></svg>Marketing</a>
+      <a href="/marketing/solucoes/midia-paga/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#media"/></svg>Mídia paga</a>
+      <a href="/marketing/solucoes/crm/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#crm"/></svg>CRM</a>
+      <a href="/marketing/solucoes/consultoria-de-vendas/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#sales"/></svg>Vendas com IA</a>
+      <a href="/marketing/solucoes/paginas/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#web"/></svg>Páginas</a>
+      <a href="/marketing/solucoes/criativos/"><svg aria-hidden="true" class="sol-icon" viewBox="0 0 24 24"><use href="/marketing/icones.svg#creative"/></svg>Criativos</a>
     </div>
    </div>
    <a href="/marketing/#simulador">Simulador</a>
    <a href="/marketing/#mercado">Mercado</a>
-   <a href="/marketing/#inplanta">Caso real</a>
+   <a href="/marketing/#clientes">Cases</a>
    <a href="/marketing/#duvidas">Dúvidas</a>
   </div>
   <div class="tools">
@@ -120,7 +122,8 @@
      <summary>Ver exemplo</summary>
      <p>Dois lançamentos recebem o mesmo número de contatos. Se só um gera visitas, verifico o prazo de resposta e a oferta de horários antes de recomendar mais verba.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=assessoria-de-marketing-digital#proposta">Planejar meu marketing</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/assessoria-de-marketing-digital/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=assessoria-de-marketing-digital#proposta">Planejar meu marketing</a></div>
    </article>
    <article id="midia-paga" aria-labelledby="h-media" tabindex="-1">
     <h2 id="h-media">Mídia paga</h2>
@@ -138,7 +141,8 @@
      <summary>Ver exemplo</summary>
      <p>Em um exemplo com R$ 3.000 em anúncios e 12 visitas, cada visita custa R$ 250. Comparo esse valor com o de outra campanha no mesmo período e com o mesmo critério de contagem.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=midia-paga#proposta">Revisar minhas campanhas</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/midia-paga/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=midia-paga#proposta">Revisar minhas campanhas</a></div>
    </article>
    <article id="crm" aria-labelledby="h-crm" tabindex="-1">
     <h2 id="h-crm">CRM e automação</h2>
@@ -156,7 +160,8 @@
      <summary>Ver exemplo</summary>
      <p>Se o mesmo e-mail vier do formulário de um anúncio e da página do imóvel, o fluxo pode atualizar o cadastro, guardar as duas origens e evitar duas abordagens simultâneas.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=crm#proposta">Organizar meu CRM</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/crm/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=crm#proposta">Organizar meu CRM</a></div>
    </article>
    <article id="consultoria-de-vendas" aria-labelledby="h-sales" tabindex="-1">
     <h2 id="h-sales">Consultoria de vendas e atendimento com IA</h2>
@@ -174,7 +179,8 @@
      <summary>Ver exemplo</summary>
      <p>Se alguém perguntar por uma unidade específica, a IA pode registrar a preferência e chamar o corretor para confirmar preço e disponibilidade. A integração depende do seu canal e passa por testes antes do uso.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=consultoria-de-vendas#proposta">Planejar meu atendimento com IA</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/consultoria-de-vendas/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=consultoria-de-vendas#proposta">Planejar meu atendimento com IA</a></div>
    </article>
    <article id="paginas" aria-labelledby="h-web" tabindex="-1">
     <h2 id="h-web">Sites e landing pages</h2>
@@ -192,7 +198,8 @@
      <summary>Ver exemplo</summary>
      <p>Em uma campanha com plantas de dois e três quartos, o comprador pode escolher uma delas antes de falar com você. A opção segue junto com o pedido de visita.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=paginas#proposta">Criar a página do meu imóvel</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/paginas/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=paginas#proposta">Criar a página do meu imóvel</a></div>
    </article>
    <article id="criativos" aria-labelledby="h-creative" tabindex="-1">
     <h2 id="h-creative">Criativos para anúncios</h2>
@@ -210,10 +217,12 @@
      <summary>Ver exemplo</summary>
      <p>Para o mesmo apartamento, uma peça mostra a varanda e a outra destaca o acesso ao bairro. Mantenho público e período comparáveis e acompanho as visitas geradas por cada versão.</p>
     </details>
-    <a class="btn primary" href="/marketing/?solucao=criativos#proposta">Planejar meus criativos</a>
+    <div class="service-links"><a class="read-guide" href="/marketing/solucoes/criativos/">Conhecer o serviço <span aria-hidden="true">↗</span></a>
+     <a class="btn primary" href="/marketing/?solucao=criativos#proposta">Planejar meus criativos</a></div>
    </article>
   </div>
  </div>
+ <div class="wrap cases-link"><a href="/marketing/#clientes">Conheça os clientes e veja os cases <span aria-hidden="true">→</span></a></div>
  <section class="invitation">
   <div class="wrap">
    <div><small>Simulador imobiliário</small>
@@ -225,5 +234,5 @@
  </section>
 </main>
 <footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/">Portfólio</a><a href="/marketing/solucoes/">Soluções</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
-<script defer src="/marketing/navegacao.js?v=8"></script>
+<script defer src="/marketing/navegacao.js?v=9"></script>
 </body></html>
