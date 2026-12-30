@@ -427,8 +427,20 @@ with sync_playwright() as engine:
             page.click('#reset')
             assert '500' in page.inner_text('#m2')
             for idx in range(1, 4):
-                page.click(f'[data-offer="{idx}"]')
-                assert page.input_value('#service') == str(idx)
+                # Each offer navigates to a fragment via native smooth scrolling.
+                # Let the previous trip finish before returning to the next offer.
+                offer = page.locator(f'[data-offer="{idx}"]')
+                offer.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+                offer.click()
+                assert page.input_value('#service') == str(idx), (language, width, idx, page.url)
+                page.wait_for_function('''() => {
+                    if (location.hash !== '#proposta') return false
+                    const rect = document.getElementById('proposta').getBoundingClientRect()
+                    const end = document.documentElement.scrollHeight - innerHeight
+                    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+                    return rect.top < innerHeight && rect.bottom > 0 &&
+                        (Math.abs(rect.top - padding) <= 2 || scrollY >= end - 2)
+                }''', timeout=5000)
                 link = urlparse(page.locator('#whats').get_attribute('href'))
                 assert link.netloc == 'wa.me' and link.path == '/5531920077792'
                 assert parse_qs(link.query)['text'] == [page.inner_text('#message')]
