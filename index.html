@@ -45,10 +45,23 @@
 <link rel="preload" href="assets/cleiton.webp" as="image">
 <link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="stylesheet" href="assets/motion.css?v=12">
-<link rel="stylesheet" href="/assets/menu.css?v=12">
+<link rel="stylesheet" href="/assets/menu.css?v=13">
 <script src="assets/motion.js?v=12"></script>
 <script defer src="assets/atmosphere.js?v=12"></script>
 <link rel="stylesheet" href="/assets/azul.css?v=14">
+<style>
+ /* Keep the repository directory readable even if the interactive script fails. */
+ html:not([data-cases-ready]) #choices,
+ html:not([data-cases-ready]) #case-interactive,
+ html:not([data-cases-ready]) #fault {display:none}
+ html[data-cases-ready] #case-fallback {display:none}
+ #case-fallback {margin-block:2rem 3rem}
+ .project-index {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;padding:0;list-style:none;margin:1.5rem 0}
+ .project-index li {min-width:0;border:1px solid var(--hair);padding:clamp(1rem,2.5vw,2rem);border-radius:18px;background:#061923}
+ .project-index h3 {font-size:clamp(1.2rem,2vw,1.6rem)}
+ .project-index p {margin:1rem 0}
+ .project-index a,#case-fallback details a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+ </style>
 </head>
 <body id="home">
 <a class="skip" href="#conteudo" id="jumpMain">Ir ao conteúdo</a>
@@ -199,14 +212,25 @@
  <use href="#circuit" class="path-light" stroke="#96e7f8" stroke-width="3" stroke-dasharray="21 79"/>
  <use href="#circuit" class="path-dot" stroke="#96e7f8" stroke-width="7" stroke-dasharray=".1 99.9"/>
  </svg>
-  <small id="summary"></small><h2 id="heading">Projetos em ação</h2></div>
- <div id="choices">
+  <small id="summary">5 projetos · estudos de caso e repositórios</small><h2 id="heading">Projetos em ação</h2></div>
+ <section id="case-fallback" aria-label="Projetos e repositórios">
+ <p>Veja o contexto, minha contribuição e o repositório de cada projeto. Os cenários interativos estão disponíveis quando o JavaScript é habilitado.</p>
+ <ol class="project-index">
+  <li id="aws"><h3>01 · AWS Cloud Labs</h3><p>Configurei redes em duas zonas, instâncias EC2 em sub-redes privadas, balanceamento e Auto Scaling. Nos laboratórios, investiguei falhas de conectividade e inicialização.</p><a href="https://github.com/CleitonSaturninoDosSantos/aws-cloud-labs">Ver laboratórios no GitHub ↗</a></li>
+  <li id="kadmus"><h3>02 · TCC AWS: Portal de matrículas</h3><p>Analisei o impacto da indisponibilidade na jornada do aluno e participei, com a equipe Kadmus, de uma proposta de arquitetura em duas zonas com capacidade ajustável. Trata-se de uma proposta, não de métricas de produção.</p><a href="https://github.com/CleitonSaturninoDosSantos/aws-enrollment-platform">Ver TCC no GitHub ↗</a></li>
+  <li id="crm"><h3>03 · CRM de Carreira</h3><p>Estruturei um fluxo com Airtable, Google Sheets, Outlook e IA para classificar vagas, evitar duplicidades e acompanhar o estado real das candidaturas.</p><a href="https://github.com/CleitonSaturninoDosSantos/career-crm-automation">Ver CRM de Carreira no GitHub ↗</a></li>
+  <li id="inplanta"><h3>04 · INPLANTA AI SDR</h3><p>Mapeei os caminhos de captação por formulários nativos e Tally, conectei as entradas à base de leads e configurei avisos à equipe comercial. Documentei a proposta de atendimento e passagem ao corretor.</p><a href="https://github.com/CleitonSaturninoDosSantos/inplanta-ai-sdr">Ver automação no GitHub ↗</a></li>
+  <li id="saas"><h3>05 · CRM Kadmus</h3><p>Desenhei uma arquitetura SaaS multi-tenant para manter separadas as carteiras de diferentes equipes comerciais e defini os testes de isolamento que eu faria.</p><a href="https://github.com/CleitonSaturninoDosSantos/kadmus-crm-saas">Ver arquitetura no GitHub ↗</a></li>
+ </ol>
+ <details lang="en"><summary>Project summaries in English</summary><p>Cloud networking and troubleshooting labs; a team AWS enrollment architecture proposal; a career CRM with deduplication; real estate lead routing; and a multi-tenant CRM design. The repository links above remain available without scripts.</p><p><a href="/marketing/en/">English commercial website ↗</a></p></details>
+</section>
+<div id="choices">
  <button data-key="aws">01 · AWS</button>
  <button data-key="kadmus">02 · AWS TCC</button>
  <button data-key="crm">03 · CRM de Carreira</button>
  <button data-key="inplanta">04 · INPLANTA AI SDR</button>
  <button data-key="saas">05 · CRM Kadmus</button></div>
-<article aria-live="polite">
+<article id="case-interactive" aria-live="polite">
 <div><small id="type"></small><h3 id="question"></h3><p id="work"></p><p id="note"></p><strong id="label"></strong><p id="next"></p><a class="btn" id="repository"></a></div>
 <div id="lab">
  <div class="lab-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -216,16 +240,16 @@
 </div></article></section>
 
 <aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
-<section id="about"><div class="grid wrap"><div><small id="aboutLabel"></small><h2 id="introTitle"></h2><p id="pitch"></p><p id="bio"></p><p id="studies"></p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
-<figure><div class="row"><small id="sim"></small><button id="fault"></button></div>
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel">Sobre mim / Bahia, Brasil</small><h2 id="introTitle">De Pedra Azul à nuvem</h2><p id="pitch">Minha história começa em Pedra Azul, Minas Gerais. Vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.</p><p id="bio">Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.</p><p id="studies">Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.</p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
+<figure><div class="row"><small id="sim">Simulação</small><button id="fault" type="button">Simular falha em B</button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
 <path d="M200 0V28M200 70V102H99V143 M200 102H301V143" class="base-line"/>
 <path d="M200 0V28M200 70V102H99V143" class="packet"/><path id="branch" class="packet" d="M200 102H301V143"/>
 <rect x="75" y="28" width="250" height="42" rx="9"/><text x="200" y="54">Application Load Balancer</text>
 <rect x="15" y="143" width="168" height="46" rx="9"/><text x="99" y="171">EC2 · AZ A ✓</text>
 <g id="b"><rect x="217" y="143" width="168" height="46" rx="9"/><text id="state" x="301" y="171">EC2 · AZ B ✓</text></g></svg>
-<figcaption aria-live="polite" id="caption"></figcaption></figure></div></section>
-<section class="wrap" id="code"><small>GitHub</small><h2 id="recent"></h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub</a></p></section></main>
+<figcaption aria-live="polite" id="caption">Duas instâncias saudáveis em zonas distintas recebem tráfego. Se uma falhar, o balanceador encaminha novas requisições aos destinos saudáveis.</figcaption></figure></div></section>
+<section class="wrap" id="code"><small>GitHub</small><h2 id="recent">Repositórios recentes</h2><p id="repos"><a href="https://github.com/CleitonSaturninoDosSantos?tab=repositories">GitHub</a></p></section></main>
 <footer id="contatos" aria-labelledby="talk">
 <div class="wrap">
 <small>Cleiton Saturnino dos Santos</small>
@@ -485,6 +509,7 @@ window.onpopstate=()=>{
  render();
 };
 render();
+document.documentElement.toggleAttribute('data-cases-ready',true);
 if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView({behavior:'instant'});
 if(location.protocol==="https:") fetch('https://api.github.com/users/CleitonSaturninoDosSantos/repos?sort=pushed&per_page=6').then(r=>r.ok?r.json():[]).then(list=>{
  const links=list.filter(x=>!x.private&&!x.fork&&/^[a-zA-Z0-9_.-]+$/.test(x.name)).slice(0,3).map(x=>{let a=document.createElement('a');a.href='https://github.com/CleitonSaturninoDosSantos/'+x.name;a.textContent=x.name;a.style.overflowWrap='anywhere';return a});

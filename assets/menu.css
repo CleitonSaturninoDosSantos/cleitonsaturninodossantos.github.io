@@ -159,3 +159,14 @@ header nav[aria-label] #navlinks>a:is(:hover,:focus-visible,[aria-current]),
 @media(max-width:385px) {
   [data-portfolio] .tools a[aria-label="GitHub"] {display:none}
 }
+
+/* Static links remain usable when scripting is disabled. */
+@media (scripting: none) {
+  #motion, #menu, [data-portfolio] #lang {display:none!important}
+  @media (max-width:780px) {
+    header {position:relative;inset:auto;pointer-events:auto;padding-block:12px}
+    header nav {flex-wrap:wrap;justify-content:space-between}
+    header #navlinks {display:flex;position:static;flex:1 0 100%;order:3;flex-direction:row;flex-wrap:wrap;max-height:none;overflow:visible;padding:4px;border-radius:16px}
+    header #navlinks>a,header #navlinks #solutions-title {font-size:.85rem;padding:6px 9px;min-height:44px}
+  }
+}

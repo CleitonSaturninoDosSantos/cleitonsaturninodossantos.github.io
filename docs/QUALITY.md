@@ -11,6 +11,8 @@
 - Public repository discovery: the home page optionally reads the public GitHub repositories API over HTTPS. The page retains its direct GitHub link when the API is unavailable.
 - Test harness: test.cjs validates application logic with mocked data; check.py runs browser checks with Playwright.
 
+The Portuguese base HTML includes the career story and five direct repository links, including fragment destinations. The interactive layer replaces the directory only after successful initialization. With scripting disabled, desktop and mobile navigation stay accessible, the commercial pages display a fixed example rather than editable controls, and direct contact remains usable. The English interactive portfolio still uses the query parameter; an English summary is available in the fallback.
+
 The interactive case studies use synthetic data. They do not provision AWS resources, submit job applications, send WhatsApp messages or connect to private CRM records.
 
 ## Visual assets and rendering
@@ -42,7 +44,7 @@ Navigation between the portfolio, marketing pages and service guides uses a 2.4 
 | Gate | What it checks | What it does not prove |
 | --- | --- | --- |
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
-| Playwright | Full flows at 360 and 1366 px, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
+| Playwright | Script-disabled checks at 320 and 1366 px; full flows at 360 and 1366 px, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
 | Responsive cover | Six additional viewports from 320 to 1920 px on all three pages, lighting, title placement, menu, pointer response, renderer selection and a frame comparison with WebGL disabled. | Device-specific frame rates, mobile hardware behavior or visual parity across GPUs. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
