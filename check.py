@@ -305,7 +305,7 @@ def check_funnel(browser):
         def counts():
             return [int(n.replace(',', '').replace('.', '')) for n in panel.locator('dd').all_text_contents()]
         total = counts()
-        assert total == [13000, 3040, 854, 140], total
+        assert total == [12000, 2807, 789, 130], total
         canvas = panel.locator('canvas')
         image = lambda: canvas.evaluate('el => el.toDataURL()')
         still = image()
@@ -313,6 +313,8 @@ def check_funnel(browser):
         assert len(still) > 5000 and still == image()
         fields = page.locator('#simulador input')
         read_fields = lambda: fields.evaluate_all('els => els.map(e => e.valueAsNumber)')
+        title_total = '12,000' if '/en/' in path else '12.000'
+        assert title_total in panel.locator('.flow-title').inner_text()
         for kind, keys in [('filter', ['meta','google','tt','site']),
                            ('source', ['ig','wa','fb','search','yt','display','tt','site'])]:
             breakdown = []
@@ -320,31 +322,37 @@ def check_funnel(browser):
                 button = panel.locator(f'[data-{kind}="{key}"]')
                 button.click()
                 assert button.get_attribute('aria-pressed') == 'true'
+                assert title_total in panel.locator('.flow-title').inner_text()
                 row = counts()
                 assert row == sorted(row, reverse=True) and row[-1] > 0
                 breakdown.append(row)
             assert list(map(sum, zip(*breakdown))) == total
-        assert counts() == [1000, 300, 90, 14]
+        assert len(set(row[0] for row in breakdown)) > 1
+        assert counts() == [923, 277, 83, 13]
         assert panel.locator('[data-filter=site]').get_attribute('aria-pressed') == 'true'
         assert panel.locator('[data-source]:not([data-muted])').count() == 1
         assert panel.locator('[data-source=site]').evaluate('b => b.offsetWidth >= 24')
         assert read_fields() == [3000,150,30,18,6]
         panel.locator('.flow-apply').click()
-        assert read_fields() == [0,1000,300,90,14]
+        assert read_fields() == [0,923,277,83,13]
         assert ('Website' if '/en/' in path else 'Site') in page.inner_text('#flow-origin')
-        assert page.inner_text('#m3') in ('1,4%', '1.4%')
+        assert page.inner_text('#m3') in ('1,41%', '1.41%')
         assert '0,00' in page.inner_text('#m0') or '0.00' in page.inner_text('#m0')
         page.click('#reset')
         panel.locator('[data-filter=all]').click()
         assert counts() == total
+        panel.locator('.flow-apply').click()
+        assert read_fields() == [210460, *total]
+        page.click('#reset')
+        assert counts() == total
         panel.locator('[data-source=wa]').press('Enter')
-        assert counts() == [2400,720,216,36] and still != image()
+        assert counts() == [2215,665,199,33] and still != image()
         assert read_fields() == [3000,150,30,18,6]
         panel.locator('.flow-apply').click()
         assert page.url.endswith('#simulador')
-        assert read_fields() == [43200,2400,720,216,36]
+        assert read_fields() == [39870,2215,665,199,33]
         assert 'WhatsApp' in page.inner_text('#flow-origin')
-        assert page.inner_text('#m3') in ('1,5%', '1.5%')
+        assert page.inner_text('#m3') in ('1,49%', '1.49%')
         fields.nth(4).fill('0')
         assert page.locator('#flow-origin').is_hidden() and page.inner_text('#m3') == '0%'
         page.click('#reset')
