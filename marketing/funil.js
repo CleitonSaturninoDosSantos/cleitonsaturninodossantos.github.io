@@ -1,7 +1,9 @@
 // Illustrative, mutually exclusive paths. A click to WhatsApp counts only in wa.
 // Columns match the calculator: BRL, leads, qualified buyers, viewings, sales.
 (() => {
-  const scenarios = {
+  const totalLeads = 12000
+  // These reference volumes set relative weights and per-lead costs and rates.
+  const baseline = {
     ig:      [64000, 3200, 640, 160, 24],
     wa:      [43200, 2400, 720, 216, 36],
     fb:      [25600, 1600, 320,  80, 12],
@@ -12,12 +14,27 @@
     // Only direct and organic enquiries. Paid clicks stay with their ad channel.
     site:    [    0, 1000, 300,  90, 14]
   }
+  // Largest remainders keep the total exact even when channels change.
+  function distribute(rows, total) {
+    const weight = Object.values(rows).reduce((sum, row) => sum + row[1], 0)
+    const shares = Object.entries(rows).map(([key, row]) => ({
+      key, row, leads: Math.floor(row[1] * total / weight), remainder: row[1] * total % weight
+    }))
+    const extra = total - shares.reduce((sum, share) => sum + share.leads, 0)
+    shares.slice().sort((a,b) => b.remainder - a.remainder).slice(0,extra)
+      .forEach(share => share.leads++)
+    return Object.fromEntries(shares.map(({key,row,leads}) => [
+      key, row.map(value => Math.round(value * leads / row[1]))
+    ]))
+  }
+  const scenarios = distribute(baseline, totalLeads)
   const platforms = {all:Object.keys(scenarios), meta:['ig','wa','fb'], google:['search','yt','display'], tt:['tt'], site:['site']}
-  const totalLeads = Object.values(scenarios).reduce((sum, row) => sum + row[1], 0)
   const panel = document.getElementById('funil')
   const en = document.documentElement.lang === 'en'
   const locale = en ? 'en-US' : 'pt-BR'
   const number = new Intl.NumberFormat(locale)
+  panel.querySelector('.flow-title span').textContent =
+    '· ' + number.format(totalLeads) + (en ? ' simulated leads' : ' leads simulados')
   const percent = new Intl.NumberFormat(locale, {style:'percent',maximumFractionDigits:2})
   const groups = [...panel.querySelectorAll('[data-filter]')]
   const sources = [...panel.querySelectorAll('[data-source]')]
