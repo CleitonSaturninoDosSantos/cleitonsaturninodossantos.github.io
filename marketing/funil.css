@@ -1,26 +1,30 @@
-/* Keep the illustration and the buyer counts in the same coordinate system. */
-#top .front {
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  align-items:center;gap:2%;padding-block:calc(var(--bar) + 25px) clamp(110px,14svh,182px)
+/* The calculator, funnel and report all inherit the site's .results panel. */
+#simulador {--panel-gap:clamp(20px,2.2vw,36px)}
+#simulador .calculator-pair {
+  align-items:stretch;gap:var(--panel-gap);margin-top:clamp(26px,3vw,48px)
 }
-#funil {
-  width:min(100%,640px);justify-self:end;container-type:inline-size;
-  border:1px solid #b1f1ff4f;border-radius:26px;
-  background:radial-gradient(ellipse at 35% 54%,#155974a6,transparent 59%),
-    linear-gradient(152deg,#092838f7,#051722ee 70%,#092532f5);
-  box-shadow:inset 0 1px 1px #caf5ff24,0 20px 85px #0005;
-  padding:clamp(12px,1.4vw,22px) clamp(12px,1.7vw,28px) 5px;
-  color:#f4fbff;font-variant-numeric:tabular-nums
+.calculator-pair .results,.calculator-report {min-width:0}
+.calculator-pair .results:not([hidden]) {display:flex;flex-direction:column}
+.calculator-fields .fields {margin-block:24px 16px;row-gap:clamp(16px,1.6vw,28px)}
+.calculator-fields .calc-options {margin-top:auto}
+.calculator-fields .hint {margin-top:12px}
+.calculator-fields label {min-width:0}
+.calculator-report {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:clamp(32px,5vw,80px);margin-top:var(--panel-gap)
 }
-.flow-title,.flow-summary,.flow-apply {display:flex;align-items:center;justify-content:space-between;gap:6px}
-.flow-title strong {font-size:clamp(.97rem,4cqw,1.4rem);letter-spacing:-.035em}
-.flow-title span {color:#a9e9ff;letter-spacing:.1em;text-transform:uppercase;font-size:clamp(.63rem,2.3cqw,.76rem);font-weight:bold}
-.flow-filters,.flow-sources {display:grid;text-align:center;margin-top:10px}
-.flow-filters {grid-template-columns:.8fr 1fr 1.16fr 1fr;background:#03111ca1;border-radius:12px;padding:3px}
-.flow-filters button {border-radius:9px;font-size:clamp(.74rem,2.9cqw,.92rem);font-weight:bold;min-height:38px;line-height:1.18}
+.calculator-report .metric:first-child {padding-top:0}
+.calculator-report .metric:last-child {padding-bottom:0;border-bottom:0}
+.calculator-report .bars>div {grid-template-columns:8.3em minmax(0,1fr) minmax(5ch,auto)}
+#funil {container-type:inline-size;font-variant-numeric:tabular-nums}
+.flow-title span {color:var(--ice)}
+.flow-summary {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.flow-filters,.flow-sources {display:grid;text-align:center}
+.flow-filters {grid-template-columns:.8fr 1fr 1.16fr 1fr;background:#05141c;border:1px solid #84d0e58c;border-radius:9px;padding:4px}
+.flow-filters button {border-radius:6px;font-size:clamp(.74rem,2.9cqw,.935rem);font-weight:bold;min-height:44px;line-height:1.18}
 .flow-filters button:hover {background:#ffffff1f}
-.flow-filters button[aria-pressed=true] {background:#b9f0ff;color:#05202f}
-.flow-sources {grid-template-columns:repeat(7,minmax(0,1fr))}
+.flow-filters button[aria-pressed=true] {background:var(--accent);color:var(--night)}
+.flow-sources {margin-top:16px;grid-template-columns:repeat(7,minmax(0,1fr))}
 .flow-sources button {position:relative;min-height:42px;display:grid;place-items:center;gap:4px}
 .flow-sources svg {width:clamp(30px,7.8cqw,41px);padding:6px;color:var(--tone);background:#061825;
   border-radius:50%;border:1px solid currentColor;box-shadow:0 0 15px color-mix(in srgb,currentColor 24%,transparent)}
@@ -34,15 +38,13 @@
 .flow-art dl div:nth-child(1) {top:30%}
 .flow-art dl div:nth-child(2) {top:50%}
 .flow-art dl div:nth-child(3) {top:70%}
-.flow-art dl div:nth-child(4) {top:88%;color:#93fbe1}
-.flow-art dt {font-size:clamp(.75rem,2.9cqw,.98rem);color:#c6e3ef}
+.flow-art dl div:nth-child(4) {top:88%;color:var(--accent)}
+.flow-art dt {font-size:clamp(.75rem,2.9cqw,.98rem);color:var(--ice)}
 .flow-art dd {margin:0;font-size:clamp(1.28rem,5.4cqw,1.95rem);font-weight:700;letter-spacing:-.03em}
 .flow-summary {flex-wrap:wrap;border-block:1px solid var(--hair);padding-block:10px;font-size:clamp(.8rem,3cqw,1rem)}
-.flow-summary b {color:#abf6ff}
-.flow-apply {min-height:46px;color:#b0efff;font-weight:bold;font-size:clamp(.8rem,3.1cqw,1rem)}
-.flow-apply span {font-size:1.4rem}
-.flow-apply:hover {color:white;text-decoration:underline}
-#flow-origin {margin-top:18px;color:var(--accent);font-weight:bold}
+.flow-summary b {color:var(--accent)}
+#funil .calc-options {margin-top:auto;padding-top:8px}
+#flow-origin {margin-top:14px;color:var(--accent);font-weight:bold}
 @container (max-width:450px) {
   .flow-sources span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
@@ -52,11 +54,14 @@
   .flow-art dt {font-size:.69rem}
   .flow-summary {font-size:.75rem}
 }
-@media(max-width:900px) {
-  #top .front {grid-template-columns:100%;gap:32px;padding-bottom:104px}
-  #funil {justify-self:center}
-  #top .lead {max-width:34rem}
-  #top .world {opacity:.52}
+@media(max-width:930px) {
+  .calculator-report {grid-template-columns:minmax(0,1fr);gap:24px}
+  .flow-apply span {transform:rotate(90deg)}
+}
+@media(max-width:540px) {
+  .calculator-fields input {padding-inline:9px}
+  .calculator-report .bars>div {grid-template-columns:8.25em minmax(0,1fr) minmax(3ch,auto)}
+  #funil .calc-options {font-size:.9rem}
 }
 @media(prefers-reduced-motion:no-preference) {
   html:not([data-still]) #funil :is(button,svg) {transition:color .35s,background-color .35s,transform .45s var(--ease)}

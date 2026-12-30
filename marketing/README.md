@@ -11,6 +11,8 @@ Publiquei as versões em português e inglês no GitHub Pages. Usei HTML e CSS p
 
 ## Como comparar os canais de aquisição
 
+Deixei o funil ao lado dos campos da calculadora. Em telas estreitas, ele aparece logo abaixo dos campos. Os custos e a conversão da campanha ficam no painel de resultados.
+
 No [funil multicanal](https://cleitonsaturninodossantos.github.io/marketing/#funil), criei uma simulação com 12 mil contatos. Selecione uma plataforma ou um ícone para comparar o volume de leads, a qualificação, as visitas realizadas e as vendas. Calculo a conversão dividindo as vendas pelos contatos da seleção.
 
 Separei as entradas do Meta Ads em Instagram, Facebook e anúncios que levam ao WhatsApp. Quem veio por um desses anúncios de mensagem entra apenas em WhatsApp. No Google Ads, separei Search, YouTube e Display. O TikTok Ads completa as sete origens. Os [valores do exemplo](funil.js) são fictícios e cada pessoa entra em uma única origem. A densidade das partículas ilustra o volume relativo.

@@ -290,8 +290,17 @@ def check_funnel(browser):
         panel.scroll_into_view_if_needed()
         assert panel.evaluate("""box => {
             const r = box.getBoundingClientRect()
-            return r.left >= 0 && r.right <= innerWidth && box.scrollWidth <= box.clientWidth + 1
-                && r.bottom < document.querySelector('.hero-base').getBoundingClientRect().top
+            const fields = document.querySelector('#simulador .calculator-fields')
+            const left = fields.getBoundingClientRect()
+            const report = document.querySelector('.calculator-report').getBoundingClientRect()
+            const aligned = innerWidth > 930
+                ? left.right < r.left && Math.abs(left.top-r.top)<1 && Math.abs(left.height-r.height)<1
+                : left.bottom < r.top && Math.abs(left.left-r.left)<1
+            const shared = ['backgroundImage','padding','borderRadius','borderColor'].every(
+                prop => getComputedStyle(box)[prop] === getComputedStyle(fields)[prop])
+            return box.closest('#simulador') && aligned && shared && report.top > r.bottom
+                && r.left >= 0 && r.right <= innerWidth && box.scrollWidth <= box.clientWidth + 1
+                && document.documentElement.scrollWidth <= innerWidth
         }""")
         def counts():
             return [int(n.replace(',', '').replace('.', '')) for n in panel.locator('dd').all_text_contents()]
