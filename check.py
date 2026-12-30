@@ -277,6 +277,40 @@ def responsive_scene(browser):
         page.close()
 
 
+def check_client_lanes(browser):
+    handles = ['inplanta.imoveis', 'imobiliaria_sales', 'brunopaiva_consultor', 'hugodiasls',
+               'a.inacio.a', 'cristianeoliveira.imoveis']
+    for route, width in [('/marketing/', 1366), ('/marketing/en/', 360)]:
+        page = browser.new_page(viewport={'width':width, 'height':850}, reduced_motion='no-preference')
+        page.route('**/*', serve)
+        page.goto(ORIGIN + route + '#clientes')
+        page.evaluate("document.fonts.ready")
+        page.mouse.move(1, 1)
+        page.wait_for_function("""() => document.querySelectorAll('.client-lane:not(.offscreen)[data-loop]').length === 2
+            && Array.from(document.querySelectorAll('.client-lane ul')).every(ul=>
+                getComputedStyle(ul).animationName === 'ticker' && getComputedStyle(ul).animationPlayState === 'running')""", timeout=7000)
+        lanes = page.locator('.client-lane > ul:first-child')
+        assert lanes.evaluate_all("uls=>uls.map(u=>u.children.length)") == [7,4]
+        assert lanes.evaluate_all("uls=>uls.every(u=>u.offsetWidth===u.nextElementSibling.offsetWidth)")
+        assert page.locator('.client-lane ul[aria-hidden] a[tabindex="-1"]').count() == 11
+        for handle in handles:
+            link = page.locator(f'.client-lane > ul:first-child a[href="https://www.instagram.com/{handle}/"]')
+            assert link.locator('.client-copy > span').count() == 2
+        assert 'Bruno Paiva' in lanes.last.inner_text()
+        assert 'Xangri-Lá • Atlântida • Capão • RS' in lanes.last.inner_text()
+        assert 'Vitória da Conquista • BA' in lanes.first.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('#motion').click()
+        assert lanes.evaluate_all("uls=>uls.every(u=>getComputedStyle(u).animationName==='none')")
+        assert page.locator('.client-lane ul[aria-hidden]:visible').count() == 0
+        page.locator('#motion').click()
+        page.emulate_media(reduced_motion='reduce')
+        assert lanes.evaluate_all("uls=>uls.every(u=>getComputedStyle(u).animationName==='none')")
+        assert page.locator('.client-lane ul[aria-hidden]:visible').count() == 0
+        page.close()
+    print('OK: client rows, Instagram links, locations, ticker, pause and reduced motion')
+
+
 def check_funnel(browser):
     for path, width in [('/marketing/', 320), ('/marketing/en/', 1366)]:
         page = browser.new_page(viewport={'width': width, 'height': 800}, reduced_motion='reduce')
@@ -587,6 +621,7 @@ with sync_playwright() as engine:
         assert page.locator('[data-key=aws]').get_attribute('aria-pressed') == 'true'
         page.close()
     print('OK: Portrait, education, credentials and links to AWS cases')
+    check_client_lanes(browser)
     check_funnel(browser)
     check_portfolio_menu(browser)
     responsive_scene(browser)

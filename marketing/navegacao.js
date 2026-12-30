@@ -6,9 +6,29 @@
   const alternate = new URL(lang.href)
   const service = byId('service')
   if (service) {
-    // The brand is served by Inplanta. Keep the initials for offline visitors.
-    const seal = document.querySelector('.inplanta-symbol img')
-    if (seal) {
+    // Repeat the same track for the seamless ticker, with a single set of tab stops.
+    // Keyboard focus, pause and reduced motion restore the native scrollable list.
+    const lanes = document.querySelectorAll('.client-lane')
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('offscreen', !entry.isIntersecting)
+    }) : null
+    for (const lane of lanes) {
+      const original = lane.querySelector('ul')
+      const copy = original.cloneNode(true)
+      copy.setAttribute('aria-hidden', 'true')
+      copy.querySelectorAll('a').forEach(link => {link.tabIndex = -1})
+      lane.append(copy)
+      lane.dataset.loop = ''
+      observer?.observe(lane)
+      original.addEventListener('focusin', event => {
+        if (event.target.matches(':focus-visible')) {
+          event.target.scrollIntoView({inline:'nearest', block:'nearest', behavior:'instant'})
+        }
+      })
+    }
+
+    // Keep the initials visible on both tracks if the remote emblem is unavailable.
+    for (const seal of document.querySelectorAll('.inplanta-symbol img')) {
       const reveal = () => { if (seal.naturalWidth) seal.classList.add('loaded') }
       seal.addEventListener('load',reveal,{once:true})
       if (seal.complete) reveal()

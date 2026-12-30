@@ -50,6 +50,10 @@ Os textos dos guias estão em [services.json](../scripts/services.json). Reaprov
 
 Na seção [Clientes e cases](https://cleitonsaturninodossantos.github.io/marketing/#clientes) mostro como identifiquei o problema de cada cliente e o que entreguei. Para a Inplanta, integrei dois fluxos de captação. Para a Riva, padronizei os registros no CRM e criei painéis. Para Hugo Dias, adaptei as chamadas dos anúncios ao destino de cada clique. Mantenho os indicadores de mercado em uma seção própria. A lista identifica clientes atendidos. Não atribuo citações a essas marcas.
 
+Organizei as marcas em duas faixas horizontais. Na primeira, mostro as sete empresas. Na segunda, apresento Bruno Paiva, Hugo Dias, Adenilson Azevedo e Cristiane Oliveira. Os onze links abrem os perfis do Instagram em outra aba. Os três atalhos abaixo levam aos cases nesta página.
+
+As faixas se movem em sentidos opostos e param ao passar o mouse. Com o teclado, a pausa do menu ou a preferência por movimento reduzido, é possível percorrer as faixas manualmente. A repetição visual fica fora da navegação por teclado e da leitura por tecnologias assistivas.
+
 As assinaturas visuais foram consultadas em 30/12/2026. Uso os arquivos de [Riva](https://www.scribd.com/document/837619651/Riva-Incorporadora-Horizontal), [Direcional](https://www.linkedin.com/posts/direcional-engenharia_nasce-uma-nova-marca-direcional-activity-6768655521986727936-6dmV), [VIC](https://vicengenharia.vagas.solides.com.br/), [My Broker](https://www.mybroker.com.br/) e [MRV](https://seeklogo.com/free-vector-logos/mrv). O emblema da [Inplanta](https://www.inplantaimoveis.com.br/) vem do site da imobiliária, sem enviar o endereço da página de origem. Se a imagem não carregar, mantenho as iniciais. Os demais monogramas são identificadores tipográficos do próprio site.
 
 ## Como faço a conta
