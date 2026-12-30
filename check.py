@@ -481,7 +481,7 @@ with sync_playwright() as engine:
                              ('/marketing/en/', 'Illustrative example')):
             page.goto(ORIGIN + route)
             assert page.locator('#navlinks').is_visible()
-            assert page.locator('#reportLabel').inner_text() == label
+            assert page.locator('#reportLabel').text_content().strip() == label
             assert '166' in page.locator('#m4').inner_text()
             assert page.locator('#m3').inner_text() == '4%'
             assert not page.locator('#simulador input').first.is_visible()
