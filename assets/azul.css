@@ -10,7 +10,6 @@ body {background:radial-gradient(ellipse at 88% 14%,#16435466,transparent 44%),#
 #hero .world img {opacity:.13;mix-blend-mode:screen;mask-image:linear-gradient(transparent 0%,#000 12% 82%,transparent 100%),radial-gradient(ellipse 22% 46% at 74% 34%,transparent 28%,#000 90%);mask-composite:intersect}
 .scrolled header nav::before {background:linear-gradient(#041421f5 14%,#041421db 55%,transparent)}
 #formacao {scroll-margin-top:0}
-.proof small {margin:0 0 4px}
 
 @media(min-width:781px) and (max-aspect-ratio:5/4) {
  #hero .portrait {height:72%;bottom:10%;width:58%}
@@ -60,7 +59,7 @@ body {background:radial-gradient(ellipse at 88% 14%,#16435466,transparent 44%),#
 .preview {align-self:center;height:clamp(154px,14vw,255px);margin-bottom:30px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 8px 18px #0004)}
 .preview img {height:100%;width:100%;object-fit:contain;display:block}
 .proof small,.degree small {font-size:.77rem;letter-spacing:.095em}
-#formacao h3 {font-size:clamp(1.32rem,1.78vw,2.12rem);line-height:1.12;margin:.38em 0 .65em;letter-spacing:-.04em}
+#formacao .degree h3 {font-size:clamp(1.32rem,1.78vw,2.12rem);line-height:1.12;margin:.38em 0 .65em;letter-spacing:-.04em}
 #formacao p,#about p {color:#cee0e8;font-size:clamp(1rem,1.13vw,1.24rem);line-height:1.62}
 .proof p {margin-bottom:1.5rem}
 .proof>a:not(.preview),.files,.story-link {margin-top:auto;color:var(--signal);font-weight:bold;font-size:.95rem}
@@ -75,11 +74,9 @@ body {background:radial-gradient(ellipse at 88% 14%,#16435466,transparent 44%),#
 .proof .files a:first-child {background:var(--signal);color:var(--night)}
 .proof .files a:hover,.proof .files a:focus-visible {background:white;color:var(--night)}
 .proof>a[data-project] {margin-top:12px;min-height:38px;display:inline-flex;align-items:center;gap:.4em}
-.proof time {
- display:inline-block;font-size:.62em;line-height:1.2;letter-spacing:.04em;
- color:var(--signal);vertical-align:middle;padding:.16em .44em;
- border:1px solid var(--hair);border-radius:.4em;margin-left:.2em;
-}
+#formacao .proof h3 {margin:0 0 1rem;line-height:1.5;text-wrap:balance}
+.proof h3 small {margin:0;color:var(--accent);text-transform:uppercase;font-weight:700}
+.proof time {white-space:nowrap}
 .preview.badge {width:clamp(154px,14vw,255px)}
 @media(max-width:960px){.preview.badge {width:auto}}
 .document code {font-size:.78rem;margin-top:.95rem;letter-spacing:.13em;color:#bfdae7}
