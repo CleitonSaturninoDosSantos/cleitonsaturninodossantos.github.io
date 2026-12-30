@@ -466,7 +466,18 @@ with sync_playwright() as engine:
             return show.right + 4 <= down.left && show.bottom <= rect('#hero').bottom
         }'''), width
         assert 'UNINTER' in page.inner_text('.degree')
-        assert page.locator('.proof h3 time').all_text_contents() == ['2026'] * 3
+        labels = page.locator('.proof h3 small')
+        assert labels.all_text_contents() == [
+            'AWS Certified Cloud Practitioner · 2026',
+            'AWS re/Start Graduate · 2026',
+            'AWS re/Start, IA e No Code · 300 h · 2026',
+        ]
+        assert labels.evaluate_all('''items => items.every(label => {
+            const year = getComputedStyle(label.querySelector('time'))
+            const style = getComputedStyle(label)
+            return style.textTransform === 'uppercase' && year.borderTopWidth === '0px'
+                && year.fontSize === style.fontSize && year.color === style.color
+        })''')
         for idx, badge_id in enumerate(('87ddc77c-ed7f-4650-8eec-42a88296099a',
                                         '82ac451e-3ea3-46c3-bb01-cd5326195b11')):
             card = page.locator('.proof').nth(idx)
@@ -484,7 +495,7 @@ with sync_playwright() as engine:
         assert page.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
         page.click('#lang')
         assert 'undergraduate' in page.inner_text('.degree')
-        assert page.locator('.proof h3 time').all_text_contents() == ['2026'] * 3
+        assert labels.last.text_content() == 'AWS re/Start, AI and No Code · 300 h · 2026'
         assert page.get_by_role('link', name='Verify on Credly').count() == 2
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
         page.click('#goLab')
