@@ -165,6 +165,16 @@ async function suite(){
           assert(link.hostname==='wa.me' && msg===$('#message').textContent,'Link da mensagem')
           assert(msg.includes(service.selectedOptions[0].textContent) && !/\d/.test(msg),'Privacidade da proposta')
         }
+        await load(home+'#proposta',360,780)
+        const topics = $('#service').dataset.alternateTopics.split(',')
+        for (const option of $('#service').options) {
+          $('#service').value=option.value
+          $('#service').dispatchEvent(new context.Event('change'))
+          const to = new URL($('.tools .language').href)
+          assert(to.hash==='#proposta' && (to.searchParams.get('solucao')||'')===topics[option.index],
+            'Tradução da proposta '+option.value)
+          if (option.index>0) assert(!!topics[option.index],'Assunto sem tradução')
+        }
         await load(home+'?solucao=ignorar-987654#proposta',360,780)
         assert($('#service').value==='0' && !$('#message').textContent.includes('987654'),'Parâmetro desconhecido')
       })

@@ -13,7 +13,8 @@ const document={getElementById:id=>ids[id],documentElement:{
  hasAttribute:key=>flags.has(key),
  toggleAttribute(key){if(flags.has(key))flags.delete(key);else flags.add(key)}
 },querySelectorAll:()=>controls,querySelector:element,createElement:element};
-vm.runInNewContext(script,{document,window:{},location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
+const window={};
+vm.runInNewContext(script,{document,window,location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
 if(offline)throw Error('offline');
 return {ok:true,json:()=>[{name:'ok'},{private:true,name:'hidden'},{name:'fork',fork:true},{name:'invalid/name'}]}}});
 assert.match(ids.question.textContent,/opening/);
@@ -50,6 +51,12 @@ controls[1].onclick();assert.match(ids.reason.textContent,/Acima do máximo/);
 ids.fault.onclick();assert.match(ids.caption.textContent,/falhou/);
 ids.fault.onclick();assert.match(ids.caption.textContent,/saudáveis/);
 await new Promise(resolve=>setImmediate(resolve));
+for(const [url,lang,repo] of [['/?lang=en#aws','en','aws-cloud-labs'],['/#crm','pt-BR','career-crm-automation']]){
+ navigate(null,null,url);
+ window.onpopstate();
+ assert.equal(document.documentElement.lang,lang);
+ assert.ok(ids.repository.href.endsWith('/'+repo));
+}
 assert.equal(ids.repos.children.length,offline?0:2);
 if(!offline)assert.equal(ids.repos.children[0].textContent,'ok');
 }

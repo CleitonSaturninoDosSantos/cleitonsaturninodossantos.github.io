@@ -87,10 +87,10 @@
     }
     function translateProposal() {
       const slug = service.dataset.alternateTopics.split(',')[service.selectedIndex]
-      const active = location.hash === '#proposta' && slug
+      const sections = ['#top','#servicos','#simulador','#inplanta','#duvidas','#proposta']
       alternate.search = ''
-      alternate.hash = active ? 'proposta' : ''
-      if (active) alternate.searchParams.set('solucao',slug)
+      alternate.hash = sections.includes(location.hash) ? location.hash : ''
+      if (alternate.hash === '#proposta' && slug) alternate.searchParams.set('solucao',slug)
       lang.href = alternate.href
     }
     service.addEventListener('change',translateProposal)

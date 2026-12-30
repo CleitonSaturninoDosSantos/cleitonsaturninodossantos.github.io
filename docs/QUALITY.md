@@ -6,7 +6,7 @@
 ## Architecture
 
 - Root page: index.html, with bilingual project case studies and local interactive simulations.
-- Marketing pages: marketing/index.html (Portuguese) and marketing/en/index.html (English).
+- Marketing pages: marketing/index.html and marketing/solucoes/index.html (Portuguese), marketing/en/index.html and marketing/en/solutions/index.html (English).
 - Client-side behavior: plain HTML, CSS and JavaScript; no build step or application backend.
 - Public repository discovery: the home page optionally reads the public GitHub repositories API over HTTPS. The page retains its direct GitHub link when the API is unavailable.
 - Test harness: test.cjs validates application logic with mocked data; check.py runs browser checks with Playwright.

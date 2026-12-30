@@ -12,7 +12,7 @@ SECRET_PATTERNS = (
     re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
 )
-markdown_files = [ROOT / "README.md"]
+markdown_files = [ROOT / "README.md", ROOT / "marketing" / "README.md"]
 docs_dir = ROOT / "docs"
 if docs_dir.exists():
     markdown_files.extend(sorted(docs_dir.rglob("*.md")))

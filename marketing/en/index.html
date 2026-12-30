@@ -91,7 +91,7 @@
   </svg></div>
  <div class="wrap front"><div>
   <p class="disciplines"><span class="gantry" aria-hidden="true"><span class="signals"><i></i><i></i><i></i><i></i><i></i></span></span>For real estate agents</p>
-  <h1>You got the lead.<em>Will they visit?</em></h1>
+  <h1>You got the lead.<em>Will they buy?</em></h1>
   <p class="lead">I connect your ads to your CRM so you can see who enquired, who needs a follow-up and which listings led to viewings.</p>
   <div class="actions"><a href="#simulador" class="btn primary">Try the calculator<svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a><a href="#proposta" class="btn quiet">Get a proposal</a></div>
  </div></div>
@@ -147,7 +147,15 @@
 <p>All leads in this workflow come from Meta Ads. Native forms feed Google Sheets. Other ads take buyers to Tally.</p>
 <p>I set up Activepieces to bring both paths into Airtable, check for existing emails and notify sales. WhatsApp qualification is still in development.</p>
 <a href="/?lang=en#inplanta">Try a sample enquiry</a></div>
-<div class="route"><b>Meta Ads</b><i>↙ &nbsp; &nbsp; ↘</i><div><span>Native form<br>Google Sheets</span><span>Tally<br>Webhook</span></div><i>↘ &nbsp; &nbsp; ↙</i><b>Activepieces</b><i>↓</i><b>Airtable + sales notification</b></div></section>
+<div class="route" role="group" aria-label="Example lead flow">
+ <b>Marketing campaigns</b>
+ <i aria-hidden="true">↙ &nbsp; &nbsp; ↘</i>
+ <div><span>Lead form on <br>Meta / Google</span><span>Website / <br>Landing page</span></div>
+ <i aria-hidden="true">↘ &nbsp; &nbsp; ↙</i>
+ <b>Automation</b>
+ <i aria-hidden="true">↓</i>
+ <b style="text-wrap:balance">Lead enters the CRM + Sales team notified</b>
+</div></section>
 
 <section class="wrap split faq" id="duvidas"><div><small>FAQ</small><h2>Before we start</h2></div>
  <div><details><summary>Do you work with independent agents?</summary><p>Yes. I start with your listings, your lead sources and the time you have between viewings. If a spreadsheet will do the job, we can start there.</p></details>
@@ -162,12 +170,12 @@
  <small>Tailored proposal</small>
  <h2>How can I help?</h2>
  <p class="lead">Pick a topic. In WhatsApp, you can add the location, property type and your biggest challenge before sending.</p>
- <label>I’m interested in<select id="service" data-topics=",paid-media,crm,,marketing-advisory,sales-consulting,pages,ad-creative" data-alternate-topics=",midia-paga,crm,,assessoria-de-marketing-digital,consultoria-de-vendas,paginas,criativos"><option value="0">real estate marketing</option><option value="1">paid media for my listings</option><option value="2">CRM and automated follow-ups</option><option value="3">viewing and sales reports</option><option value="4">digital marketing advisory</option><option value="5">sales consulting and AI-assisted enquiries</option><option value="6">websites and landing pages for my listings</option><option value="7">creative work for real estate ads</option></select></label>
+ <label>I’m interested in<select id="service" data-topics=",paid-media,crm,reports,marketing-advisory,sales-consulting,pages,ad-creative" data-alternate-topics=",midia-paga,crm,indicadores,assessoria-de-marketing-digital,consultoria-de-vendas,paginas,criativos"><option value="0">real estate marketing</option><option value="1">paid media for my listings</option><option value="2">CRM and automated follow-ups</option><option value="3">viewing and sales reports</option><option value="4">digital marketing advisory</option><option value="5">sales consulting and AI-assisted enquiries</option><option value="6">websites and landing pages for my listings</option><option value="7">creative work for real estate ads</option></select></label>
  <p id="message" aria-live="polite"></p>
  <a class="btn primary" id="whats" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920077792">Open WhatsApp<svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
  </div></div>
 </section>
 </main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/?lang=en">Portfolio</a><a href="/marketing/en/solutions/">Solutions</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
 <script src="../../assets/consultoria.js?v=5" defer></script>
-<script defer src="/marketing/navegacao.js?v=6"></script>
+<script defer src="/marketing/navegacao.js?v=7"></script>
 </body></html>

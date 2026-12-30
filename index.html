@@ -410,7 +410,11 @@ function render(){
 el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
 el('fault').onclick=()=>{failed=!failed;render()};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
-window.onpopstate=()=>{if(Object.hasOwn(cases,location.hash.slice(1))) render()};render();
+window.onpopstate=()=>{
+ en=new URL(location.href).searchParams.get('lang')==='en';
+ render();
+};
+render();
 if(Object.hasOwn(cases,location.hash.slice(1)))el('cases').scrollIntoView({behavior:'instant'});
 if(location.protocol==="https:") fetch('https://api.github.com/users/CleitonSaturninoDosSantos/repos?sort=pushed&per_page=6').then(r=>r.ok?r.json():[]).then(list=>{
  const links=list.filter(x=>!x.private&&!x.fork&&/^[a-zA-Z0-9_.-]+$/.test(x.name)).slice(0,3).map(x=>{let a=document.createElement('a');a.href='https://github.com/CleitonSaturninoDosSantos/'+x.name;a.textContent=x.name;a.style.overflowWrap='anywhere';return a});
