@@ -466,12 +466,27 @@ with sync_playwright() as engine:
             return show.right + 4 <= down.left && show.bottom <= rect('#hero').bottom
         }'''), width
         assert 'UNINTER' in page.inner_text('.degree')
-        assert page.locator('.files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
+        assert page.locator('.proof h3 time').all_text_contents() == ['2026'] * 3
+        for idx, badge_id in enumerate(('87ddc77c-ed7f-4650-8eec-42a88296099a',
+                                        '82ac451e-3ea3-46c3-bb01-cd5326195b11')):
+            card = page.locator('.proof').nth(idx)
+            actions = card.locator('.files a')
+            assert actions.count() == 2
+            assert actions.first.get_attribute('href') == card.locator('img').get_attribute('src')
+            assert actions.last.get_attribute('href') == 'https://www.credly.com/badges/' + badge_id
+            assert 'Validar no Credly' in actions.last.inner_text()
+            for action in actions.all():
+                assert action.get_attribute('target') == '_blank'
+                assert action.bounding_box()['height'] >= 44
+        assert page.locator('.document .files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
         page.click('#goTcc')
         assert page.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
         page.click('#lang')
         assert 'undergraduate' in page.inner_text('.degree')
+        assert page.locator('.proof h3 time').all_text_contents() == ['2026'] * 3
+        assert page.get_by_role('link', name='Verify on Credly').count() == 2
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
         page.click('#goLab')
         assert page.locator('[data-key=aws]').get_attribute('aria-pressed') == 'true'
         page.close()
