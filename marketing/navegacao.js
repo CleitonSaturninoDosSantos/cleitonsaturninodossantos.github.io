@@ -27,11 +27,12 @@
       })
     }
 
-    // Keep the initials visible on both tracks if the remote emblem is unavailable.
-    for (const seal of document.querySelectorAll('.inplanta-symbol img')) {
-      const reveal = () => { if (seal.naturalWidth) seal.classList.add('loaded') }
-      seal.addEventListener('load',reveal,{once:true})
-      if (seal.complete) reveal()
+    // Reveal only decoded portraits and logos. Initials remain if the file fails.
+    for (const image of document.querySelectorAll('.client-lane .initials img')) {
+      const reveal = () => image.classList.toggle('loaded', image.naturalWidth > 0)
+      image.addEventListener('load', reveal)
+      image.addEventListener('error', () => image.classList.remove('loaded'))
+      if (image.complete) reveal()
     }
 
     // Use only an enumerated service slug. Neither the raw query string nor
