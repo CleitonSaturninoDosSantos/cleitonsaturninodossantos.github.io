@@ -74,7 +74,11 @@ for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/i
  Object.defineProperty(nodes.service,'selectedOptions',{get(){return [items[this.value||0]]}})
  const bars=[hook(),hook(),hook(),hook()]
  const document={documentElement:{lang:language},getElementById:id=>nodes[id],querySelectorAll:s=>({'#simulador input':inputs,'.bars i > i':bars,'[data-offer]':offers})[s]}
- vm.runInNewContext(fs.readFileSync('assets/consultoria.js','utf8'),{document})
+ const window = {dataLayer: []}
+ vm.runInNewContext(fs.readFileSync('assets/consultoria.js','utf8'),{document,window})
+ const review = nodes['review-funnel']
+ review.click()
+ assert.equal(window.dataLayer.length,0)
  const setValue=(i,n)=>{inputs[i].value=String(n);inputs[i].input()}
  assert.match(nodes.m4.textContent,/166[,.]67/)
  assert.match(nodes.reading.textContent,/60%/)
@@ -94,10 +98,17 @@ for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/i
  assert.match(nodes.m4.textContent,/300/)
  setValue(4,11)
  checkMarket('—')
+ assert.equal(review.hidden,true)
+ review.click()
+ assert.equal(window.dataLayer.length,1)
  assert.equal(nodes.m4.textContent,'—')
  assert.equal(inputs[4]['aria-invalid'],'true')
  setValue(4,0)
  checkMarket('0%')
+ assert.equal(review.hidden,false)
+ review.click()
+ review.click()
+ assert.equal(JSON.stringify(window.dataLayer),JSON.stringify([{event:'simulacao_valida'},{event:'contato_pos_simulacao'}]))
  setValue(3,0)
  assert.equal(nodes.m4.textContent,'—')
  assert.match(nodes.m1.textContent,/100/)

@@ -588,12 +588,19 @@ with sync_playwright() as engine:
             assert inputs.nth(3).get_attribute('aria-invalid') == 'true'
             assert page.inner_text('#m4') == '—'
             inputs.nth(3).fill('18')
+            review = page.locator('#review-funnel')
+            target = urlparse(review.get_attribute('href'))
+            assert target.netloc == 'wa.me' and target.path == '/5531920077792'
+            assert list(parse_qs(target.query)) == ['text']
+            assert not any(c.isdigit() for c in parse_qs(target.query)['text'][0])
             inputs.nth(4).fill('0')
             assert page.inner_text('#m2') == '—'
             inputs.nth(4).fill('31')
             assert page.inner_text('#m0') == '—'
+            assert review.is_hidden()
             inputs.nth(4).fill('0')
             inputs.nth(3).fill('0')
+            assert review.is_visible()
             assert page.inner_text('#m4') == '—'
             inputs.nth(2).fill('0')
             inputs.nth(1).fill('0')
@@ -665,6 +672,10 @@ with sync_playwright() as engine:
                 assert action.bounding_box()['height'] >= 44
         assert page.locator('.document .files a').first.get_attribute('href') == 'assets/escola-da-nuvem.pdf'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+        for selector, project in [('#contact','inplanta'), ('#jump','aws')]:
+            page.click(selector)
+            assert page.url.endswith('#' + project)
+            assert page.locator('[data-key='+project+']').get_attribute('aria-pressed') == 'true'
         page.click('#goTcc')
         assert page.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
         page.click('#lang')
