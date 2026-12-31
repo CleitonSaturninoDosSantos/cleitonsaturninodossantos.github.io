@@ -14,7 +14,10 @@
   gap:clamp(32px,5vw,80px);margin-top:var(--panel-gap)
 }
 .calculator-report .metric:first-child {padding-top:0}
-.calculator-report .metric:last-child {padding-bottom:0;border-bottom:0}
+#review-funnel {margin-top:1.25rem;max-width:100%;white-space:normal}
+#review-funnel[hidden] {display:none}
+#review-funnel + .hint {margin-top:.7rem}
+#review-funnel[hidden] + .hint {display:none}
 .calculator-report .bars>div {grid-template-columns:8.3em minmax(0,1fr) minmax(5ch,auto)}
 #funil {container-type:inline-size;font-variant-numeric:tabular-nums}
 .flow-title span {color:var(--ice)}

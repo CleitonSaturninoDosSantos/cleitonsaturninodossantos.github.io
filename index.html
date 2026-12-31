@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-portfolio><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
 <meta name="theme-color" content="#04141c">
-<meta name="description" content="Presto serviços de suporte em AWS e automação comercial. Conheça meu processo de diagnóstico e teste 15 cenários em cinco projetos.">
+<meta name="description" content="Suporte N1, laboratórios AWS e automação comercial. Conheça meu processo de diagnóstico e teste 15 cenários em cinco projetos.">
 <link rel="canonical" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="en" href="https://cleitonsaturninodossantos.github.io/?lang=en">
@@ -23,7 +23,7 @@
   "name": "Cleiton Saturnino dos Santos",
   "url": "https://cleitonsaturninodossantos.github.io/",
   "jobTitle": "Prestador de serviços de suporte técnico e automação comercial",
-  "description": "Diagnóstico e correção de falhas em aplicações na AWS e automação de processos comerciais.",
+  "description": "Suporte técnico N1, diagnóstico em laboratório AWS e integração de formulários ao CRM.",
   "sameAs": [
     "https://github.com/CleitonSaturninoDosSantos",
     "https://www.linkedin.com/in/cleitonsaturnino/"
@@ -61,6 +61,9 @@
  .project-index h3 {font-size:clamp(1.2rem,2vw,1.6rem)}
  .project-index p {margin:1rem 0}
  .project-index a,#case-fallback details a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+ @media (max-width:560px) {
+   #hero .actions .btn {width:100%;max-width:100%}
+ }
  </style>
 </head>
 <body id="home">
@@ -157,11 +160,11 @@
   <div class="identity">
    <p class="disciplines"><span class="gantry" aria-hidden="true"><span class="signals"><i></i><i></i><i></i><i></i><i></i></span></span><span>Cloud AWS</span><i>/</i><span id="support">Suporte</span><i>/</i><span id="automation">Automação</span></p>
    <h1><span>Cleiton</span> <span>Saturnino<b>.</b></span></h1>
-   <p class="lead" id="openingLine">Presto serviços de suporte em AWS e automação comercial. Investigo a causa de cada falha, aplico a correção e testo o resultado.</p>
+   <p class="lead" id="openingLine">Investigo falhas de suporte e automatizo processos comerciais. Veja como identifico uma falha HTTP em um laboratório AWS e como integrei dois formulários ao CRM de uma imobiliária.</p>
   </div>
   <div class="actions">
-   <a class="btn primary" href="#cases" id="jump"><span id="jumpText">Explorar projetos</span><svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
-   <a class="btn quiet" href="#contatos" id="contact"><span id="contactText">Falar comigo</span></a>
+   <a class="btn primary" href="#aws" data-project="aws" id="jump"><span id="jumpText">Simular falha na AWS</span><svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
+   <a class="btn quiet" href="#inplanta" data-project="inplanta" id="contact"><span id="contactText">Ver integração da INPLANTA</span></a>
   </div>
  </div>
  <div class="wrap hero-base"><a href="#formacao" class="cert"><img src="assets/aws-certified-cloud-practitioner.webp" width="58" height="58" alt=""><img src="assets/aws-re-start-graduate.webp" width="58" height="58" alt=""><span><b>Cloud Practitioner · re/Start</b><span id="seeStudies">Conheça minha formação ↓</span></span></a>
@@ -240,7 +243,7 @@
 </div></article></section>
 
 <aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
-<section id="about"><div class="grid wrap"><div><small id="aboutLabel">Sobre mim / Bahia, Brasil</small><h2 id="introTitle">De Pedra Azul à nuvem</h2><p id="pitch">Minha história começa em Pedra Azul, Minas Gerais. Vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.</p><p id="bio">Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.</p><p id="studies">Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.</p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
+<section id="about"><div class="grid wrap"><div><small id="aboutLabel">Sobre mim / Bahia, Brasil</small><h2 id="introTitle">De Pedra Azul à nuvem</h2><p id="pitch">Minha história começa em Pedra Azul, Minas Gerais. Vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.</p><p id="bio">Na Solution T.I., fiz triagem de chamados de suporte N1, investiguei incidentes e documentei soluções. Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.</p><p id="studies">Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.</p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
 <figure><div class="row"><small id="sim">Simulação</small><button id="fault" type="button">Simular falha em B</button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
 <path d="M200 0V28M200 70V102H99V143 M200 102H301V143" class="base-line"/>
@@ -336,8 +339,8 @@ Object.assign(labs,{
    "Sales handoff"
   ],
   "note": [
-   "Integrei o Google Sheets e o Tally ao Activepieces. O fluxo confere o e-mail, cria ou atualiza o cadastro no Airtable e avisa a equipe. A qualificação pelo WhatsApp segue em desenvolvimento.",
-   "I connected Google Sheets and Tally to Activepieces. The workflow checks the email address, creates or updates the Airtable record and alerts the team. WhatsApp qualification is still in development."
+   "Integrei o Google Sheets e o Tally ao Activepieces. O fluxo confere o e-mail, cria ou atualiza o cadastro no Airtable e avisa a equipe. No teste local, três entradas fictícias geraram uma ficha com duas origens. A qualificação pelo WhatsApp segue em desenvolvimento.",
+   "I connected Google Sheets and Tally to Activepieces. The workflow checks the email address, creates or updates the Airtable record and alerts the team. In my local test, three sample submissions produced one record with both sources. WhatsApp qualification is still in development."
   ],
   "prompt": [
    "Qual foi a resposta do comprador?",
@@ -458,12 +461,12 @@ function render(){
  set("studyLink","Formação","Education");
  set("seeStudies","Conheça minha formação ↓","Explore my education ↓");
  set("pitch","Minha história começa em Pedra Azul, Minas Gerais. Vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.","My story starts in Pedra Azul, Minas Gerais. I sold goods at a street market. I worked in a snack bar, a video rental store and a bar. Later I became a real estate agent and started a marketing business. The curiosity I brought to each job led me to technology.");
- set("bio","Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.","As an agent I wanted to know why a viewing request sometimes failed to reach the team. Now I trace those steps through the systems involved. At INPLANTA, I connected two lead sources to one database and set up alerts for agents.");
+ set("bio","Na Solution T.I., fiz triagem de chamados de suporte N1, investiguei incidentes e documentei soluções. Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.","At Solution T.I., I triaged support tickets, investigated incidents and documented solutions. As an agent I wanted to know why a viewing request sometimes failed to reach the team. Now I trace those steps through the systems involved. At INPLANTA, I connected two lead sources to one database and set up alerts for agents.");
  set("studies","Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.","Today I provide support and automation services while studying at UNINTER. I want to deepen my experience in AWS operations and eventually work as a sales engineer, helping clients choose solutions that fit their business.");
  set("introTitle","De Pedra Azul à nuvem","From Pedra Azul to the cloud");
  set('langLabel','EN','PT');
  set('support','Suporte','Support');
- set('openingLine','Presto serviços de suporte em AWS e automação comercial. Investigo a causa de cada falha, aplico a correção e testo o resultado.','I provide AWS support and sales automation services. I identify the cause of each issue, fix it and test the result.');
+ set('openingLine','Investigo falhas de suporte e automatizo processos comerciais. Veja como identifico uma falha HTTP em um laboratório AWS e como integrei dois formulários ao CRM de uma imobiliária.','I troubleshoot technical issues and automate sales processes. See how I diagnose an HTTP failure in an AWS lab and how I connected two forms to a real estate CRM.');
  set('automation','Automação','Automation');
  set('talkLink','Contato','Contact');
  el('scroll').setAttribute('aria-label',en?'Projects':'Projetos');
@@ -473,7 +476,7 @@ function render(){
  el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');
- set('contactText','Falar comigo','Contact me');set('jumpText','Explorar projetos','Explore projects');
+ set('contactText','Ver integração da INPLANTA','View the INPLANTA integration');set('jumpText','Simular falha na AWS','Simulate an AWS failure');
  set('aboutLabel','Sobre mim / Bahia, Brasil','About me / Bahia, Brazil');
  set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');
@@ -493,7 +496,7 @@ function render(){
 el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
 el('fault').onclick=()=>{failed=!failed;render()};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
-for(const id of ['goLab','goTcc']){
+for(const id of ['goLab','goTcc','jumpText','contactText']){
  const link=el(id).parentElement;
  if(link)link.onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;

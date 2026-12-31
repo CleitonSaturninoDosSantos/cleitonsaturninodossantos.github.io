@@ -11,6 +11,19 @@
   const count = new Intl.NumberFormat(locale)
   const reading = id('reading')
   const label = id('reportLabel')
+  // One valid scenario and one subsequent contact per page view.
+  // Only event names stay in memory. No analytics provider or visitor identifiers.
+  const review = id('review-funnel')
+  let simulated = false
+  let contacted = false
+  function countEvent(event) {
+    ;(window.dataLayer = window.dataLayer || []).push({event})
+  }
+  review.addEventListener('click', () => {
+    if (review.hidden || !simulated || contacted) return
+    contacted = true
+    countEvent('contato_pos_simulacao')
+  })
   function calculate() {
     const [budget, leads, qualified, visits, sales] = fields.map(field => field.valueAsNumber)
     const values = [leads, qualified, visits, sales]
@@ -18,6 +31,11 @@
     const invalid = fields.findIndex((field, i) => !field.validity.valid ||
       !Number.isFinite(field.valueAsNumber) || (i >= 2 && field.valueAsNumber > values[i - 2]))
     const valid = invalid === -1
+    review.hidden = !valid
+    if (valid && !example && !simulated) {
+      simulated = true
+      countEvent('simulacao_valida')
+    }
     fields.forEach((el,i) => el.setAttribute('aria-invalid', String(i === invalid)))
     label.textContent = !valid ? say('Revise os campos','Check your numbers') :
       example ? say('Exemplo ilustrativo','Illustrative example') : say('Sua simulação','Your scenario')
