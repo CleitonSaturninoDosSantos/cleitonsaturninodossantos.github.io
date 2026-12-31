@@ -129,3 +129,18 @@ for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/i
  }
  console.log('OK:',language,'market comparison, viewings, spend, stage ordering, no sales, reset, topics and message privacy')
 }
+
+// Social previews can discard URL fragments. Each shared path identifies one case.
+for (const key of ['aws','inplanta','kadmus']) {
+ const path = '/projetos/'+key+'/'
+ const preview = fs.readFileSync('.'+path+'index.html','utf8')
+ const destination = '/#'+key
+ assert.ok(html.includes('data-key="'+key+'"'))
+ assert.ok(preview.includes('href="'+destination+'"'))
+ assert.ok(preview.includes('property="og:url" content="https://cleitonsaturninodossantos.github.io'+path+'"'))
+ const redirects = []
+ vm.runInNewContext(preview.split('<script>')[1].split('</script>')[0], {
+   location: {replace: url => redirects.push(url)}
+ })
+ assert.deepEqual(redirects,[destination])
+}
