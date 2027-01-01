@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR" data-portfolio><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cleiton Saturnino · Cloud Support</title>
-<meta name="theme-color" content="#04141c">
+<meta name="theme-color" content="#061432">
 <meta name="description" content="Suporte N1, laboratórios AWS e automação comercial. Conheça meu processo de diagnóstico e teste 15 cenários em cinco projetos.">
 <link rel="canonical" href="https://cleitonsaturninodossantos.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://cleitonsaturninodossantos.github.io/">
@@ -79,6 +79,8 @@
  #scenario-count {display:block;margin:20px 0 -12px;font-size:.875rem;letter-spacing:.025em;color:var(--accent)}
  #lab #switches button {min-height:44px}
 </style>
+<link rel="stylesheet" href="/assets/studio.css?v=1">
+<script defer src="/assets/studio.js?v=1"></script>
 </head>
 <body id="home">
 <a class="skip" href="#conteudo" id="jumpMain">Ir ao conteúdo</a>
@@ -115,6 +117,7 @@
    <a href="#formacao" id="studyLink">Formação</a>
    <a href="#cases" id="projectsLink">Projetos</a>
    <a id="servicesLink" href="/marketing/">Marketing</a>
+   <a href="/cases/" id="casesLink">Cases</a>
    <a href="#about" id="aboutLink">Sobre</a>
    <a href="#contatos" id="talkLink">Contato</a></div>
   <div class="tools">
@@ -129,6 +132,7 @@
 
 <main id="conteudo" tabindex="-1">
 <div class="hero" id="hero">
+ <div class="lightbox" aria-hidden="true"></div>
  <div class="portrait"><img src="assets/cleiton.webp" width="1254" height="1254" fetchpriority="high" alt="Cleiton Saturnino dos Santos"></div>
  <div class="world" aria-hidden="true">
   <img src="assets/circuito.webp?v=5" alt="" width="1672" height="941">
@@ -170,18 +174,31 @@
 </g>
 </svg>
  </div>
+ <svg class="trajectory" viewBox="0 0 860 780" aria-hidden="true" fill="none">
+  <defs><linearGradient id="air"><stop stop-color="#b6fcff" stop-opacity="0"/><stop offset=".27" stop-color="#96f5ff"/><stop offset=".74" stop-color="#effdff"/><stop offset="1" stop-color="#6df2ff" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="url(#air)" transform="rotate(-28 445 410)">
+   <ellipse cx="445" cy="410" rx="428" ry="177" opacity=".6"/>
+   <ellipse cx="445" cy="410" rx="456" ry="198" opacity=".23"/>
+   <ellipse class="spark" cx="445" cy="410" rx="428" ry="177" pathLength="1000" stroke-width="3" stroke-dasharray="66 934" stroke-linecap="round"/>
+  </g>
+ </svg>
  <div class="wrap front">
   <div class="identity">
    <p class="disciplines"><span class="gantry" aria-hidden="true"><span class="signals"><i></i><i></i><i></i><i></i><i></i></span></span><span>Cloud AWS</span><i>/</i><span id="support">Suporte</span><i>/</i><span id="automation">Automação</span></p>
    <h1><span>Cleiton</span> <span>Saturnino<b>.</b></span></h1>
-   <p class="lead" id="openingLine">Investigo falhas de suporte e automatizo processos comerciais. Veja como identifico uma falha HTTP em um laboratório AWS e como integrei dois formulários ao CRM de uma imobiliária.</p>
+   <p class="lead" id="openingLine">Investigo falhas na AWS e automatizo o atendimento de leads. Nos meus projetos, você pode testar cada decisão, do servidor ao CRM.</p>
   </div>
   <div class="actions">
-   <a class="btn primary" href="#aws" data-project="aws" id="jump"><span id="jumpText">Simular falha na AWS</span><svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
-   <a class="btn quiet" href="#inplanta" data-project="inplanta" id="contact"><span id="contactText">Ver integração da INPLANTA</span></a>
+   <a class="btn primary" href="#aws" data-project="aws" id="jump"><span id="jumpText">Explorar projetos</span><svg class="northeast" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a>
+   <a class="btn quiet" href="#inplanta" data-project="inplanta" id="contact"><span id="contactText">Ver integração do CRM</span></a>
   </div>
  </div>
  <div class="wrap hero-base"><a href="#formacao" class="cert"><img src="assets/aws-certified-cloud-practitioner.webp" width="58" height="58" alt=""><img src="assets/aws-re-start-graduate.webp" width="58" height="58" alt=""><span><b>Cloud Practitioner · re/Start</b><span id="seeStudies">Conheça minha formação ↓</span></span></a>
+  <div class="score">
+   <a href="#cases"><b>05</b> <span id="projectLabel">projetos</span></a>
+   <a href="#cases"><b>15</b> <span id="practiceLabel">cenários interativos</span></a>
+   <a href="#formacao"><b>300h</b> <span id="studyLabel">de formação</span></a>
+  </div>
   <a href="#cases" id="scroll" aria-label="Projetos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
  </div>
 </div>
@@ -263,7 +280,7 @@
 <input id="share-manual" type="text" readonly hidden aria-labelledby="share-status">
 </div></article></section>
 
-<aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
+<aside class="offer"><div class="wrap"><div><small id="business">Marketing imobiliário</small><p id="offerText">Quantos contatos viram visitas aos seus imóveis?</p></div><a class="btn primary" id="offerLink" href="/marketing/#simulador">Simular meu funil</a></div></aside>
 <section id="about"><div class="grid wrap"><div><small id="aboutLabel">Sobre mim / Bahia, Brasil</small><h2 id="introTitle">De Pedra Azul à nuvem</h2><p id="pitch">Minha história começa em Pedra Azul, Minas Gerais. Vendi na feira. Trabalhei em lanchonete, locadora e bar. Mais tarde, fui corretor de imóveis e empreendi no marketing. A curiosidade que me acompanhou em cada trabalho também me levou à tecnologia.</p><p id="bio">Na Solution T.I., fiz triagem de chamados de suporte N1, investiguei incidentes e documentei soluções. Na corretagem, eu queria saber por que um pedido de visita às vezes não chegava à equipe. Hoje investigo esse caminho por dentro. Na INPLANTA, conectei duas formas de captação à mesma base e configurei os avisos para os corretores.</p><p id="studies">Hoje presto serviços de suporte e automação e curso ADS na UNINTER. Quero me aprofundar na operação de ambientes AWS e, no futuro, atuar em pré-vendas técnicas como Sales Engineer, ajudando clientes a escolher soluções que façam sentido para o negócio.</p><a class="story-link" href="https://www.instagram.com/p/DfmZTjSFTjs/" target="_blank" rel="noopener"><span id="post">Minha história no Instagram</span> ↗</a> <a href="https://www.linkedin.com/in/cleitonsaturnino/" class="btn">LinkedIn</a></div>
 <figure><div class="row"><small id="sim">Simulação</small><button id="fault" type="button">Simular falha em B</button></div>
 <svg viewBox="0 0 400 212" role="img" aria-label="ALB → EC2 · AZ A / AZ B">
@@ -550,17 +567,22 @@ function render(){
  set("introTitle","De Pedra Azul à nuvem","From Pedra Azul to the cloud");
  set('langLabel','EN','PT');
  set('support','Suporte','Support');
- set('openingLine','Investigo falhas de suporte e automatizo processos comerciais. Veja como identifico uma falha HTTP em um laboratório AWS e como integrei dois formulários ao CRM de uma imobiliária.','I troubleshoot technical issues and automate sales processes. See how I diagnose an HTTP failure in an AWS lab and how I connected two forms to a real estate CRM.');
+ set('openingLine','Investigo falhas na AWS e automatizo o atendimento de leads. Nos meus projetos, você pode testar cada decisão, do servidor ao CRM.','I troubleshoot AWS issues and automate lead follow-up. Try out the decisions behind my projects, from the server to the CRM.');
  set('automation','Automação','Automation');
  set('talkLink','Contato','Contact');
  el('scroll').setAttribute('aria-label',en?'Projects':'Projetos');
  document.title=en?'Cleiton Saturnino · Cloud Support':'Cleiton Saturnino · Suporte Cloud';
  set('talk','Vamos conversar?','Let’s talk.');set('mailLabel','E-mail','Email');
- set('servicesLink','Marketing','Marketing');set('business','Também no site','More from me');set('offerText','Marketing imobiliário, CRM e automação comercial','Real estate marketing, CRM and sales automation');set('offerLink','Conhecer serviços','Explore services');
- el('servicesLink').href=el('offerLink').href=en?'/marketing/en/':'/marketing/';
+ set('servicesLink','Marketing','Marketing');set('business','Marketing imobiliário','Real estate marketing');set('offerText','Quantos contatos viram visitas aos seus imóveis?','How many leads turn into property viewings?');set('offerLink','Simular meu funil','Try the calculator');
+ el('servicesLink').href=en?'/marketing/en/':'/marketing/';
+ el('offerLink').href=(en?'/marketing/en/':'/marketing/')+'#simulador';
+ el('casesLink').href=en?'/cases/en/':'/cases/';
+ set('projectLabel','projetos','projects');
+ set('practiceLabel','cenários interativos','interactive scenarios');
+ set('studyLabel','de formação','of training');
  set('homeLink','Início','Home');set('projectsLink','Projetos','Projects');set('aboutLink','Sobre','About');
  set('summary','5 projetos / 15 cenários interativos','5 projects / 15 interactive scenarios');
- set('contactText','Ver integração da INPLANTA','View the INPLANTA integration');set('jumpText','Simular falha na AWS','Simulate an AWS failure');
+ set('contactText','Ver integração do CRM','See the CRM workflow');set('jumpText','Explorar projetos','Explore my projects');
  set('aboutLabel','Sobre mim / Bahia, Brasil','About me / Bahia, Brazil');
  set('sim','Simulação','Simulation');
  set('fault',failed?'Restaurar B':'Simular falha em B',failed?'Restore B':'Simulate failure in B');

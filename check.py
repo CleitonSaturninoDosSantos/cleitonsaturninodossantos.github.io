@@ -11,6 +11,8 @@ from playwright.sync_api import sync_playwright
 ORIGIN = 'https://portfolio.test'
 FILES = {
     '/': 'index.html',
+    '/cases/': 'cases/index.html',
+    '/cases/en/': 'cases/en/index.html',
     '/marketing/': 'marketing/index.html',
     '/marketing/en/': 'marketing/en/index.html',
     '/marketing/solucoes/': 'marketing/solucoes/index.html',
@@ -177,7 +179,7 @@ def check_navigation(page):
     expect_passage(page, 'route')
     page.click('#motion')
     page.click('#offerLink')
-    page.wait_for_url(ORIGIN + '/marketing/en/')
+    page.wait_for_url(ORIGIN + '/marketing/en/#simulador')
     assert page.locator('html').get_attribute('data-still') is not None
     assert not page.locator('.cs-passage').is_visible()
     assert page.locator('.pulse').first.evaluate('e => !e.getAnimations().length')
@@ -470,11 +472,16 @@ with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
     # Temporary branch-only captures from public pages, served offline.
     import base64
-    for name,width,height,path in [('home',1440,880,'/#home'),('phone',390,844,'/#home'),('sales',1440,880,'/marketing/')]:
+    for name,width,height,path in [('home',1440,880,'/#home'),('phone',390,844,'/#home'),('sales',1440,880,'/marketing/'),
+        ('sm',390,844,'/marketing/'),('cases',1440,920,'/cases/'),('cm',390,844,'/cases/'),
+        ('solution',1366,850,'/marketing/solucoes/'),('art',1200,826,'/cases/#riva-info'),('tm',320,690,'/marketing/en/'),
+        ('edu',1260,850,'/#formacao'),('work',1440,900,'/#cases'),('calc',1440,900,'/marketing/#simulador')]:
         frame = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>480 else 1)
         frame.route('**/*', serve)
         frame.goto(ORIGIN+path)
         frame.evaluate('document.fonts.ready')
+        if '#' in path and path != '/#home':
+            frame.locator('#'+path.split('#')[1]).evaluate('e=>e.scrollIntoView()')
         data=base64.b64encode(frame.screenshot(type='jpeg',quality=71)).decode()
         for j in range(0,len(data),4000):
             print('Frame-'+name+' '+data[j:j+4000],flush=True)
