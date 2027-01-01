@@ -465,6 +465,58 @@ def check_portfolio_menu(browser):
     print("Portfolio menu: Marketing and Cases, no solutions dropdown in either language OK")
 
 
+def check_floating_navigation(browser):
+    """Scroll across light and dark sections, then inspect both open menus."""
+    for width in (390, 1440):
+        page = browser.new_page(viewport={'width':width, 'height':860}, reduced_motion='reduce')
+        page.route('**/*', serve)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+
+        def check_surface():
+            result = page.evaluate("""() => {
+                const header = document.querySelector('header')
+                const nav = header.querySelector('nav')
+                const style = getComputedStyle(header)
+                const surfaces = [header, nav, ...nav.querySelectorAll(
+                    '.brand,#navlinks,#navlinks a,.consult-link,.language,#motion,#solutions-list')]
+                return {
+                    fixed: style.position === 'fixed',
+                    transparent: style.backgroundImage === 'none' &&
+                        style.backgroundColor === 'rgba(0, 0, 0, 0)',
+                    noOverlay: getComputedStyle(nav,'::before').content === 'none',
+                    flat: surfaces.every(el => {
+                        const s = getComputedStyle(el)
+                        return s.boxShadow === 'none' && s.textShadow === 'none' &&
+                            !s.filter.includes('drop-shadow')
+                    }),
+                    fits: document.documentElement.scrollWidth <= innerWidth
+                }
+            }""")
+            assert all(result.values()), (page.url, width, result)
+
+        for path, section in [('/', '#formacao'), ('/marketing/', '#top'),
+                              ('/marketing/solucoes/', '#prioridade'), ('/cases/', '#inplanta')]:
+            page.goto(ORIGIN + path)
+            page.evaluate('document.fonts.ready')
+            check_surface()
+            page.locator(section).evaluate(
+                "el=>window.scrollBy({top:el.getBoundingClientRect().top+150,behavior:'instant'})")
+            page.wait_for_function("document.documentElement.classList.contains('scrolled')")
+            check_surface()
+            if width > 780:
+                color = page.locator('header .brand').evaluate('el=>getComputedStyle(el).color')
+                assert color == ('rgb(255, 255, 255)' if path == '/cases/' else 'rgb(18, 57, 153)'), (path, color)
+            if path == '/marketing/':
+                open_nav(page)
+                page.locator('#solutions-toggle').press('Enter')
+                assert page.locator('#solutions-list').is_visible()
+                check_surface()
+        assert not errors, errors
+        page.close()
+    print('OK: fixed menus without shadows before and after scrolling, logo contrast and open submenu')
+
+
 def check_stories(browser):
     """Test real routes, language handoff, keyboard use, fallbacks and proposal topics."""
     for en in (False, True):
@@ -542,6 +594,7 @@ assert len(GUIDES) == 12
 check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    check_floating_navigation(browser)
     check_stories(browser)
     # A blocked script must not hide the evidence a recruiter came to read.
     for width in (320, 1366):

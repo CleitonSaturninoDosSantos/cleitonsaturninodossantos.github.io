@@ -163,6 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
   })
   updateMotion()
 
+  const lightPanel = document.querySelector('#formacao, #prioridade, .marketing-view #top')
+  const brand = document.querySelector('header .brand')
   let scrollFrame
   function onScroll() {
     scrollFrame = 0
@@ -170,6 +172,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const fraction = Math.min(1,Math.max(scrollY/limit,0))
     const inSection = localLinks.filter(({target}) => target.getBoundingClientRect().top <= innerHeight*.34)
     const here = fraction >= .999 ? localLinks.at(-1) : inSection.at(-1)
+    if (lightPanel && !mobile.matches) {
+      const panel = lightPanel.getBoundingClientRect()
+      const logo = brand.getBoundingClientRect()
+      const center = logo.top + logo.height / 2
+      // The marketing cover fades into a dark photo at its lower edge.
+      const end = panel.id === 'top' ? panel.top + panel.height * .74 : panel.bottom
+      root.toggleAttribute('data-light-nav', panel.top <= center && end > center)
+    }
     for (const entry of localLinks) {
       if (entry === here) entry.link.setAttribute('aria-current','location')
       else entry.link.removeAttribute('aria-current')

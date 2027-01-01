@@ -8,7 +8,6 @@ body {background:radial-gradient(ellipse at 88% 14%,#16435466,transparent 44%),#
 }
 #hero::after {background:linear-gradient(90deg,#03131f83,transparent 70%),linear-gradient(0deg,#031420 0%,transparent 20%)}
 #hero .world img {opacity:.13;mix-blend-mode:screen;mask-image:linear-gradient(transparent 0%,#000 12% 82%,transparent 100%),radial-gradient(ellipse 22% 46% at 74% 34%,transparent 28%,#000 90%);mask-composite:intersect}
-.scrolled header nav::before {background:linear-gradient(#041421f5 14%,#041421db 55%,transparent)}
 #formacao {scroll-margin-top:0}
 
 @media(min-width:781px) and (max-aspect-ratio:5/4) {
