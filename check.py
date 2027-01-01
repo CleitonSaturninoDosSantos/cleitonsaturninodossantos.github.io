@@ -510,9 +510,12 @@ def check_stories(browser):
             page.goto(ORIGIN + path + '#' + slug)
             page.reload()
             assert page.locator('.feature:visible').get_attribute('id') == slug
-            page.locator('.feature:visible .story-action .primary').click()
+            proposal = page.locator('.feature:visible .story-action .primary')
+            dest = proposal.get_attribute('href')
+            proposal.click()
+            page.wait_for_url(ORIGIN + dest, wait_until='load', timeout=8000)
             assert urlsplit(page.url).path == home and page.url.endswith('#proposta')
-            assert page.input_value('#service') == value
+            assert page.input_value('#service') == value, (slug, value, page.url, page.input_value('#service'))
             target = urlparse(page.locator('#whats').get_attribute('href'))
             assert target.netloc == 'wa.me' and target.path == '/5531920077792'
             assert parse_qs(target.query)['text'] == [page.inner_text('#message')]
@@ -539,49 +542,6 @@ assert len(GUIDES) == 12
 check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
-    # Temporary branch-only captures from public pages, served offline.
-    import base64
-    for name,width,height,path in [('home',1440,880,'/#home'),('phone',390,844,'/#home'),('sales',1440,880,'/marketing/'),
-        ('sm',390,844,'/marketing/'),('cases',1440,920,'/cases/'),('cm',390,844,'/cases/'),
-        ('solution',1366,850,'/marketing/solucoes/'),('art',1200,826,'/cases/#riva'),('tm',320,690,'/marketing/en/'),
-        ('finder',1440,950,'/marketing/solucoes/#prioridade'),('services',1440,950,'/marketing/#servicos'),('proposal',1366,880,'/marketing/#proposta'),
-        ('small',375,812,'/marketing/solucoes/'),('mid',800,940,'/marketing/en/'),('crm',1200,830,'/marketing/solucoes/crm/'),
-        ('edu',1260,850,'/#formacao'),('work',1440,900,'/#cases'),('calc',1440,900,'/marketing/#simulador')]:
-        frame = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.61 if width>900 else .86)
-        frame.route('**/*', serve)
-        frame.goto(ORIGIN+path)
-        frame.evaluate('document.fonts.ready')
-        if '#' in path and path != '/#home':
-            frame.locator('#'+path.split('#')[1]).evaluate('e=>e.scrollIntoView()')
-        data=base64.b64encode(frame.screenshot(type='jpeg',quality=71)).decode()
-        for j in range(0,len(data),4000):
-            print('Frame-'+name+' '+data[j:j+4000],flush=True)
-        frame.close()
-    # Diagnostic samples on localhost with mocked assets, not field metrics.
-    for path in ['/', '/marketing/', '/cases/']:
-        page = browser.new_page(viewport={'width':390,'height':844})
-        page.route('**/*', serve)
-        page.add_init_script("""
-          window.vitals={shift:0,paint:0,event:0}
-          for(const type of ['largest-contentful-paint','layout-shift','event']) {
-            if(!PerformanceObserver.supportedEntryTypes.includes(type))continue
-            new PerformanceObserver(list=>{
-              for(const e of list.getEntries()){
-                if(type==='largest-contentful-paint')vitals.paint=e.startTime
-                if(type==='layout-shift'&&!e.hadRecentInput)vitals.shift+=e.value
-                if(type==='event'&&e.interactionId)vitals.event=Math.max(vitals.event,e.duration)
-              }
-            }).observe({type,buffered:true,durationThreshold:16})
-          }
-        """)
-        page.goto(ORIGIN + path)
-        page.evaluate('document.fonts.ready')
-        page.wait_for_timeout(3700 if path=='/' else 1200)
-        page.locator('#menu').click()
-        page.keyboard.press('Escape')
-        page.wait_for_timeout(230)
-        print('Observed in CI',path,page.evaluate('vitals'),flush=True)
-        page.close()
     check_stories(browser)
     # A blocked script must not hide the evidence a recruiter came to read.
     for width in (320, 1366):

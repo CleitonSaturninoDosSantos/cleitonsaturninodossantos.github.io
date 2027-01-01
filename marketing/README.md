@@ -46,7 +46,13 @@ Na [navegação](navegacao.js), identifico o serviço pela lista de assuntos per
 
 Os textos dos guias estão em [services.json](../scripts/services.json). Reaproveito o cabeçalho, as entregas e os links de proposta dos dois catálogos. Ao mudar essas fontes, executo `python3 scripts/build_services.py` na raiz e versiono os arquivos gerados. Para conferir se as páginas publicáveis estão em dia, executo `python3 scripts/build_services.py --check`. O GitHub Pages serve os arquivos HTML diretamente. Os exemplos simulam situações de trabalho com dados fictícios.
 
+## Comparação de campanhas
+
+Na calculadora, salve a primeira campanha como referência e altere os dados da segunda. Use períodos equivalentes e o mesmo critério para contar compradores. Se não houve visita, o custo por visita fica indefinido. Mantenho os valores na memória da página até a redefinição ou a saída.
+
 ## Clientes e cases
+
+Criei uma [galeria de cases](https://cleitonsaturninodossantos.github.io/cases/) em [dois idiomas](https://cleitonsaturninodossantos.github.io/cases/en/). Você pode abrir uma história pelo nome do cliente, navegar pelas setas do teclado ou compartilhar o link. Na proposta, o assunto já corresponde à história escolhida. Os exemplos ao lado dos relatos são ilustrativos.
 
 Na seção [Clientes e cases](https://cleitonsaturninodossantos.github.io/marketing/#clientes) mostro como identifiquei o problema de cada cliente e o que entreguei. Para a Inplanta, integrei dois fluxos de captação. Para a Riva, padronizei os registros no CRM e criei painéis. Para Hugo Dias, adaptei as chamadas dos anúncios ao destino de cada clique. Mantenho os indicadores de mercado em uma seção própria. A lista identifica clientes atendidos. Não atribuo citações a essas marcas.
 
