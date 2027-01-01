@@ -504,14 +504,6 @@ def check_floating_navigation(browser):
                 "el=>window.scrollBy({top:el.getBoundingClientRect().top+150,behavior:'instant'})")
             page.wait_for_function("document.documentElement.classList.contains('scrolled')")
             check_surface()
-            # Temporary branch preview. Serve only the local public HTML and assets.
-            import base64
-            def preview(name, height):
-                data = base64.b64encode(page.screenshot(type='jpeg', quality=83,
-                    clip={'x':0, 'y':0, 'width':width, 'height':height})).decode()
-                for idx in range(0, len(data), 3800):
-                    print('Frame-' + name + ' ' + data[idx:idx+3800], flush=True)
-            preview(section[1:]+str(width), 168)
             if width > 780:
                 color = page.locator('header .brand').evaluate('el=>getComputedStyle(el).color')
                 assert color == ('rgb(255, 255, 255)' if path == '/cases/' else 'rgb(18, 57, 153)'), (path, color)
@@ -519,7 +511,6 @@ def check_floating_navigation(browser):
                 open_nav(page)
                 page.locator('#solutions-toggle').press('Enter')
                 assert page.locator('#solutions-list').is_visible()
-                preview('open'+str(width), 645)
                 check_surface()
         assert not errors, errors
         page.close()
