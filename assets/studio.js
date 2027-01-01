@@ -4,8 +4,16 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const moving = () => !still.matches && !document.documentElement.hasAttribute('data-still')
   const track = event => {
-    if (!Array.isArray(window.dataLayer)) window.dataLayer = []
-    window.dataLayer.push({event})
+    window.dataLayer ??= []
+    window.dataLayer.push?.({event})
+  }
+
+  const cover = document.querySelector('.stories-cover')
+  if (cover && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      cover.classList.toggle('offscreen', !entry.isIntersecting)
+    })
+    observer.observe(cover)
   }
 
   if (picker) {

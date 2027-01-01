@@ -462,7 +462,76 @@ def check_portfolio_menu(browser):
                 assert not page.locator('#navlinks').is_visible()
         assert not errors, errors
         page.close()
-    print("Portfolio menu: Marketing only, no solutions dropdown in either language OK")
+    print("Portfolio menu: Marketing and Cases, no solutions dropdown in either language OK")
+
+
+def check_stories(browser):
+    """Test real routes, language handoff, keyboard use, fallbacks and proposal topics."""
+    for en in (False, True):
+        path = '/cases/en/' if en else '/cases/'
+        other = '/cases/' if en else '/cases/en/'
+        home = '/marketing/en/' if en else '/marketing/'
+        for width in (320, 390, 768, 781, 1024, 1440):
+            page = browser.new_page(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
+            page.route('**/*', serve)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(ORIGIN + path)
+            page.evaluate('document.fonts.ready')
+            assert page.locator('header a[aria-current=page]').get_attribute('href') == path
+            assert page.locator('.feature:visible').count() == 1
+            assert page.locator('.story-picker a').count() == 3
+            for idx, slug in enumerate(('inplanta', 'riva', 'hugo-dias')):
+                link = page.locator('.story-picker a').nth(idx)
+                if idx == 1:
+                    page.keyboard.press('ArrowRight')
+                else:
+                    link.press('Enter')
+                assert page.url.endswith('#' + slug), (width, path, page.url)
+                assert link.get_attribute('aria-current') == 'true'
+                assert page.locator('.feature:visible').get_attribute('id') == slug
+                assert page.locator('header .language').evaluate('a=>a.pathname+a.hash') == other+'#'+slug
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, path, slug)
+                assert page.locator('.feature:visible img').evaluate('i=>i.decode().then(()=>i.naturalWidth>0)')
+            page.locator('.feature:visible .read-story').click()
+            assert page.url.endswith('#hugo-dias-info')
+            page.locator('.feature:visible summary').last.press('Enter')
+            assert page.locator('.feature:visible details[open]').count() == 1
+            assert page.locator('.feature:visible details').last.locator('p').is_visible()
+            page.locator('.feature:visible .next-story').click()
+            assert page.url.endswith('#inplanta')
+            page.go_back()
+            page.wait_for_selector('#hugo-dias:visible', timeout=4000)
+            assert not errors, errors
+            page.close()
+        page = browser.new_page(reduced_motion='reduce')
+        page.route('**/*', serve)
+        for slug, value in [('inplanta', '2'), ('riva', '3'), ('hugo-dias', '7')]:
+            page.goto(ORIGIN + path + '#' + slug)
+            page.reload()
+            assert page.locator('.feature:visible').get_attribute('id') == slug
+            page.locator('.feature:visible .story-action .primary').click()
+            assert urlsplit(page.url).path == home and page.url.endswith('#proposta')
+            assert page.input_value('#service') == value
+            target = urlparse(page.locator('#whats').get_attribute('href'))
+            assert target.netloc == 'wa.me' and target.path == '/5531920077792'
+            assert parse_qs(target.query)['text'] == [page.inner_text('#message')]
+        page.goto(ORIGIN + home)
+        assert page.locator('.guide-strip a').count() == 6
+        assert page.locator('#navlinks a[href="'+path+'"]').count() == 1
+        page.locator('#top .primary').click()
+        assert page.url.endswith('#simulador')
+        assert page.evaluate("window.dataLayer.filter(e=>e.event==='clique_simulador').length") == 1
+        page.goto(ORIGIN + path + '#unknown')
+        assert page.is_visible('#inplanta')
+        page.close()
+        page = browser.new_page(java_script_enabled=False, viewport={'width':320, 'height':700})
+        page.route('**/*', serve)
+        page.goto(ORIGIN + path + '#riva')
+        assert page.locator('.feature:visible').count() == 3
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.close()
+    print('OK: case stories, six widths, keyboard, history, no JS, two languages and all proposal links')
 
 
 subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
@@ -474,9 +543,11 @@ with sync_playwright() as engine:
     import base64
     for name,width,height,path in [('home',1440,880,'/#home'),('phone',390,844,'/#home'),('sales',1440,880,'/marketing/'),
         ('sm',390,844,'/marketing/'),('cases',1440,920,'/cases/'),('cm',390,844,'/cases/'),
-        ('solution',1366,850,'/marketing/solucoes/'),('art',1200,826,'/cases/#riva-info'),('tm',320,690,'/marketing/en/'),
+        ('solution',1366,850,'/marketing/solucoes/'),('art',1200,826,'/cases/#riva'),('tm',320,690,'/marketing/en/'),
+        ('finder',1440,950,'/marketing/solucoes/#prioridade'),('services',1440,950,'/marketing/#servicos'),('proposal',1366,880,'/marketing/#proposta'),
+        ('small',375,812,'/marketing/solucoes/'),('mid',800,940,'/marketing/en/'),('crm',1200,830,'/marketing/solucoes/crm/'),
         ('edu',1260,850,'/#formacao'),('work',1440,900,'/#cases'),('calc',1440,900,'/marketing/#simulador')]:
-        frame = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>480 else 1)
+        frame = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.61 if width>900 else .86)
         frame.route('**/*', serve)
         frame.goto(ORIGIN+path)
         frame.evaluate('document.fonts.ready')
@@ -486,6 +557,32 @@ with sync_playwright() as engine:
         for j in range(0,len(data),4000):
             print('Frame-'+name+' '+data[j:j+4000],flush=True)
         frame.close()
+    # Diagnostic samples on localhost with mocked assets, not field metrics.
+    for path in ['/', '/marketing/', '/cases/']:
+        page = browser.new_page(viewport={'width':390,'height':844})
+        page.route('**/*', serve)
+        page.add_init_script("""
+          window.vitals={shift:0,paint:0,event:0}
+          for(const type of ['largest-contentful-paint','layout-shift','event']) {
+            if(!PerformanceObserver.supportedEntryTypes.includes(type))continue
+            new PerformanceObserver(list=>{
+              for(const e of list.getEntries()){
+                if(type==='largest-contentful-paint')vitals.paint=e.startTime
+                if(type==='layout-shift'&&!e.hadRecentInput)vitals.shift+=e.value
+                if(type==='event'&&e.interactionId)vitals.event=Math.max(vitals.event,e.duration)
+              }
+            }).observe({type,buffered:true,durationThreshold:16})
+          }
+        """)
+        page.goto(ORIGIN + path)
+        page.evaluate('document.fonts.ready')
+        page.wait_for_timeout(3700 if path=='/' else 1200)
+        page.locator('#menu').click()
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(230)
+        print('Observed in CI',path,page.evaluate('vitals'),flush=True)
+        page.close()
+    check_stories(browser)
     # A blocked script must not hide the evidence a recruiter came to read.
     for width in (320, 1366):
         page = browser.new_page(viewport={'width': width, 'height': 850},
