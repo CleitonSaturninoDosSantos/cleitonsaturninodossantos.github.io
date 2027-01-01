@@ -35,7 +35,7 @@
 <script src="../assets/motion.js?v=12"></script>
 <script defer src="../assets/atmosphere.js?v=12"></script>
 <link rel="stylesheet" href="/assets/azul.css?v=12">
-<link rel="stylesheet" href="/marketing/funil.css?v=4">
+<link rel="stylesheet" href="/marketing/funil.css?v=5">
 <noscript><style>#simulador .fields,#simulador .calculator-instruction,#simulador #reset,#proposta label:has(#service),#proposta #message {display:none!important}</style></noscript>
 </head>
 <body>
@@ -140,11 +140,13 @@
      <label>Qualificados<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="30"></label>
      <label>Visitas realizadas<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="18"></label>
      <label>Vendas<input type="number" required min="0" max="999999999" step="1" inputmode="numeric" value="6"></label></div>
+    <p id="input-error" hidden role="alert"></p>
+    <a id="jump-result" class="jump-result" href="#resultado" hidden>Ver resultado e comparar ↓</a>
     <div class="calc-options">
      <button type="button" id="reset" class="reset">Restaurar exemplo</button>
      <a href="#mercado">Ver dados do mercado <span aria-hidden="true">↓</span></a>
     </div>
-    <p class="hint">Os números ficam neste navegador e não entram na mensagem do WhatsApp.</p>
+    <p class="hint">Os números ficam nesta página. Trocar de idioma ou restaurar o exemplo limpa a comparação. A mensagem do WhatsApp não inclui os dados.</p>
    </div>
    <div id="funil" class="results" role="group" aria-label="Funil multicanal" hidden>
     <small class="flow-title">Funil multicanal <span>· Simulação</span></small>
@@ -180,11 +182,24 @@
     <div class="calc-options"><a href="#simulador" class="flow-apply">Usar estes dados no simulador <span aria-hidden="true">←</span></a></div>
    </div>
   </div>
-  <div class="results calculator-report" aria-live="polite" aria-atomic="true">
+  <div id="resultado" tabindex="-1" class="results calculator-report">
    <div>
     <small id="reportLabel">Exemplo ilustrativo</small>
     <div class="bars" aria-hidden="true"><div><span>Contatos</span><i><i style="transform:scaleX(1)"></i></i><b id="n0">150</b></div><div><span>Qualificados</span><i><i style="transform:scaleX(0.2)"></i></i><b id="n1">30</b></div><div><span>Visitas realizadas</span><i><i style="transform:scaleX(0.12)"></i></i><b id="n2">18</b></div><div><span>Vendas</span><i><i style="transform:scaleX(0.04)"></i></i><b id="n3">6</b></div></div>
-    <p id="reading">60% dos qualificados visitaram o imóvel.</p><p class="hint">Para comparar campanhas, considero só a mídia. Honorários e ferramentas ficam fora da conta.</p>
+    <div class="stage-view" id="stage-view" hidden>
+     <h3>Conversão por etapa</h3>
+     <ol>
+      <li><span>01 · Contatos → Qualificados</span><strong id="stage-0">—</strong>
+       <span id="volume-0"></span></li>
+      <li><span>02 · Qualificados → Visitas</span><strong id="stage-1">—</strong>
+       <span id="volume-1"></span></li>
+      <li><span>03 · Visitas → Vendas</span><strong id="stage-2">—</strong>
+       <span id="volume-2"></span></li>
+     </ol>
+     <p id="stage-tip"></p>
+     <a id="stage-action" href="/marketing/solucoes/">Ver soluções</a>
+    </div>
+    <p id="reading" role="status">60% dos qualificados visitaram o imóvel.</p><p class="hint">Para comparar campanhas, considero só a mídia. Honorários e ferramentas ficam fora da conta.</p>
    </div>
    <div>
     <div class="metric"><span>Custo por contato</span><b id="m0">R$ 20,00</b></div>
@@ -194,6 +209,29 @@
     <div class="metric"><span>Contatos que compraram</span><b id="m3">4%</b></div>
     <a class="btn primary" id="review-funnel" target="_blank" rel="noopener noreferrer" href="https://wa.me/5531920077792?text=Ol%C3%A1%2C%20Cleiton%21%20Usei%20o%20simulador%20e%20quero%20entender%20em%20qual%20etapa%20estou%20perdendo%20compradores.%20Podemos%20revisar%20meu%20funil%3F">Quero entender meu custo por visita<span aria-hidden="true">↗</span></a>
     <p class="hint">O WhatsApp abre com uma mensagem pronta. Seus números ficam aqui.</p>
+   </div>
+  </div>
+  <div class="results compare" id="compare" hidden>
+   <div class="compare-head">
+    <div><small>Comparação de campanhas</small>
+     <h3>Qual campanha trouxe visitas por menos?</h3></div>
+    <button class="btn quiet" type="button" id="pin">Fixar campanha A</button>
+   </div>
+   <p id="compare-note" role="status"></p>
+   <div id="comparison" hidden>
+    <table>
+     <thead><tr><th scope="col">Indicador</th><th scope="col" id="ref-label">A</th><th scope="col" id="live-label">B</th></tr></thead>
+     <tbody>
+        <tr><th scope="row">Verba</th><td id="before-0"></td><td id="after-0"></td></tr>
+        <tr><th scope="row">Visitas</th><td id="before-1"></td><td id="after-1"></td></tr>
+        <tr><th scope="row">Vendas</th><td id="before-2"></td><td id="after-2"></td></tr>
+        <tr><th scope="row">Custo por visita</th><td id="before-3"></td><td id="after-3"></td></tr>
+        <tr><th scope="row">Custo por venda</th><td id="before-4"></td><td id="after-4"></td></tr>
+        <tr><th scope="row">Conversão total</th><td id="before-5"></td><td id="after-5"></td></tr>
+     </tbody>
+    </table>
+    <div class="compare-tools"><a href="#simulador">Editar campanha B ↑</a>
+     <button type="button" id="unpin">Limpar comparação</button></div>
    </div>
   </div>
  </div>
@@ -333,7 +371,7 @@
  </div></div>
 </section>
 </main><footer class="dark"><div class="wrap"><strong>Cleiton Saturnino</strong><a href="/">Portfólio</a><a href="/marketing/solucoes/">Soluções</a><a href="https://github.com/CleitonSaturninoDosSantos">GitHub</a><a href="https://www.instagram.com/cleitonsaturnino/">Instagram</a><a href="https://www.linkedin.com/in/cleitonsaturnino/">LinkedIn</a><a href="mailto:cleitonsaturninosantos@outlook.com">E-mail</a></div></footer>
-<script src="../assets/consultoria.js?v=9" defer></script>
-<script defer src="/marketing/navegacao.js?v=11"></script>
-<script defer src="/marketing/funil.js?v=3"></script>
+<script src="../assets/consultoria.js?v=10" defer></script>
+<script defer src="/marketing/navegacao.js?v=12"></script>
+<script defer src="/marketing/funil.js?v=4"></script>
 </body></html>

@@ -14,7 +14,10 @@ const document={getElementById:id=>ids[id],documentElement:{
  toggleAttribute(key){if(flags.has(key))flags.delete(key);else flags.add(key)}
 },querySelectorAll:()=>controls,querySelector:element,createElement:element};
 const window={};
-vm.runInNewContext(script,{document,window,location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
+let copied=''
+const navigator={clipboard:{writeText:async href=>{copied=href}}}
+ids['share-manual'].select=()=>{}
+vm.runInNewContext(script,{document,window,navigator,location,URL,history:{pushState:navigate,replaceState:navigate},fetch:async()=>{
 if(offline)throw Error('offline');
 return {ok:true,json:()=>[{name:'ok'},{private:true,name:'hidden'},{name:'fork',fork:true},{name:'invalid/name'}]}}});
 assert.match(ids.question.textContent,/opening/);
@@ -39,15 +42,36 @@ for(const [i,control] of controls.entries()){
   ids['choice'+j].onclick();
   assert.match(ids.trace.textContent,pattern);
   const original=ids.reason.textContent;
+  assert.equal(ids['scenario-count'].textContent,'Cenário '+(j+1)+' de 3')
+  await ids['copy-case'].onclick()
+  assert.equal(copied,'https://portfolio.test/?cenario='+control.dataset.key+'-'+(j+1)+'#'+control.dataset.key)
+  const shared=copied
+  ids['choice'+((j+1)%3)].onclick()
+  navigate(null,null,shared)
+  window.onpopstate()
+  assert.match(ids.trace.textContent,pattern)
   assert.ok(original.length>32);
   ids.lang.onclick();
   assert.notEqual(ids.reason.textContent,original);
+  await ids['copy-case'].onclick()
+  assert.equal(copied,'https://portfolio.test/?lang=en&cenario='+control.dataset.key+'-'+(j+1)+'#'+control.dataset.key)
+  assert.equal(ids['scenario-count'].textContent,'Scenario '+(j+1)+' of 3')
   assert.match(ids.trace.textContent,pattern);
   ids.lang.onclick();
   assert.equal(ids.reason.textContent,original);
  }
 }
 controls[1].onclick();assert.match(ids.reason.textContent,/Acima do máximo/);
+navigate(null,null,'/?cenario=aws-99&private=nocopy#kadmus')
+window.onpopstate()
+assert.match(ids.reason.textContent,/Acima do máximo/)
+navigator.clipboard=undefined
+await ids['copy-case'].onclick()
+assert.equal(ids['share-manual'].hidden,false)
+assert.equal(ids['share-manual'].value,'https://portfolio.test/?cenario=kadmus-3#kadmus')
+controls[2].onclick()
+assert.equal(ids['share-manual'].hidden,true)
+assert.equal(location.searchParams.has('cenario'),false)
 ids.fault.onclick();assert.match(ids.caption.textContent,/falhou/);
 ids.fault.onclick();assert.match(ids.caption.textContent,/saudáveis/);
 await new Promise(resolve=>setImmediate(resolve));
@@ -60,12 +84,12 @@ for(const [url,lang,repo] of [['/?lang=en#aws','en','aws-cloud-labs'],['/#crm','
 assert.equal(ids.repos.children.length,offline?0:2);
 if(!offline)assert.equal(ids.repos.children[0].textContent,'ok');
 }
-Promise.all([test(true),test(false)]).then(()=>console.log('OK: routes, languages, cases, failure, recovery, API filtering and offline fallback'));
+Promise.all([test(true),test(false)]).then(()=>console.log('OK: 15 scenario links × 2 languages, clipboard fallback, routes, languages, cases, failure, recovery, API filtering and offline fallback'));
 
 // Keep both localized editions in sync with the same calculator and WhatsApp topic.
 for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/index.html','en']]) {
  const source=fs.readFileSync(file,'utf8')
- const hook=()=>({style:{},addEventListener(event,fn){this[event]=fn},setAttribute(k,v){this[k]=v}})
+ const hook=()=>({focus(){},getAttribute(k){return this[k]},style:{},addEventListener(event,fn){this[event]=fn},setAttribute(k,v){this[k]=v}})
  const inputs=[...source.matchAll(/<input type="number" [^>]*?value="(\d+)"/g)].map(([,v])=>({...hook(),value:v,defaultValue:v,get valueAsNumber(){return Number(this.value)},validity:{valid:true}}))
  assert.equal(inputs.length,5)
  const nodes=Object.fromEntries([...source.matchAll(/ id="([^"]+)"/g)].map(([,key])=>[key,hook()]))
@@ -119,6 +143,49 @@ for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/i
  nodes.reset.click()
  checkMarket('4%')
  assert.equal(nodes.n2.textContent,'18')
+ assert.equal(nodes['stage-0'].textContent,'20%')
+ assert.equal(nodes['stage-1'].textContent,'60%')
+ assert.match(nodes['stage-2'].textContent,/33[,.]33%/)
+ assert.match(nodes['stage-action'].href,/midia-paga|paid-media/)
+ nodes.pin.click()
+ assert.equal(nodes.comparison.hidden,false)
+ setValue(3,12)
+ assert.match(nodes['before-3'].textContent,/166[.,]67/)
+ assert.match(nodes['after-3'].textContent,/250/)
+ assert.match(nodes['compare-note'].textContent,/83[.,]33/)
+ setValue(3,31)
+ assert.equal(nodes.pin.disabled,true)
+ assert.match(nodes['input-error'].textContent,/30/)
+ assert.equal(nodes['after-3'].textContent,'—')
+ assert.equal(nodes['stage-view'].hidden,true)
+ setValue(3,24)
+ assert.match(nodes['compare-note'].textContent,/41[.,]67/)
+ assert.match(nodes['compare-note'].textContent,/menos|less/)
+ inputs[0].input({detail:{channel:'Instagram'}})
+ nodes.pin.click()
+ setValue(4,0)
+ assert.match(nodes['ref-label'].textContent,/Instagram/)
+ assert.match(nodes['stage-action'].href,/crm\//)
+ setValue(3,0)
+ assert.equal(nodes['after-3'].textContent,'—')
+ assert.match(nodes['compare-note'].textContent,/visita|viewing/)
+ assert.match(nodes['stage-action'].href,/consultoria-de-vendas|sales-consulting/)
+ setValue(2,0)
+ assert.equal(nodes['stage-1'].textContent,'—')
+ setValue(1,0)
+ assert.match(nodes['stage-action'].href,/paginas|pages/)
+ assert.equal(nodes['stage-0'].textContent,'—')
+ nodes.unpin.click()
+ assert.equal(nodes['before-3'].textContent,'')
+ assert.equal(nodes.comparison.hidden,true)
+ nodes.pin.click()
+ nodes.reset.click()
+ assert.equal(nodes.comparison.hidden,true)
+ setValue(1,8);setValue(2,4);setValue(3,2);setValue(4,1)
+ assert.match(nodes['stage-action'].href,/assessoria|marketing-advisory/)
+ setValue(0,0)
+ assert.match(nodes.m4.textContent,/0[.,]00/)
+ nodes.reset.click()
  assert.equal(offers.length,3)
  for (const offer of offers) {
    offer.click({})
@@ -127,7 +194,7 @@ for (const [file,language] of [['marketing/index.html','pt-BR'],['marketing/en/i
    assert.ok(message.includes(items[offer.dataset.offer].textContent))
    assert.doesNotMatch(message,/\d/)
  }
- console.log('OK:',language,'market comparison, viewings, spend, stage ordering, no sales, reset, topics and message privacy')
+ console.log('OK:',language,'campaign comparison, stage rates, guides, market comparison, viewings, spend, stage ordering, no sales, reset, topics and message privacy')
 }
 
 // Social previews can discard URL fragments. Each shared path identifies one case.
@@ -144,3 +211,15 @@ for (const key of ['aws','inplanta','kadmus']) {
  })
  assert.deepEqual(redirects,[destination])
 }
+
+// Each problem and the matching catalogue entry must reach the same guide.
+for (const dir of ['marketing/solucoes','marketing/en/solutions']) {
+ const source=fs.readFileSync(dir+'/index.html','utf8')
+ const finder=source.split('id="prioridade"')[1].split('</section>')[0]
+ const shortcuts=[...finder.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])
+ const guides=[...source.matchAll(/class="read-guide" href="([^"]+)"/g)].map(m=>m[1])
+ assert.equal(new Set(shortcuts).size,6)
+ assert.deepEqual(shortcuts,guides)
+ for(const url of shortcuts) assert.ok(fs.existsSync('.'+url+'index.html'))
+}
+console.log('OK: bilingual problem finder and 12 guide destinations')

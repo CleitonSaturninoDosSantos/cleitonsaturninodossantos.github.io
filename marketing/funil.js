@@ -67,7 +67,7 @@
   panel.querySelector('.flow-apply').addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     fields.forEach((input, i) => {input.value = values[i]})
-    fields[0].dispatchEvent(new Event('input', {bubbles:true}))
+    fields[0].dispatchEvent(new CustomEvent('input', {bubbles:true,detail:{channel:label.textContent}}))
     origin.textContent = (en ? 'Simulation · ' : 'Simulação · ') + label.textContent
     origin.hidden = false
   })

@@ -65,6 +65,20 @@
    #hero .actions .btn {width:100%;max-width:100%}
  }
  </style>
+<style>
+ .lab-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+   gap:8px 18px;border-top:1px solid var(--hair);padding-top:14px;margin-top:24px}
+ .lab-actions :is(button,a) {display:inline-flex;align-items:center;gap:9px;color:var(--accent);
+   min-height:44px;font-size:.96rem;font-weight:700;line-height:1.3;text-align:left}
+ .lab-actions button:hover,.lab-actions a:hover {text-decoration:underline;text-underline-offset:4px}
+ .lab-actions svg {width:18px;height:18px;flex:none}
+ #share-status {font-size:.91rem;color:var(--ice)}
+ #share-manual {width:100%;font-size:1rem;border:1px solid var(--hair);border-radius:7px;
+   color:white;background:var(--night);margin-top:.5rem;padding:.7rem}
+ #share-manual[hidden] {display:none}
+ #scenario-count {display:block;margin:20px 0 -12px;font-size:.875rem;letter-spacing:.025em;color:var(--accent)}
+ #lab #switches button {min-height:44px}
+</style>
 </head>
 <body id="home">
 <a class="skip" href="#conteudo" id="jumpMain">Ir ao conteúdo</a>
@@ -238,8 +252,15 @@
 <div id="lab">
  <div class="lab-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <small id="sample"></small><h4 id="topic"></h4><p id="prompt"></p>
-<div id="switches"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
+<b id="scenario-count"></b>
+<div id="switches" role="group" aria-labelledby="prompt"><button id="choice0"></button><button id="choice1"></button><button id="choice2"></button></div>
 <pre id="trace"></pre><p id="reason"></p>
+<div class="lab-actions">
+ <button id="copy-case" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg><span id="copy-label"></span></button>
+ <a href="#kadmus" id="next-case"></a>
+</div>
+<p id="share-status" role="status"></p>
+<input id="share-manual" type="text" readonly hidden aria-labelledby="share-status">
 </div></article></section>
 
 <aside class="offer"><div class="wrap"><div><small id="business">Também no site</small><p id="offerText">Marketing imobiliário, CRM e automação comercial</p></div><a class="btn primary" id="offerLink" href="/marketing/">Conhecer serviços</a></div></aside>
@@ -410,15 +431,78 @@ Object.assign(labs,{
 });
 const repositories={"aws":"aws-cloud-labs","kadmus":"aws-enrollment-platform","crm":"career-crm-automation","inplanta":"inplanta-ai-sdr","saas":"kadmus-crm-saas"};
 const selections={aws:0,kadmus:1,crm:0,inplanta:0,saas:0};
+const projectOrder=Object.keys(repositories);
+function scenarioLink(key){
+ const u=new URL('/',location.href);
+ if(en)u.searchParams.set('lang','en');
+ u.searchParams.set('cenario',key+'-'+(selections[key]+1));
+ u.hash=key;
+ return u;
+}
+function restoreScenario(){
+ const u=new URL(location.href);
+ const key=u.hash.slice(1);
+ if(!Object.hasOwn(labs,key))return;
+ const choice=labs[key].options.findIndex((_,i)=>u.searchParams.get('cenario')===key+'-'+(i+1));
+ if(choice!==-1)selections[key]=choice;
+}
+restoreScenario();
+function openProject(key){
+ const u=new URL(location.href);
+ u.searchParams.delete('cenario');
+ u.hash=key;
+ if(u.href!==location.href)history.pushState(null,'',u);
+ render();
+}
+let shareVersion=0;
+el('copy-case').onclick=async()=>{
+ const token=++shareVersion,href=scenarioLink(currentCase).href;
+ const manual=el('share-manual');
+ manual.hidden=true;
+ try{
+  await navigator.clipboard.writeText(href);
+  if(token===shareVersion)el('share-status').textContent=en?'Link copied.':'Link copiado.';
+ }catch{
+  if(token!==shareVersion)return;
+  el('share-status').textContent=en?'Copy this link manually.':'Copie o link abaixo.';
+  manual.value=href;
+  manual.hidden=false;
+  manual.select();
+ }
+};
+el('next-case').onclick=event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ openProject(el('next-case').hash.slice(1));
+ el('choices').querySelector('[data-key="'+currentCase+'"]').focus({preventScroll:true});
+ el('cases').scrollIntoView();
+};
 function showLab(key){
+ shareVersion++;
+ el('share-status').textContent='';
+ el('share-manual').hidden=true;
+ const position=projectOrder.indexOf(key);
+ const nextKey=projectOrder[(position+1)%projectOrder.length];
+ el('copy-label').textContent=en?'Copy scenario link':'Copiar link do cenário';
+ el('next-case').href='#'+nextKey;
+ el('next-case').textContent=(position===projectOrder.length-1?(en?'First project':'Primeiro projeto'):(en?'Next project':'Próximo projeto'))+' →';
+
  const lab=labs[key],language=Number(en),selected=selections[key];
+ el('scenario-count').textContent=en?'Scenario '+(selected+1)+' of '+lab.options.length:'Cenário '+(selected+1)+' de '+lab.options.length;
  for(const field of ['note','topic','prompt'])el(field).textContent=lab[field][language];
  el('sample').textContent=en?'Interactive example · simulated data':'Exemplo interativo · dados simulados';
  lab.options.forEach((option,i)=>{
   const button=el('choice'+i);
   button.textContent=option[language];
   button.setAttribute('aria-pressed',i===selected);
-  button.onclick=()=>{selections[key]=i;showLab(key)};
+  button.onclick=()=>{
+   selections[key]=i;
+   const u=new URL(location.href);
+   u.searchParams.set('cenario',key+'-'+(i+1));
+   u.hash=key;
+   history.replaceState(null,'',u);
+   showLab(key);
+  };
  });
  el('trace').textContent=lab.options[selected][2];
  el('reason').textContent=lab.options[selected][3+language];
@@ -495,19 +579,19 @@ function render(){
 }
 el('lang').onclick=()=>{en=!en;const u=new URL(location.href);u.searchParams.set('lang',en?'en':'pt');history.replaceState(null,'',u);render()};
 el('fault').onclick=()=>{failed=!failed;render()};
-document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{history.pushState(null,'','#'+b.dataset.key);render()});
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>openProject(b.dataset.key));
 for(const id of ['goLab','goTcc','jumpText','contactText']){
  const link=el(id).parentElement;
  if(link)link.onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
-  history.pushState(null,'',link.hash);
-  render();
+  openProject(link.dataset.project);
   el('choices').querySelector('[data-key="'+link.dataset.project+'"]').focus({preventScroll:true});
   el('cases').scrollIntoView();
  }
 }
 window.onpopstate=()=>{
+ restoreScenario();
  en=new URL(location.href).searchParams.get('lang')==='en';
  render();
 };

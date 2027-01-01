@@ -404,6 +404,21 @@ def check_funnel(browser):
         assert read_fields() == [39870,2215,665,199,33]
         assert 'WhatsApp' in page.inner_text('#flow-origin')
         assert page.inner_text('#m3') in ('1,49%', '1.49%')
+        original_message = page.get_attribute('#review-funnel', 'href')
+        page.locator('#pin').press('Enter')
+        assert 'WhatsApp' in page.inner_text('#ref-label')
+        assert page.is_visible('#comparison')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        fields.nth(3).fill('666')
+        assert page.is_disabled('#pin') and '665' in page.inner_text('#input-error')
+        assert page.inner_text('#after-3') == '—'
+        assert page.inner_text('#before-1') == '199'
+        fields.nth(3).fill('200')
+        assert page.inner_text('#after-1') == '200'
+        assert page.get_attribute('#review-funnel', 'href') == original_message
+        page.click('#unpin')
+        assert not page.is_visible('#comparison')
+        assert page.locator('#pin').evaluate('e=>document.activeElement===e')
         fields.nth(4).fill('0')
         assert page.locator('#flow-origin').is_hidden() and page.inner_text('#m3') == '0%'
         page.click('#reset')
@@ -453,6 +468,17 @@ assert len(GUIDES) == 12
 check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    # Temporary branch-only captures from public pages, served offline.
+    import base64
+    for name,width,height,path in [('home',1440,880,'/#home'),('phone',390,844,'/#home'),('sales',1440,880,'/marketing/')]:
+        frame = browser.new_page(viewport={'width':width,'height':height},reduced_motion='reduce',device_scale_factor=.65 if width>480 else 1)
+        frame.route('**/*', serve)
+        frame.goto(ORIGIN+path)
+        frame.evaluate('document.fonts.ready')
+        data=base64.b64encode(frame.screenshot(type='jpeg',quality=71)).decode()
+        for j in range(0,len(data),4000):
+            print('Frame-'+name+' '+data[j:j+4000],flush=True)
+        frame.close()
     # A blocked script must not hide the evidence a recruiter came to read.
     for width in (320, 1366):
         page = browser.new_page(viewport={'width': width, 'height': 850},
@@ -690,6 +716,16 @@ with sync_playwright() as engine:
     check_client_lanes(browser)
     check_funnel(browser)
     check_portfolio_menu(browser)
+    for width in (320, 1366):
+        sample = browser.new_page(viewport={'width': width, 'height': 850}, reduced_motion='reduce')
+        sample.route('**/*', serve)
+        sample.goto(ORIGIN + '/?lang=en&cenario=aws-2#aws')
+        assert 'Connection refused' in sample.inner_text('#trace')
+        sample.locator('#next-case').press('Enter')
+        assert sample.url.endswith('#kadmus') and 'cenario=' not in sample.url
+        assert sample.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
+        assert sample.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        sample.close()
     responsive_scene(browser)
     page = browser.new_page()
     page.route('**/*', serve)
