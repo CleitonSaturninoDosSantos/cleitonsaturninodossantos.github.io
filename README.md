@@ -26,11 +26,13 @@ Usei dados fictícios nos 15 cenários. Tudo acontece no navegador, sem acessar 
 ## Como construí a experiência
 
 - **Interface.** Usei HTML, CSS e JavaScript. Organizei os cenários por links diretos e mantive a escolha do visitante ao alternar entre português e inglês.
-- **Identidade.** Combinei meu retrato com névoa azul, tipografia pontilhada e cinco luzes de partida. Minhas iniciais em SVG chegam ao centro da tela e avançam em direção ao visitante. A apresentação dura 3,1 s e a passagem entre páginas dura 2,4 s. Teclado, toque e rolagem interrompem a animação. Em [atmosphere.js](assets/atmosphere.js), a névoa usa WebGL e GLSL, com alternativas em Canvas 2D e CSS.
+- **Identidade.** Usei meu retrato e meu monograma CS em uma abertura azul. Os botões principais levam aos projetos e ao exemplo de integração de contatos. A seção clara reúne as credenciais e seus links de validação.
 - **Leitura.** Em [motion.js](assets/motion.js), mantive a pausa durante a navegação na mesma aba quando o armazenamento de sessão está disponível. Dei prioridade à preferência de movimento reduzido do sistema. Hospedei as fontes e as imagens junto com o site.
 - **GitHub.** Consultei a API pública apenas em HTTPS. Mantive o link para o perfil disponível mesmo quando a consulta falha.
 
 Também criei uma [página de serviços com simulador de funil](marketing/README.md) para mostrar a consultores imobiliários como comparo anúncios pelo custo de cada visita e de cada venda.
+
+Nos [cases imobiliários](https://cleitonsaturninodossantos.github.io/cases/), mostro como tratei a duplicidade de cadastros na Inplanta, organizei o acompanhamento na Riva e adaptei as chamadas dos anúncios de Hugo Dias. Cada história tem um endereço próprio.
 
 ## Como testo no meu computador
 

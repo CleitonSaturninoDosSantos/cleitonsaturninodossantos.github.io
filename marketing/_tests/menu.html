@@ -133,7 +133,7 @@ async function suite(){
             assert(logos.length===5 && [...logos].every(i=>i.alt && i.width>0),'Identidade das empresas')
             assert(all('.client-lane > ul:first-child .client-copy').length===6,'Categoria e cidade')
             assert(all('.story-links a').length===3 && all('.story-links a').every(a=>doc.getElementById(a.hash.slice(1))),'Links dos cases')
-            assert($('#navlinks a[href="#clientes"]'),'Destino dos cases')
+            assert($('#navlinks a[href="'+(language==="en"?"/cases/en/":"/cases/")+'"]') && visible("#clientes"),"Destino dos cases")
             assert(all('#mercado .market-stats article').length===4,'Indicadores de mercado')
             const sources=all('#mercado .market-source')
             assert(new Set(sources.map(a=>a.href)).size===6 &&

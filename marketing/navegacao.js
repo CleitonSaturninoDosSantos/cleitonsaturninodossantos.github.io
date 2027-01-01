@@ -46,7 +46,7 @@
     }
     function translateProposal() {
       const slug = service.dataset.alternateTopics.split(',')[service.selectedIndex]
-      const sections = ['#top','#servicos','#simulador','#mercado','#clientes','#inplanta','#riva','#hugo-dias','#duvidas','#proposta']
+      const sections = ['#top','#servicos','#simulador','#resultado','#mercado','#clientes','#inplanta','#riva','#hugo-dias','#duvidas','#proposta']
       alternate.search = ''
       alternate.hash = sections.includes(location.hash) ? location.hash : ''
       if (alternate.hash === '#proposta' && slug) alternate.searchParams.set('solucao',slug)
@@ -96,7 +96,7 @@
   const targets = links.map(a => byId(a.hash.slice(1)))
   function languageLink() {
     const current = links.find(a => a.hash === location.hash)
-    alternate.hash = current?.dataset.alternate || ''
+    alternate.hash = ['#prioridade','#solucoes'].includes(location.hash) ? location.hash : current?.dataset.alternate || ''
     lang.href = alternate.href
   }
   languageLink()

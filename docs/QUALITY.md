@@ -17,7 +17,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 ## Visual assets and rendering
 
-[The common stylesheet](../assets/site.css) handles navigation, responsive composition and a dark blue palette with ice blue highlights and red signal lights. [The final layer](../assets/azul.css) adds portrait framing and type treatments. [Space Grotesk](../assets/fonts/OFL.txt) is bundled locally. The [portrait](../assets/cleiton.webp) and [credentials](../assets/escola-da-nuvem.pdf) were supplied by Cleiton. The portfolio also uses an [abstract folded surface](../assets/circuito.webp). The consulting pages use a [residential exterior](../assets/residencial.webp) and a [viewing scene](../assets/visita.webp). The three illustrations are original generated illustrations, independent of the featured client. SVG light paths follow the image contours. Text, controls and the monogram remain separate.
+[Layout](../assets/site.css) and [image treatments](../assets/azul.css) sit below the shared [visual layer](../assets/studio.css). Marketing uses a light hero with CSS reliefs and inline SVG icons. The portfolio uses a portrait and an animated track. The Cases gallery uses photographs as illustrations. The case examples contain no customer records.
 
 [The atmosphere renderer](../assets/atmosphere.js) draws a transparent layer at a capped resolution. The image, type and controls stay at browser resolution.
 
@@ -30,7 +30,7 @@ The interactive case studies use synthetic data. They do not provision AWS resou
 
 [Motion styles](../assets/motion.css) reuse the CS vector embedded on each page. The 3.1 s home opening brings in two strokes from opposite directions. They pivot into the ends of the C and S, and the signature settles next to the portrait. The script uses the animation clock for the bilingual caption and measures the destination before the last movement. The entry sequence can be skipped with Escape.
 
-Navigation between the portfolio, marketing pages and service guides uses a 2.4 s monogram animation. The line is a decorative animation, independent of download time.
+Navigation between the portfolio, marketing pages, case studies and service guides uses a 2.4 s monogram animation. The line is a decorative animation, independent of download time.
 
 [Motion behavior](../assets/motion.js) uses the browser's page reveal event to blend the outgoing page into the incoming one. When that API is unavailable, the incoming page can still play the animation for same-origin referrals. The links remain ordinary anchors. No click interception, network request for the logo, navigation timer or scroll lock is needed.
 
@@ -39,6 +39,14 @@ Navigation between the portfolio, marketing pages and service guides uses a 2.4 
 - The pause button on every page applies to the tab via session storage when available. System reduced motion takes precedence.
 - To verify manually, open the home page, follow **Marketing**, choose **EN** and use the CS mark to return. Repeat after pausing and with reduced motion. Open a project link directly and verify the selected case.
 
+## 1.2.0 · 2027-01-01
+
+The [portfolio](../index.html) links to projects and to the [marketing simulator](../marketing/index.html). [Cases in Portuguese](../cases/index.html) and [in English](../cases/en/index.html) link to the corresponding proposal topics. The original marketing anchors remain valid. Both catalogs and the twelve guides share the new navigation. Regenerate the guides with `python scripts/build_services.py` after editing a catalog.
+
+The [gallery script](../assets/studio.js) uses hash navigation and keyboard selection. Without JavaScript, all stories are readable. Confirm that Back, Forward, the language switch, and the direct link to a story's details restore the right client.
+
+The in-page `dataLayer` queues event names for project and case selections, simulator visits, valid simulations, proposal links and outbound WhatsApp actions. Only explicit actions on a page are counted. The queue has no external collector, does not persist across navigations, and does not record calculator fields or message text. A click cannot establish a sent message or a sale.
+
 ## Quality gates
 
 | Gate | What it checks | What it does not prove |
@@ -46,6 +54,7 @@ Navigation between the portfolio, marketing pages and service guides uses a 2.4 
 | Node tests | Routes, language switching, case selection, simulated decisions, recovery behavior and API fallback. | Real external integrations or production data correctness. |
 | Playwright | Script-disabled checks at 320 and 1366 px; full flows at 360 and 1366 px, CS stroke positions, caption changes, hero alignment, dismissal and cleanup, keyboard navigation, language paths, interactive cases, pause and reduced-motion behavior, marketing calculator and WhatsApp-link construction. | Full cross-browser coverage or a formal WCAG conformance audit. |
 | Responsive cover | Six additional viewports from 320 to 1920 px on all three pages, lighting, title placement, menu, pointer response, renderer selection and a frame comparison with WebGL disabled. | Device-specific frame rates, mobile hardware behavior or visual parity across GPUs. |
+| Case studies | Six widths, links, language selection, history, keyboard, no-script fallback and proposal topics. | Delivery of a WhatsApp message. |
 | Documentation check | Local Markdown links, balanced fenced code blocks and common credential patterns. | A complete secret-history scan or validation of external links. |
 | GitHub Pages deployment | Static-site build and publication. | Application uptime guarantees or backend availability. |
 
@@ -85,7 +94,7 @@ On Windows, use the equivalent virtual-environment paths and activate the enviro
 
 ## Reverting the visual change
 
-Revert the squash commit through a reviewed pull request. Restore the HTML, shared assets and browser tests together. After the Pages workflow finishes, verify both languages, the project anchors and the calculator.
+Revert the squash commit through a reviewed pull request. Restore the HTML, shared assets and browser tests together. After the Pages workflow finishes, verify both languages, the project anchors and the calculator. If rolling back to 961c3e3, the original case summaries remain at `/marketing/#clientes`.
 
 ## Release checklist
 

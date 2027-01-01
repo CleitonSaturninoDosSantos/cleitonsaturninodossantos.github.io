@@ -73,3 +73,39 @@
 @media(forced-colors:active) {
   #funil button[aria-pressed=true] {outline:2px solid Highlight}
 }
+
+/* Campaign comparison and adjacent-stage conversion */
+#simulador [hidden] {display:none!important}
+.jump-result,.stage-view a,.compare-tools :is(a,button) {
+  display:inline-flex;align-items:center;min-height:44px;width:fit-content;
+  font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:.28em
+}
+.stage-view {margin-top:1.5rem}
+.stage-view h3,.compare h3 {font-size:clamp(1.25rem,2vw,1.85rem);line-height:1.17;letter-spacing:-.035em}
+.stage-view ol {padding:0;margin:1rem 0;list-style:none}
+.stage-view li {display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:center;
+  border-bottom:1px solid var(--hair);padding:12px 0;font-size:.96rem}
+.stage-view strong {grid-column:2;grid-row:1/3;color:var(--accent);font-size:clamp(1.2rem,1.85vw,1.75rem)}
+.stage-view li span:last-child {font-size:.88rem;color:var(--ice);overflow-wrap:anywhere}
+.stage-view p,.compare p {max-width:70ch;font-size:1rem}
+.compare {margin-top:var(--panel-gap);font-variant-numeric:tabular-nums}
+.compare-head,.compare-tools {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.compare h3 {margin-top:10px}
+.compare p,.compare-tools {margin-top:1rem}
+.compare table {width:100%;table-layout:fixed;border-collapse:collapse;margin-top:1.4rem;line-height:1.3}
+.compare :is(th,td) {padding:14px 5px;border-bottom:1px solid var(--hair);text-align:right;overflow-wrap:anywhere}
+.compare th:first-child {text-align:left;width:30%;padding-left:0}
+.compare thead {color:var(--ice)}
+.compare tr>:last-child {color:var(--accent);font-weight:bold;background:#7cdaff0b;padding-right:10px}
+#pin {max-width:100%;white-space:normal;line-height:1.3}
+#pin:disabled {cursor:not-allowed;opacity:.65}
+@media(max-width:540px) {
+  .compare table {font-size:clamp(.76rem,3.3vw,.95rem)}
+  .compare tr>:last-child {padding-right:3px}
+  .stage-view li {font-size:.88rem}
+  #simulador .bars>div {grid-template-columns:minmax(0,1.5fr) minmax(8px,1fr) auto}
+}
+
+#input-error {color:#ffc5bd;font-weight:700;font-size:1rem}
+.calculator-fields input[aria-invalid=true] {border-color:#ffc5bd;outline:2px solid #ffc5bd}
+#resultado:focus-visible {outline:2px solid var(--accent);outline-offset:4px}

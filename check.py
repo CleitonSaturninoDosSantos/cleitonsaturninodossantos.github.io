@@ -11,6 +11,8 @@ from playwright.sync_api import sync_playwright
 ORIGIN = 'https://portfolio.test'
 FILES = {
     '/': 'index.html',
+    '/cases/': 'cases/index.html',
+    '/cases/en/': 'cases/en/index.html',
     '/marketing/': 'marketing/index.html',
     '/marketing/en/': 'marketing/en/index.html',
     '/marketing/solucoes/': 'marketing/solucoes/index.html',
@@ -177,7 +179,7 @@ def check_navigation(page):
     expect_passage(page, 'route')
     page.click('#motion')
     page.click('#offerLink')
-    page.wait_for_url(ORIGIN + '/marketing/en/')
+    page.wait_for_url(ORIGIN + '/marketing/en/#simulador')
     assert page.locator('html').get_attribute('data-still') is not None
     assert not page.locator('.cs-passage').is_visible()
     assert page.locator('.pulse').first.evaluate('e => !e.getAnimations().length')
@@ -404,6 +406,21 @@ def check_funnel(browser):
         assert read_fields() == [39870,2215,665,199,33]
         assert 'WhatsApp' in page.inner_text('#flow-origin')
         assert page.inner_text('#m3') in ('1,49%', '1.49%')
+        original_message = page.get_attribute('#review-funnel', 'href')
+        page.locator('#pin').press('Enter')
+        assert 'WhatsApp' in page.inner_text('#ref-label')
+        assert page.is_visible('#comparison')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        fields.nth(3).fill('666')
+        assert page.is_disabled('#pin') and '665' in page.inner_text('#input-error')
+        assert page.inner_text('#after-3') == '—'
+        assert page.inner_text('#before-1') == '199'
+        fields.nth(3).fill('200')
+        assert page.inner_text('#after-1') == '200'
+        assert page.get_attribute('#review-funnel', 'href') == original_message
+        page.click('#unpin')
+        assert not page.is_visible('#comparison')
+        assert page.locator('#pin').evaluate('e=>document.activeElement===e')
         fields.nth(4).fill('0')
         assert page.locator('#flow-origin').is_hidden() and page.inner_text('#m3') == '0%'
         page.click('#reset')
@@ -445,7 +462,79 @@ def check_portfolio_menu(browser):
                 assert not page.locator('#navlinks').is_visible()
         assert not errors, errors
         page.close()
-    print("Portfolio menu: Marketing only, no solutions dropdown in either language OK")
+    print("Portfolio menu: Marketing and Cases, no solutions dropdown in either language OK")
+
+
+def check_stories(browser):
+    """Test real routes, language handoff, keyboard use, fallbacks and proposal topics."""
+    for en in (False, True):
+        path = '/cases/en/' if en else '/cases/'
+        other = '/cases/' if en else '/cases/en/'
+        home = '/marketing/en/' if en else '/marketing/'
+        for width in (320, 390, 768, 781, 1024, 1440):
+            page = browser.new_page(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
+            page.route('**/*', serve)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.goto(ORIGIN + path)
+            page.evaluate('document.fonts.ready')
+            assert page.locator('header a[aria-current=page]').get_attribute('href') == path
+            assert page.locator('.feature:visible').count() == 1
+            assert page.locator('.story-picker a').count() == 3
+            for idx, slug in enumerate(('inplanta', 'riva', 'hugo-dias')):
+                link = page.locator('.story-picker a').nth(idx)
+                if idx == 1:
+                    page.keyboard.press('ArrowRight')
+                else:
+                    link.press('Enter')
+                assert page.url.endswith('#' + slug), (width, path, page.url)
+                assert link.get_attribute('aria-current') == 'true'
+                assert page.locator('.feature:visible').get_attribute('id') == slug
+                assert page.locator('header .language').evaluate('a=>a.pathname+a.hash') == other+'#'+slug
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, path, slug)
+                assert page.locator('.feature:visible img').evaluate('i=>i.decode().then(()=>i.naturalWidth>0)')
+            page.locator('.feature:visible .read-story').click()
+            assert page.url.endswith('#hugo-dias-info')
+            page.locator('.feature:visible summary').last.press('Enter')
+            assert page.locator('.feature:visible details[open]').count() == 1
+            assert page.locator('.feature:visible details').last.locator('p').is_visible()
+            page.locator('.feature:visible .next-story').click()
+            assert page.url.endswith('#inplanta')
+            page.go_back()
+            page.wait_for_selector('#hugo-dias:visible', timeout=4000)
+            assert not errors, errors
+            page.close()
+        page = browser.new_page(reduced_motion='reduce')
+        page.route('**/*', serve)
+        for slug, value in [('inplanta', '2'), ('riva', '3'), ('hugo-dias', '7')]:
+            page.goto(ORIGIN + path + '#' + slug)
+            page.reload()
+            assert page.locator('.feature:visible').get_attribute('id') == slug
+            proposal = page.locator('.feature:visible .story-action .primary')
+            dest = proposal.get_attribute('href')
+            proposal.click()
+            page.wait_for_url(ORIGIN + dest, wait_until='load', timeout=8000)
+            assert urlsplit(page.url).path == home and page.url.endswith('#proposta')
+            assert page.input_value('#service') == value, (slug, value, page.url, page.input_value('#service'))
+            target = urlparse(page.locator('#whats').get_attribute('href'))
+            assert target.netloc == 'wa.me' and target.path == '/5531920077792'
+            assert parse_qs(target.query)['text'] == [page.inner_text('#message')]
+        page.goto(ORIGIN + home)
+        assert page.locator('.guide-strip a').count() == 6
+        assert page.locator('#navlinks a[href="'+path+'"]').count() == 1
+        page.locator('#top .primary').click()
+        assert page.url.endswith('#simulador')
+        assert page.evaluate("window.dataLayer.filter(e=>e.event==='clique_simulador').length") == 1
+        page.goto(ORIGIN + path + '#unknown')
+        assert page.is_visible('#inplanta')
+        page.close()
+        page = browser.new_page(java_script_enabled=False, viewport={'width':320, 'height':700})
+        page.route('**/*', serve)
+        page.goto(ORIGIN + path + '#riva')
+        assert page.locator('.feature:visible').count() == 3
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.close()
+    print('OK: case stories, six widths, keyboard, history, no JS, two languages and all proposal links')
 
 
 subprocess.run([sys.executable, 'scripts/build_services.py', '--check'], check=True)
@@ -453,6 +542,7 @@ assert len(GUIDES) == 12
 check_references()
 with sync_playwright() as engine:
     browser = engine.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+    check_stories(browser)
     # A blocked script must not hide the evidence a recruiter came to read.
     for width in (320, 1366):
         page = browser.new_page(viewport={'width': width, 'height': 850},
@@ -690,6 +780,16 @@ with sync_playwright() as engine:
     check_client_lanes(browser)
     check_funnel(browser)
     check_portfolio_menu(browser)
+    for width in (320, 1366):
+        sample = browser.new_page(viewport={'width': width, 'height': 850}, reduced_motion='reduce')
+        sample.route('**/*', serve)
+        sample.goto(ORIGIN + '/?lang=en&cenario=aws-2#aws')
+        assert 'Connection refused' in sample.inner_text('#trace')
+        sample.locator('#next-case').press('Enter')
+        assert sample.url.endswith('#kadmus') and 'cenario=' not in sample.url
+        assert sample.locator('[data-key=kadmus]').get_attribute('aria-pressed') == 'true'
+        assert sample.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        sample.close()
     responsive_scene(browser)
     page = browser.new_page()
     page.route('**/*', serve)
